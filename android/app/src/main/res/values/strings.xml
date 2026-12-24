@@ -1,0 +1,5 @@
+<resources>
+  <string name="app_name">Рабочий штаб 2</string>
+  <string name="browser_missing">Не удалось открыть «Рабочий штаб». Установи или включи Chrome либо Samsung Internet и попробуй снова.</string>
+  <color name="icon_background">#102545</color>
+</resources>

@@ -1,0 +1,133 @@
+/* Local APK styles: styles and controls are inert for every other profile. */
+#shtab-steam-buy{display:none}
+html.shtab-mobile[data-steam][data-shtab-style=vermeer]{
+ --bg:#f6efe3;--paper:#fff9ed;--ink:#19334a;--muted:#46566b;--blue:#23496c;
+ --line:#be9e68;--soft:#ecdfca;--nav:#f7ecdb;--accent:#254967;--accent-ink:#fff8e9;
+ --lesson:#e0eaf0;--lesson-stroke:#437999;--task:#f6ecd7;--task-stroke:#9b6b22;
+ --amber-bg:#efdfbf;--amber-ink:#684819;--plan-task:#825918;--plan-task-bg:#f3e7d0;
+ --plan-reminder:#744d91;--plan-reminder-bg:#f1e7f2;--plan-purchase:#315573;--plan-purchase-bg:#e1edf4;
+ --vermeer-gold:#9a7339;--vermeer-bar:#19374a;--vermeer-hero:#f4e6cd;
+ --vermeer-serif:system-ui,sans-serif;
+ --steam-tile-top:#fff2d6;--steam-tile-bottom:#ead5ad;--steam-clock-ink:#132f46;
+ --steam-metal:#b4843e;--steam-shadow:#59421c23;--steam-buy:#deebf2;--steam-line:#b28c52;
+}
+html.shtab-mobile[data-steam][data-shtab-style=vermeer][data-shtab-theme=dark]{
+ --bg:#101e2b;--paper:#1a2c3b;--ink:#fbefd8;--muted:#c0ccd5;--blue:#aacde6;
+ --line:#88734f;--soft:#233747;--nav:#172936;--accent:#eccb89;--accent-ink:#152638;
+ --lesson:#233f53;--lesson-stroke:#8ac6e8;--task:#382e20;--task-stroke:#e2af62;
+ --amber-bg:#3e3120;--amber-ink:#f4cf90;--plan-task:#eec179;--plan-task-bg:#3a3124;
+ --plan-reminder:#dbb9e8;--plan-reminder-bg:#382e48;--plan-purchase:#b7daef;--plan-purchase-bg:#203d52;
+ --vermeer-gold:#dbad67;--vermeer-bar:#142634;--vermeer-hero:#172939;
+ --steam-tile-top:#192c3b;--steam-tile-bottom:#11202c;--steam-clock-ink:#f4d8a2;
+ --steam-metal:#aa824b;--steam-shadow:#0005;--steam-buy:#223b4e;--steam-line:#9b7948;
+}
+html.shtab-mobile[data-steam] body{color:var(--ink);background:var(--bg)}
+html.shtab-mobile[data-steam][data-shtab-style=vermeer] .hero {
+ background:linear-gradient(112deg,var(--vermeer-hero),var(--paper));border:1px solid var(--steam-line);
+ border-radius:14px;min-height:0;padding:0;gap:0;overflow:hidden;
+ grid-template-columns:50.5% minmax(0,1fr);container-type:inline-size;
+ box-shadow:0 3px 10px var(--steam-shadow);align-items:stretch;
+}
+html.shtab-mobile[data-steam][data-shtab-tab=today] .hero{display:grid}
+html.shtab-mobile[data-steam] .hero::before{
+ content:"";display:block;min-width:0;
+ background: var(--lesson) url('/__shtab_mobile/compass.webp') 45% 54% / cover no-repeat;
+ border-inline-end:1px solid var(--steam-line);
+}
+html.shtab-mobile[data-steam][data-shtab-theme=dark] .hero::before{filter:brightness(.65) saturate(.82)}
+html.shtab-mobile[data-steam][data-shtab-style=vermeer] .hero-art{display:none}
+html.shtab-mobile[data-steam][data-shtab-style=vermeer] .hero .mast-clock{
+ min-width:0;max-width:100%;margin:4px 0;justify-self:center;align-self:center;
+ background:transparent;border:0;padding:0;color:var(--steam-clock-ink);
+}
+html.shtab-mobile[data-steam] #mastTime{
+ font-size:clamp(1.55rem,10vw,3.2rem);
+ font-size:clamp(1.25rem,10.4cqw,3.2rem);color:var(--steam-clock-ink);
+}
+html.shtab-mobile[data-steam] .hero .flip-card{
+ width:.92em;--tile-h:1.72em;
+ color:var(--steam-clock-ink);background:var(--steam-tile-bottom);border-radius:6px;
+ outline:1px solid var(--steam-metal);box-shadow:0 3px 6px var(--steam-shadow);margin-inline:0;
+}
+html.shtab-mobile[data-steam] .hero .flip-top{background:var(--steam-tile-top)}
+html.shtab-mobile[data-steam] .hero .flip-bottom{background:var(--steam-tile-bottom)}
+html.shtab-mobile[data-steam] .hero .mast-separator i{background:#ae7326}
+html.shtab-mobile[data-steam][data-shtab-theme=dark] .hero .mast-separator i{background:#ffc675}
+html.shtab-mobile[data-steam] #scheduleLabel{font-size:clamp(1.24rem,5vw,1.8rem);font-weight:770}
+html.shtab-mobile[data-steam] #dayPlan .layout>section.pane{border:0;background:transparent}
+html.shtab-mobile[data-steam] #dayPlan .layout>section .paneHead{border:0;padding-inline:8px}
+html.shtab-mobile[data-steam] #dayPlan .layout>section .paneHead>div{
+ display:flex;flex-direction:column-reverse;align-items:flex-start;width:100%;gap:8px
+}
+html.shtab-mobile[data-steam] #dateText{
+ width:100%;margin:0;padding:0 4px 8px;text-align:center;border-bottom:1px solid var(--steam-metal);
+ color:var(--blue);font-weight:700;overflow-wrap:anywhere
+}
+html.shtab-mobile[data-steam] #timeline{padding-inline:0}
+html.shtab-mobile[data-steam] #dayPlan #timeline>.row:not(.free){
+ background:var(--paper);color:var(--ink);border:1px solid var(--steam-line);
+ border-inline-start:4px solid var(--blue);border-radius:12px;
+ box-shadow:0 2px 6px var(--steam-shadow);padding:5px 8px 8px 11px;margin-inline:3px;
+}
+html.shtab-mobile[data-steam] #dayPlan #timeline>.row.lesson{border-inline-start-color:var(--lesson-stroke)}
+html.shtab-mobile[data-steam] #dayPlan #timeline>.row.task{border-inline-start-color:var(--task-stroke)}
+html.shtab-mobile[data-steam] #dayPlan #timeline>.row.kind-reminder{border-inline-start-color:var(--plan-reminder)}
+html.shtab-mobile[data-steam] #dayPlan #timeline>.row.kind-purchase{border-inline-start-color:var(--plan-purchase)}
+html.shtab-mobile[data-steam] #dayPlan #timeline>.row .plan-more{background:transparent;border-color:transparent}
+html.shtab-mobile[data-steam] #dayPlan #timeline>.row .plan-more:is(:hover,[aria-expanded=true]){background:var(--soft)}
+html.shtab-mobile[data-steam] #shtab-edge::before{
+ height:44px;width:15px;right:0;background:linear-gradient(125deg,#dfbf7c,#b68b47);
+ border-color:#936528;box-shadow:0 2px 6px var(--steam-shadow);
+}
+html.shtab-mobile[data-steam] #shtab-edge svg{color:#443016;margin-right:1px;width:13px}
+html.shtab-mobile[data-steam][data-shtab-tab=today] #shtab-steam-buy{
+ display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;text-align:left;gap:8px;
+ min-width:0;min-height:46px;margin:6px 3px 12px;padding:8px 12px;
+ width:calc(100% - 6px);color:var(--ink);background:var(--steam-buy);
+ border:1px solid var(--steam-line);border-radius:12px;box-shadow:0 2px 5px var(--steam-shadow);font-weight:750
+}
+#shtab-steam-buy b{background:#e8c889;color:#26364b;border-radius:20px;min-width:21px;text-align:center;padding:2px 5px}
+@media (forced-colors:active){html.shtab-mobile[data-steam][data-shtab-tab=today] .hero{display:grid}
+html.shtab-mobile[data-steam] .hero::before{display:none}html.shtab-mobile[data-steam] .hero .mast-clock{grid-column:1/-1;margin-inline:auto}}
+html.shtab-mobile[data-steam] #shtab-edge::after{
+ content:"";position:absolute;right:2px;top:50%;transform:translateY(-50%);
+ width:9px;height:18px;background:radial-gradient(circle,#553b1e 1px,transparent 1.35px) 0 0/4.5px 6px;
+ pointer-events:none
+}
+html.shtab-mobile[data-steam] #shtab-edge svg{opacity:0}
+html.shtab-mobile[data-steam] #shtab-steam-buy svg path{d:path("M3 9h18l-2.1 9.1a2 2 0 0 1-1.95 1.55H7.05a2 2 0 0 1-1.95-1.55L3 9Zm4 0 3-5m7 5-3-5m-4.5 9 .5 3.2m4.5-3.2-.5 3.2")}
+html.shtab-mobile[data-steam] #shtab-steam-buy svg circle{display:none}
+/* Replace older white controls within the two new palettes only. */
+html.shtab-mobile[data-steam] :is(.day,.secondary:not(.danger),.ghost:not(.danger),.counter,.qitem,input:not([type=checkbox],[type=radio]),select,textarea:not(#noteText)){
+ background:var(--paper);color:var(--ink);border-color:var(--line)
+}
+html.shtab-mobile[data-steam] .primary:not(.purchase-delete-confirm){
+ background:var(--accent);color:var(--accent-ink);border-color:var(--accent)
+}
+html.shtab-mobile[data-steam] :is(.secondary:not(.danger),.ghost:not(.danger)):hover{
+ background:var(--soft);color:var(--ink)
+}
+html.shtab-mobile[data-steam] #dayPlan #timeline>.row.free{
+ background:var(--soft);color:var(--ink);border-color:var(--line);border-radius:11px;
+}
+html.shtab-mobile[data-steam] :is(.calendar-modes,.calendar-modes button,.task-sender,.lesson-overlap){
+ background:var(--soft);color:var(--ink);border-color:var(--line)
+}
+html.shtab-mobile[data-steam] .calendar-modes button[aria-pressed=true]{
+ background:var(--paper);color:var(--ink);border-color:var(--line)
+}
+html.shtab-mobile[data-steam] :is(.month-cell,.week-date){
+ background:var(--paper);color:var(--ink);border-color:var(--line)
+}
+html.shtab-mobile[data-steam] .month-cell.is-outside{background:var(--bg);color:var(--muted)}
+html.shtab-mobile[data-steam] :is(.month-cell,.week-date):is(:hover,.is-selected){background:var(--soft);border-color:var(--steam-metal)}
+html.shtab-mobile[data-steam][data-shtab-theme=dark] :is(.danger,.late,#formError,#scheduleError,#collision,#noteError){color:#ffb6a8}
+html.shtab-mobile[data-steam] #noteText{color:#26233c}
+/* The week strip marks the opened date (aria-pressed), not necessarily today. */
+html.shtab-mobile[data-shtab-personal-owner] #days > .day[aria-pressed="true"]{
+ background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+ box-shadow:inset 0 -3px var(--vermeer-gold);
+}
+html.shtab-mobile[data-shtab-personal-owner] #days > .day[aria-pressed="true"] :is(span,b){color:inherit}
+/* Replace the old narrow-screen font clamp for the four visible digits. */
+html.shtab-mobile[data-steam] .hero .mast-clock .mast-digits{font-size:inherit}

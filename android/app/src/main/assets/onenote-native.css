@@ -1,0 +1,105 @@
+/* Suppress the older server settings toggle only after the new native chooser mounts. */
+html[data-shtab-native-theme-menu] #personalOneNoteSettings{display:none!important}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style]{
+ color-scheme:light;
+ --bg:#faf6fa;--paper:#fffdfd;--surface:#fffdfd;--ink:#22152d;--muted:#61516a;--nav:#fbf5fc;
+ --soft:#f1e7f2;--line:#dfd2e3;--accent:#6c3b84;--accent-ink:#fff;
+ --blue:#5c2f78;--green:#316761;--vermeer-bar:#6c3b84;--vermeer-hero:#f4e7f8;--vermeer-gold:#826097;
+ --vermeer-serif:system-ui,-apple-system,sans-serif;
+ --lesson:#edf3fa;--lesson-stroke:#58799c;--task:#f1e4f6;--task-stroke:#82549b;
+ --plan-task:#55306e;--plan-reminder:#744760;--plan-purchase:#704b30;
+ --plan-task-bg:#f1e4f6;--plan-reminder-bg:#f8e9f1;--plan-purchase-bg:#faf0de;
+ --clock-tile:#6c3b84;--amber-bg:#faf0de;--amber-ink:#623f23;
+ --dock-shell:#fffafe;--dock-bg:#fffafe;--dock-surface:#fffafe;--dock-text:#482c59;--dock-border:#dccce2;--dock-line:#dccce2;--dock-pressed:#ead8f1;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan{
+ --shn-col:clamp(50px,16vw,72px);--shn-paper:#fffefe;--shn-paper-bottom:#fffafe;
+ --shn-ink:#22152d;--shn-muted:#62536b;--shn-past-time:#74687e;--shn-gold:#ad83bd;
+ --shn-nav:#fffafe;--shn-nav-text:#4e2e60;--shn-nav-cell:#f3e7f7;
+ --shn-action:#f0e2f6;--shn-action-ink:#533065;--shn-action-press:#e8d2ef;
+ --shn-rule:#eae0ee;--shn-margin:#dcc7e4;
+ --shn-lesson:#eaf2fa;--shn-task:#f1e4f6;--shn-reminder:#f8e9f1;--shn-purchase:#faf0de;
+ --shn-lesson-ink:#315377;--shn-task-ink:#552c70;--shn-reminder-ink:#753d5b;--shn-purchase-ink:#664323;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native] body{
+ background:#faf6fa;color:#22152d;font-family:system-ui,-apple-system,sans-serif;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan .shn-heading{
+ background:#f2e5f7;color:#241631;border:1px solid #e5d6e8;border-radius:14px;box-shadow:none;
+ padding:5px 8px;margin:0 0 7px;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan :is(.shn-heading h2,.shn-sheet-title h3){
+ font-family:system-ui,-apple-system,sans-serif;color:#301941;font-weight:750;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan .shn-heading h2{font-size:clamp(1.03rem,4.4vw,1.35rem)}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan #mastTime :is(.flip-top,.flip-bottom,.flip-face,.flip-digit){background:#6c3b84;color:#fff;border-color:#845599;text-shadow:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan #mastTime .mast-separator i{background:#653b79}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan .shn-page-nav{
+ background:#fffafe;border-color:#e4d7e8;border-radius:12px;color:#482959;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan .layout>section.pane[data-shn]{
+ border-color:#e5d8e9;border-radius:14px;box-shadow:none;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan [data-shn] #timeline>.row>.time{
+ font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan [data-shn] #timeline>.row>.plan-copy{
+ font-family:system-ui,sans-serif;border-radius:9px;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan [data-shn] #timeline>.row>.plan-copy>strong{
+ color:#281a32;font:650 clamp(.96rem,4.0vw,1.12rem)/1.22 system-ui,sans-serif;overflow-wrap:anywhere;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan .day-reminder-check[aria-checked=true]{background:#6c3b84;color:white;border-color:#6c3b84}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native] :is(#shtab-nav,#shtab-valley-calendar-dock,#purchaseChecklistDialog,#overview,#notes,#purchases){
+ background-color:#fffafc;color:#281a32;border-color:#dfd2e3;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-unified-dock] #shtab-valley-calendar-dock:not([hidden]){
+ background:#fffafe;border-color:#dfd2e3;box-shadow:0 4px 18px #41234e18;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native] :is(#shtab-valley-calendar-dock,#shtab-nav) button{
+ color:#512b65;border-color:#e2d4e7;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native] :is(#shtab-valley-calendar-dock .valley-add,button.primary){
+ background:#6c3b84!important;color:white!important;border-color:#6c3b84!important;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native] :is(.month-cell,.calendar-modes button,.shn-icon-button){
+ color:#452650;border-color:#e1d4e5;background-color:#fffdfd;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native] :is(.month-cell,.calendar-modes button)[aria-pressed=true]{
+ color:#4e2c62;background:#eddcf4;border-color:#bca2ca;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native] .month-cell.is-today .date-pill{background:#6c3b84;color:white}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native] :is(#dayPlan,#purchases,#calendar,#overview,.accountData,dialog) :is(.ghost,.secondary):not(.primary):not(.danger){
+ color:#512b65;border-color:#decde3;background-color:#fbf3fc;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native] :is(#projectListDialog,#projectRenameDialog,#todoDialog,#reminderDialog,#dialog,#valleyCreateMenu,#contactDialog,#notesListDialog){
+ --editor-ink:#281a32;--editor-surface:#fffdfd;color:#281a32;background:#fffdfd;border-color:#e0d1e4;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native] :focus-visible{outline:2px solid #6c3b84;outline-offset:2px}
+
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan [data-shn]::before{display:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan .layout>section.pane[data-shn]{background:linear-gradient(180deg,#fffefe,#fdf8ff)}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan :is(.reference-free-toggle,.shn-hide-done,.shn-today,.shn-page-nav button){
+ background:#f1e4f6;color:#552c70;border-color:#d9c4e1;box-shadow:none;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan :is(.reference-free-toggle,.shn-hide-done)[aria-pressed=true]{
+ background:#6c3b84;color:#fff;border-color:#6c3b84;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan :is(.shn-sheet-title,.shn-sheet-title h3){color:#352042}
+
+/* Only the glyph is painted, while the tap target stays easy to hit. */
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan [data-shn] #timeline>.row:has(>button.day-reminder-check)>.plan-copy{
+ min-height:84px!important;padding-inline-end:46px!important;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan [data-shn] #timeline>.row>button.day-reminder-check{
+ display:grid;place-items:center;top:40px!important;right:0;bottom:auto;
+ width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan [data-shn] #timeline>.row>button.day-reminder-check>span{
+ box-sizing:border-box;display:grid;place-items:center;width:18px;height:18px;border:1px solid #865997;border-radius:4px;
+ background:#fffafe;color:#592e71;box-shadow:none;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote-native][data-shtab-style] #dayPlan [data-shn] #timeline>.row>button.day-reminder-check[aria-checked=true]>span{
+ background:#6c3b84;border-color:#6c3b84;color:#fff;
+}

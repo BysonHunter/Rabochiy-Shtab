@@ -1,0 +1,66 @@
+/* Ubuntu-inspired personal palette. No asset, rule, or preference for the other profile. */
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu]{
+ color-scheme:dark;
+ --bg:#281626;--paper:#2e202e;--soft:#402b3e;--ink:#fff1f4;--muted:#dcc8d6;
+ --line:#6e5268;--nav:#2d232e;--blue:#ffb390;--accent:#ee6b3b;--accent-ink:#22120f;
+ --vermeer-bar:#24141f;--vermeer-gold:#e5a181;--vermeer-hero:#381c36;--vermeer-serif:system-ui,sans-serif;
+ --lesson:#492742;--lesson-stroke:#d597c9;--task:#502d2b;--task-stroke:#f5ae95;
+ --plan-task:#ffbf9d;--plan-task-bg:#4c2b29;--plan-reminder:#e5cde5;--plan-reminder-bg:#392e3c;
+ --plan-purchase:#f2c4dc;--plan-purchase-bg:#47273e;--amber-bg:#4e2e25;--amber-ink:#ffd3b9;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] body{
+ background:
+ linear-gradient(150deg,transparent 72%,#68295265 72.2%,#68295265 84%,transparent 84.2%),
+ linear-gradient(28deg,transparent 25%,#61265379 25.2%,transparent 61%),
+ radial-gradient(ellipse at 73% 80%,#54204a,#271625 72%);
+ color:var(--ink);
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan:has([data-shn]){
+ --shn-gold:#745169;--shn-rule:#af86a330;--shn-margin:#725169;--shn-past-time:#ccb5c5;
+ --shn-paper:#281923;--shn-paper-bottom:#321a30;--shn-ink:#fff1f4;--shn-muted:#dcc8d6;
+ --shn-nav:#342030;--shn-nav-cell:#4b3046;--shn-nav-text:#fff1f4;
+ --shn-action:#f0845b;--shn-action-ink:#25120d;--shn-action-press:#ffa982;
+ --shn-lesson:#492742;--shn-lesson-ink:#f3c4e7;
+ --shn-task:#522e2a;--shn-task-ink:#ffd0b5;
+ --shn-reminder:#3e303e;--shn-reminder-ink:#e7d4e5;
+ --shn-purchase:#47273e;--shn-purchase-ink:#f1c7dc;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan .shn-heading{
+ background:#301d2fae;border-color:#78536c;border-radius:20px;box-shadow:0 6px 16px #10091436;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan :is(.shn-heading h2,.shn-sheet-title h3){
+ font-family:system-ui,sans-serif;letter-spacing:-.02em;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan .shn-page-nav{
+ border-color:#79556e;border-radius:999px;background:#3e253a;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan .shn-page-nav time{
+ text-transform:none;font-weight:720;letter-spacing:.015em;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan #mastTime{color:#fff3f6}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan #mastClock .flip-card,
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan #mastClock :is(.flip-top,.flip-bottom){
+ background:transparent;outline:0;box-shadow:none;color:#fff3f6;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan #mastClock .mast-separator i{background:#f19977}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan .layout > section.pane[data-shn]{
+ border-radius:18px;border-color:#654259;margin-inline:1px;padding-inline-start:10px;box-shadow:none;
+ background:linear-gradient(160deg,#28192388,#301b2bae);
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan [data-shn]::before{display:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan [data-shn] #timeline>.row .plan-copy{border-radius:13px}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #shtab-nav{
+ background:#2e2530;border-color:#6d5168;border-top-left-radius:22px;border-bottom-left-radius:22px;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #shtab-nav button[aria-current=page]{
+ color:#ffd2bc;background:#4b2d3f;border-color:#7d576e;box-shadow:inset -3px 0 #f4774c;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #shtab-fab{
+ background:#ee692f;color:#22120f;border-radius:50%;box-shadow:0 5px 15px #1a07145c;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] :is(#overview,#contactsDialog) .month-cell.is-today{
+ color:#ffc09f;border-color:#e48760;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #overview .month-cell.is-selected{
+ color:#fff2f5;border-color:#ef9977;background:#543449;
+}

@@ -1,0 +1,33 @@
+# Build and local runtime artifacts
+.gradle/
+.idea/
+build/
+dist/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+local.properties
+.wrangler/
+# Never commit credentials or personal data
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pem
+*.key
+*key-password*
+*service-account*.json
+google-services.json
+*credentials*.json
+*.sqlite
+*.sqlite3
+*.db
+*.ics
+*.apk
+*.aab
+*.zip
+*.log

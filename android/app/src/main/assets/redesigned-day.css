@@ -1,0 +1,109 @@
+/* Alternate day composition for the two personal themes; the day/actions model is shared. */
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) {
+ --app-clock:#1b3156;--app-surface:#edf6ffbb;--app-glint:#ffffffec;--app-edge:#b5cbe6;
+ --app-divider:#89a8d735;--app-pill-bg:#e2edfb;--app-pill-ink:#345d8f;
+ --app-panel:linear-gradient(140deg,#f9fcffec,#dcecffdb);--app-panel-shadow:0 10px 24px #25538023;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] {
+ --app-clock:#fff3f6;--app-surface:#3b2338;--app-glint:#78576d;--app-edge:#78546d;
+ --app-divider:#c09ab543;--app-pill-bg:#513148;--app-pill-ink:#f7d8ee;
+ --app-panel:#281e28;--app-panel-shadow:0 10px 26px #15061180;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) main {
+ padding-inline:clamp(11px,3.8vw,17px);
+}
+/* Standalone clock/title controls, then a date capsule between two separate circular arrows. */
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .shn-heading{
+ background:none;border:0;border-bottom:1px solid var(--app-divider);border-radius:0;
+ box-shadow:none;backdrop-filter:none;padding:9px 0 12px;margin:0 0 8px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu])[data-personal-plan-clock] #dayPlan .shn-heading .shn-title-row {
+ grid-template-columns:minmax(62px,1fr) minmax(0,1.42fr) minmax(88px,1fr);gap:4px;
+ min-height:53px;margin-bottom:12px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .shn-heading .shn-title-row>h2{
+ font:800 clamp(1.02rem,5.25vw,1.42rem)/1.12 system-ui;letter-spacing:-.03em;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .shn-day-controls {justify-self:end;gap:0}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan #mastTime{
+ color:var(--app-clock);font:730 clamp(1.23rem,6.1vw,1.85rem)/1 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.06em;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan #mastReading{
+ position:static;inline-size:auto;block-size:auto;clip:auto;clip-path:none;overflow:visible;margin:0;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan #mastTime .mast-digits{display:none}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .shn-page-nav{
+ grid-template-columns:44px minmax(0,1fr) 44px;gap:clamp(8px,3vw,15px);
+ border:0;background:none;margin:0;padding:0;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .shn-page-nav time{
+ display:grid;place-items:center;min-height:44px;
+ border:1px solid var(--app-glint);border-radius:999px;background:var(--app-surface);padding:4px 12px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .shn-page-nav button{
+ background:var(--app-surface);border:1px solid var(--app-glint);box-shadow:none;
+}
+/* Detached event cards: leave the notebook sheet and ruled lines to Vermeer and Steampunk. */
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .layout > section.pane[data-shn]{
+ border:0;background:none;box-shadow:none;padding:0;margin-inline:0;border-radius:0;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] .shn-columns{display:none}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] .shn-sheet-title{
+ padding:4px 1px 5px;margin-bottom:5px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] .shn-sheet-title h3{
+ font-size:clamp(1.23rem,6vw,1.54rem);
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline{
+ --shn-col:clamp(47px,15vw,66px);background:none;gap:9px;padding:0;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row>.time{
+ align-self:center;padding:0 .24rem 0 0;font-size:clamp(.83rem,3.9vw,1.04rem);
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free)>.plan-copy{
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;
+ min-height:67px;padding:8px 45px 8px 12px;box-shadow:0 3px 11px #1f113116;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free):has(>.day-reminder-check)>.plan-copy{
+ min-height:86px;padding-inline-end:45px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free) .shn-kind{
+ display:inline-block;padding:3px 7px;border-radius:999px;line-height:1.15;letter-spacing:.015em;text-transform:none;
+ color:var(--shn-card-ink,var(--app-pill-ink));background:color-mix(in srgb,var(--shn-card-ink,var(--app-pill-ink)) 13%,var(--shn-card,var(--app-pill-bg)));margin:0;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] #timeline>.row:not(.free)>.plan-copy{
+ background:linear-gradient(140deg,#fcfdffdf,#f0f6ffca);
+ border-color:#ffffffed;border-inline-start-color:color-mix(in srgb,var(--shn-card-ink,var(--app-pill-ink)) 48%,#c6ebff);
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] .shn-kind{order:2}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] .plan-copy>small{order:3}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan [data-shn] #timeline>.row:not(.free)>.plan-copy{
+ border:1px solid color-mix(in srgb,var(--shn-card-ink,var(--app-pill-ink)) 23%,transparent);
+ border-radius:14px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row.free>.plan-copy{
+ min-height:34px;border:0;border-bottom:1px dashed var(--app-divider);padding-top:7px;
+}
+/* Floating right dock, still collapsible and swipeable, without covering the full screen edge. */
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #shtab-nav{
+ inset:50% 6px auto auto;max-height:calc(100dvh - 20px);
+ justify-content:safe start;border:1px solid var(--app-glint);border-radius:24px;
+ background:var(--app-panel);box-shadow:var(--app-panel-shadow);
+ transform:translate(115%,-50%);padding:6px 4px;gap:2px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #shtab-nav.is-open{transform:translate(0,-50%)}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #shtab-nav button{
+ min-height:44px;border-radius:50%;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #shtab-nav{
+ backdrop-filter:blur(16px) saturate(145%);
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #shtab-nav.is-open button[aria-current=page]{
+ box-shadow:none;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #shtab-nav.is-open button[aria-current=page]::after{
+ content:"";position:absolute;right:3px;width:5px;height:5px;border-radius:50%;background:#ff895d;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free) .plan-copy>strong{
+ align-self:stretch;text-align:start;
+}

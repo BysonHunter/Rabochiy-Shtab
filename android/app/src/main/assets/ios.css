@@ -1,0 +1,101 @@
+/* Personal, opt-in design inspired by Liquid Glass. No effect on other profiles. */
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios]{
+ color-scheme:light;
+ --bg:#eef3ff;--paper:#fbfcff;--soft:#eaf1ff;--ink:#172b4d;--muted:#4b5e7c;
+ --line:#b6c8e4;--blue:#195bbb;--accent:#185bc2;--accent-ink:#fff;
+ --lesson:#eaf3ff;--lesson-stroke:#2664b0;--task:#eef0ff;--task-stroke:#55479d;
+ --plan-task:#55479d;--plan-task-bg:#f0edff;--plan-reminder:#405a80;--plan-reminder-bg:#e9f1fb;
+ --plan-purchase:#824b38;--plan-purchase-bg:#fff0eb;--nav:#eef4ff;
+ --vermeer-gold:#416ba8;--vermeer-bar:#f5f8ff;--vermeer-hero:#f4f8ff;
+ --vermeer-serif:system-ui,-apple-system,sans-serif;
+ --glaze:linear-gradient(150deg,#fffffff6,#eaf2ffd6);
+ --glass-shadow:inset 0 1px 0 #fff,0 6px 20px #29497314;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] body{
+ background:radial-gradient(ellipse at 12% 0%,#dceaff,transparent 58%),radial-gradient(ellipse at 95% 15%,#e8e3ff,transparent 58%),#f2f6ff;
+ background-repeat:no-repeat;color:var(--ink);
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan:has([data-shn]){
+ --shn-gold:#a7bcde;--shn-rule:#7294bd23;--shn-margin:#bdcde4;--shn-past-time:#53617a;
+ --shn-paper:#fdfdff;--shn-paper-bottom:#f0f5ff;--shn-ink:#182d4e;--shn-muted:#4b5e7c;
+ --shn-nav:#edf4ff;--shn-nav-cell:#f7faff;--shn-nav-text:#172b4d;
+ --shn-action:#dcecff;--shn-action-ink:#184d94;--shn-action-press:#d1e4ff;
+ --shn-lesson:#eaf3ff;--shn-lesson-ink:#245391;
+ --shn-task:#f1edff;--shn-task-ink:#534389;
+ --shn-reminder:#eaf1fb;--shn-reminder-ink:#365479;
+ --shn-purchase:#fff0eb;--shn-purchase-ink:#824b38;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] :is(#shtab-nav,#dayPlan .shn-heading){
+ background:var(--glaze);border-color:#b6c9e8;box-shadow:var(--glass-shadow);border-radius:24px;
+}
+@supports(backdrop-filter:blur(8px)){
+ html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] :is(#shtab-nav,#dayPlan .shn-heading){backdrop-filter:blur(12px) saturate(135%)}
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan .shn-heading .shn-title-row>h2,
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan .shn-sheet-title h3{
+ font-family:system-ui,-apple-system,sans-serif;letter-spacing:-.03em;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan .shn-page-nav{
+ border-color:#c5d5ee;border-radius:999px;margin-top:3px;padding:2px;gap:4px;
+ background:#dce8f8aa;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan .shn-page-nav time{
+ text-transform:none;letter-spacing:.015em;font-weight:720;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan .shn-page-nav button{
+ inline-size:44px;block-size:44px;min-height:44px;border-radius:50%;
+ color:#1956ad;background:#f9fbff;box-shadow:inset 0 1px 0 #fff,0 1px 4px #29456f20;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan .shn-day-controls>:is(#dayOpenOnly,.shn-today),
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan .shn-day-controls>:is(#dayOpenOnly,.shn-today)::before{
+ border-radius:50%;color:#184d94;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan .layout > section.pane[data-shn]{
+ border-radius:22px;border-color:#bfcee6;box-shadow:var(--glass-shadow);padding-inline-start:10px;margin-inline:1px;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn]::before{display:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] #timeline>.row .plan-copy{border-radius:13px}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan #mastClock .flip-card,
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan #mastClock :is(.flip-top,.flip-bottom){
+ background:#edf4ff;color:#203d65;box-shadow:none;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan #mastTime{color:#203d65}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] :is(dialog,#notes,#calendar,#overview,#purchases,.accountData){
+ border-radius:22px;background-color:var(--paper);border-color:var(--line);
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] :is(button.primary,button.secondary,button.contact-chip):not(#contactClose){
+ border-radius:999px;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] :is(#shtab-fab,#contactsDialog #contactAdd){
+ border-radius:50%;box-shadow:inset 0 1px 1px #ffffff77,0 5px 16px #2c5aac50;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #contactsDialog #contactClose{border-radius:50%}
+/* Revised iOS mockup: luminance behind the translucent controls, not behind the text. */
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] body{
+ background:
+  linear-gradient(155deg,transparent 71%,#e0f0ffb3 71.2%,#c2dfff9c 95%) 0 0/100% max(100%,100dvh),
+  radial-gradient(ellipse at 94% 24%,#c5e1fc,transparent 60%),
+  radial-gradient(ellipse at 12% 2%,#dceaff,transparent 56%),#edf4ff;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan .shn-heading{
+ background:linear-gradient(135deg,#ffffffb8,#e8f3ffc9);border-color:#ffffffd8;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan .shn-page-nav{
+ background:linear-gradient(110deg,#f6fbffbb,#cfe3fcc7);border-color:#ffffffde;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan .layout > section.pane[data-shn]{
+ background:linear-gradient(135deg,#ffffffb8,#e2f0ffb5);border-color:#ffffffda;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] #timeline>.row .plan-copy{
+ background:linear-gradient(115deg,#ffffffe0,var(--shn-card,var(--shn-lesson)));
+ border:1px solid #ffffffee;border-inline-start:4px solid color-mix(in srgb,var(--shn-card-ink,var(--shn-lesson-ink)) 52%,white);
+ border-radius:16px;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan #mastClock .flip-card,
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan #mastClock :is(.flip-top,.flip-bottom){
+ background:transparent;outline:0;box-shadow:none;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan #mastClock .mast-separator i{background:#52719d}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #shtab-fab{
+ background:linear-gradient(145deg,#2181fc,#075ccd);color:white;
+}

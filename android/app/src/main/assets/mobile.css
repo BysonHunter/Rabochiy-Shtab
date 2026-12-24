@@ -1,0 +1,184 @@
+html.shtab-mobile:not([data-shtab-style=vermeer]),html.shtab-auth:not([data-shtab-style=vermeer]){
+ --bg:#f8f2e9;--paper:#fcf7ef;--line:#dacec1;--blue:#234575;--ink:#102545;--muted:#465a76;--soft:#eae0d4;--green:#256551;
+ --nav:#f8f2e9;--accent:#203d69;--accent-ink:#fff;--lesson:#d8e5f3;--lesson-stroke:#315782;--task:#f1dfbf;--task-stroke:#af7b3b;
+ --amber-bg:#f1dfbf;--amber-ink:#60421e;--clock-tile:#365681;--hero-a:#102545;--hero-b:#254c75;
+}
+html.shtab-mobile:not([data-shtab-style=vermeer])[data-shtab-theme=dark],html.shtab-auth:not([data-shtab-style=vermeer])[data-shtab-theme=dark]{
+ color-scheme:dark;--bg:#101522;--paper:#191f31;--line:#303a53;--blue:#bdc7ff;--ink:#f2f4ff;--muted:#b3bed8;--soft:#282f4b;--green:#a6e4cc;
+ --nav:#161c2c;--accent:#aab5ff;--accent-ink:#171f43;--lesson:#232d50;--lesson-stroke:#a0afff;--task:#302645;--task-stroke:#d0a6f1;
+ --amber-bg:#302719;--amber-ink:#ffd69a;--clock-tile:#555d98;--hero-a:#28274c;--hero-b:#393c78;
+}
+.shtab-mobile .bar{display:none}
+.shtab-mobile main{padding:7px 10px 68px;max-width:660px;min-width:0}
+.shtab-mobile .dashboard,.shtab-mobile .layout{display:block}
+.shtab-mobile:not([data-shtab-style=vermeer]) .hero{border-radius:20px;padding:13px 14px;min-height:112px;margin:0 0 13px;background:linear-gradient(112deg,var(--hero-a),var(--hero-b));display:flex;justify-content:space-between;align-items:center;color:#fff;gap:7px}
+.shtab-mobile:not([data-shtab-style=vermeer]) .hero h1{font-size:clamp(1.6rem,7vw,2.1rem);letter-spacing:-.05em}
+.shtab-mobile:not([data-shtab-style=vermeer]) .hero .eyebrow,.shtab-mobile:not([data-shtab-style=vermeer]) .intro{color:#e2e7ff;font-size:.74rem;line-height:1.35}
+.shtab-mobile:not([data-shtab-style=vermeer]) .intro{margin:5px 0 0;max-width:203px}
+.shtab-mobile .heroControls{display:none}
+.shtab-mobile:not([data-shtab-style=vermeer]) .hero .mast-clock{color:white;min-width:0;background:transparent;border:0;text-align:right;flex:0 0 auto;padding:0}
+.shtab-mobile:not([data-shtab-style=vermeer]) .hero .mast-clock #mastDate,.shtab-mobile:not([data-shtab-style=vermeer]) .hero .mast-clock abbr{color:#eef0ff;font-size:.63rem}
+.shtab-mobile:not([data-shtab-style=vermeer]) .hero .mast-clock .flip-card{background:var(--clock-tile)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .hero .mast-clock .mast-separator i{background:#e2e7ff}
+.shtab-mobile .overview,.shtab-mobile #calendar,.shtab-mobile #calendarSharing,.shtab-mobile #dayPlan,.shtab-mobile #purchases,.shtab-mobile #notes,.shtab-mobile .accountData,.shtab-mobile main>footer,.shtab-mobile main>form[action="/logout"]{display:none}
+.shtab-mobile:not([data-shtab-tab=today]) .hero{display:none}
+.shtab-mobile[data-shtab-tab=today] #dayPlan,.shtab-mobile[data-shtab-tab=calendar] :is(#overview,#calendar),.shtab-mobile[data-shtab-tab=calendar] #calendarSharing:not([hidden]),.shtab-mobile[data-shtab-tab=purchases] #purchases,.shtab-mobile[data-shtab-tab=notes] #notes,.shtab-mobile[data-shtab-tab=settings] :is(.accountData, main>footer,main>form[action="/logout"]){display:block}
+.shtab-mobile:not([data-shtab-style=vermeer]) .pane,.shtab-mobile:not([data-shtab-style=vermeer]) .month-grid,.shtab-mobile:not([data-shtab-style=vermeer]) .qitem,.shtab-mobile:not([data-shtab-style=vermeer]) .summary .stat{background:var(--paper);border-color:var(--line)}
+.shtab-mobile .day-column .queue{margin-top:12px}
+.shtab-mobile:not([data-shtab-style=vermeer]) .overview-head{background:var(--paper);padding:13px 10px 8px}
+.shtab-mobile .overview-title-row{display:flex;align-items:flex-start;flex-direction:column;gap:7px}
+.shtab-mobile .overview-title-row .calendar-modes{width:100%;justify-content:space-between}
+.shtab-mobile .overview-title-row .calendar-modes button{flex:1}
+.shtab-mobile .overview-body{padding-left:7px;padding-right:7px}
+.shtab-mobile .overview-footer span{display:none}
+.shtab-mobile .dates{margin:0 0 11px;gap:7px;display:grid;grid-template-columns:1fr}
+.shtab-mobile .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%}
+.shtab-mobile:not([data-shtab-style=vermeer]) .day{min-width:0;padding:4px 1px;border-radius:11px;background:var(--paper);color:var(--muted)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .day[aria-pressed=true],.shtab-mobile:not([data-shtab-style=vermeer]) .primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.shtab-mobile .weekControls{justify-self:end}
+.shtab-mobile .summary{gap:4px}
+.shtab-mobile .stat{padding:6px;min-width:0;display:grid;gap:1px}
+.shtab-mobile .stat span{font-size:.72rem;overflow-wrap:anywhere}
+.shtab-mobile .paneHead{padding:13px 11px 9px}
+.shtab-mobile .items,.shtab-mobile .qitems{padding-inline:9px}
+.shtab-mobile .row{grid-template-columns:1fr;gap:3px}
+.shtab-mobile:not([data-shtab-style=vermeer]) .row{background:var(--lesson);border-left-color:var(--lesson-stroke)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .row.task{background:var(--task);border-left-color:var(--task-stroke)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .row.free,.shtab-mobile:not([data-shtab-style=vermeer]) .tip{background:var(--soft)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .hours,.shtab-mobile:not([data-shtab-style=vermeer]) .counter,.shtab-mobile:not([data-shtab-style=vermeer]) .tag,.shtab-mobile:not([data-shtab-style=vermeer]) .calendar-modes{background:var(--soft);border-color:var(--line);color:var(--muted)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .calendar-modes button{color:var(--muted)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .calendar-modes button[aria-pressed=true]{color:var(--blue);background:var(--paper);border-color:var(--line)}
+.shtab-mobile:not([data-shtab-style=vermeer]) :is(.secondary,.ghost,.period-controls button,.qitem button){background:var(--paper);color:var(--blue);border-color:var(--line)}
+.shtab-mobile:not([data-shtab-style=vermeer]) :is(input,textarea,select,dialog){background:var(--paper);color:var(--ink);border-color:var(--line)}
+.shtab-mobile:not([data-shtab-style=vermeer]) :is(.month-cell,.weekday,.week-day,.overview-day,.overview-empty,.selected-day,.day-empty,.event-list,.rules>li,.rule,.note-confirm,.overview-head,.calendar-switch){background-color:var(--paper);border-color:var(--line);color:var(--ink)}
+.shtab-mobile:not([data-shtab-style=vermeer]) :is(.month-cell.is-selected,.month-cell.is-today){background:var(--soft)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .month-cell.is-outside{color:var(--muted)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .kind-lesson{--event-ink:var(--ink);--event-bg:var(--lesson)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .kind-task{--event-ink:var(--ink);--event-bg:var(--task)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .kind-deadline{--event-ink:var(--amber-ink);--event-bg:var(--amber-bg)}
+.shtab-mobile .shtab-buy-banner{margin-bottom:13px;background:var(--amber-bg);color:var(--amber-ink);border-radius:15px;display:flex;align-items:center;justify-content:space-between;padding:13px}
+.shtab-buy-banner small,.shtab-buy-banner strong{display:block}.shtab-buy-banner small{font-weight:750;font-size:.68rem;letter-spacing:.1em}.shtab-buy-banner strong{font-size:1.45rem}
+/* Keep the right rail fixed and reserve its width before laying out the page. */
+html.shtab-mobile{--rail-width:clamp(52px,13vw,60px)}
+html.shtab-mobile body{padding-right:var(--rail-width)}
+.shtab-mobile #shtab-nav{
+ position:fixed;inset:0 0 0 auto;width:var(--rail-width);
+ display:flex;flex-direction:column;justify-content:safe center;gap:4px;
+ padding:6px 3px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+ border-left:1px solid var(--line);background:var(--nav,var(--paper,#f8f2e9));z-index:90;
+}
+.shtab-mobile #shtab-nav button{
+ flex:0 0 auto;min-width:0;min-height:53px;width:100%;padding:5px 2px;
+ display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:2px;
+ border:1px solid transparent;border-radius:9px;background:transparent;
+ color:var(--muted);text-align:center;position:relative;
+}
+.shtab-mobile #shtab-nav button[aria-current=page]{
+ color:var(--accent,var(--blue));background:var(--soft);border-color:var(--line);
+ box-shadow:inset -2px 0 #c39952;
+}
+.shtab-mobile #shtab-nav button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+/* Keep button names for TalkBack, but show only the pictograms. */
+.shtab-mobile #shtab-nav button>span:last-child:not(.shtab-icon){
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.shtab-icon{width:36px;height:28px;display:grid;place-items:center;position:relative}
+.shtab-mobile #shtab-nav .shtab-icon svg{width:24px;height:24px}
+#shtab-count{position:absolute;top:-3px;right:0;font:750 .60rem system-ui;background:#ffc776;color:#39240a;border-radius:12px;padding:1px 4px}
+.shtab-mobile #shtab-fab{
+ position:fixed;right:max(calc(var(--rail-width) + 10px),calc((100vw - 640px + var(--rail-width))/2));
+ bottom:10px;z-index:89;width:47px;height:47px;background:var(--accent);color:var(--accent-ink);
+ border:0;border-radius:13px;box-shadow:0 5px 13px #151b4e50;display:grid;place-items:center;
+}
+.shtab-mobile [hidden],.shtab-mobile #shtab-fab[hidden]{display:none!important}
+.shtab-mobile #notice:not(:empty){bottom:65px;right:calc(var(--rail-width) + 10px);max-width:calc(100% - var(--rail-width) - 26px);z-index:95}
+.shtab-auth:not([data-shtab-style=vermeer]) body{min-height:100dvh;background:var(--bg);color:var(--ink)}
+.shtab-auth:not([data-shtab-style=vermeer]) main{background:var(--paper);border-color:var(--line)}
+.shtab-auth:not([data-shtab-style=vermeer]) a,.shtab-auth:not([data-shtab-style=vermeer]) .tag{color:var(--blue)}
+.shtab-auth:not([data-shtab-style=vermeer]) input{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.shtab-auth:not([data-shtab-style=vermeer]) button{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.shtab-auth:not([data-shtab-style=vermeer])[data-shtab-theme=dark] .msg,.shtab-mobile:not([data-shtab-style=vermeer])[data-shtab-theme=dark] :is(.danger,.late,[role=alert]){color:#ffb6a8}
+.shtab-mobile:not([data-shtab-style=vermeer])[data-shtab-theme=dark] .note-card{color:#26233c}
+@media (max-width:360px){.shtab-mobile .hero .mast-clock .mast-digits{font-size:.91rem}.shtab-mobile .hero{padding-inline:10px}.shtab-mobile main{padding-inline:9px}}
+@media (prefers-reduced-motion:reduce){.shtab-mobile *{scroll-behavior:auto!important}}
+.shtab-mobile:not([data-shtab-style=vermeer]) :is(.month-weekday,.week-date,.calendar-detail,.week-agenda-day,.cal-empty){background:var(--paper);color:var(--muted);border-color:var(--line)}
+.shtab-mobile:not([data-shtab-style=vermeer]) :is(.event-meta,.month-more){color:var(--muted)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .date-pill{color:inherit}
+.shtab-mobile:not([data-shtab-style=vermeer]) .notes-body,.shtab-mobile:not([data-shtab-style=vermeer]) .purchase-body{background:var(--paper)}
+.shtab-mobile:not([data-shtab-style=vermeer])[data-shtab-theme=dark] #noteText{color:#26233c;background:var(--note-bg,#fff3bf)}
+.shtab-mobile .hero{flex-direction:row;text-align:left}
+.shtab-mobile .hero .mast-clock{align-self:center}
+.shtab-mobile .hero .mast-clock-line{gap:4px}
+.shtab-mobile .hero .mast-clock #mastDate{max-width:127px}
+.shtab-mobile:not([data-shtab-style=vermeer]) .month-cell.is-today .date-pill{background:var(--accent);color:var(--accent-ink)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .calendar-legend i.kind-lesson{background:var(--lesson-stroke)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .calendar-legend i.kind-task{background:var(--task-stroke)}
+.shtab-mobile:not([data-shtab-style=vermeer]) .calendar-detail a{color:var(--blue)}
+.shtab-mobile .day-column{scroll-margin-top:6px}
+
+/* The web theme owns its surfaces and title art; these are shell-only spacing and controls. */
+html[data-shtab-style=vermeer].shtab-mobile .hero {min-width:0;gap:10px}
+html[data-shtab-style=vermeer].shtab-mobile .hero .mast-clock {flex:0 0 auto;min-width:0}
+html[data-shtab-style=vermeer].shtab-mobile #dayPlan .row {display:grid;grid-template-columns:minmax(0,1fr)}
+/* The day chips and the calendar must fit the column left of the rail. */
+html.shtab-mobile .days .day{min-width:0;padding:4px 1px}
+html.shtab-mobile .days .day span{font-size:.72rem}
+html.shtab-mobile .overview-title-row .calendar-modes button{min-width:0;padding-inline:4px}
+html.shtab-mobile .days{gap:3px}
+html.shtab-mobile .days .day b{font-size:.82rem;font-variant-numeric:tabular-nums}
+
+
+/* Keep free windows in the timeline, not in the top summary. */
+html.shtab-mobile .inline-notices #stats .stat-window{display:none}
+html.shtab-mobile[data-shtab-tab=today] .inline-notices #stats:not([hidden]){
+ grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+/* Android drawer: use the whole width until the edge handle is dragged in. */
+html.shtab-mobile body{padding-right:0}
+html.shtab-mobile #shtab-drawer-shade{
+ position:fixed;inset:0;background:#111a36;opacity:0;visibility:hidden;pointer-events:none;
+ transition:opacity .20s ease-out,visibility .20s;z-index:90;touch-action:pan-y;
+}
+html.shtab-mobile #shtab-drawer-shade.is-open{opacity:.13;visibility:visible;pointer-events:auto}
+html.shtab-mobile #shtab-nav{
+ z-index:92;transform:translateX(100%);visibility:hidden;pointer-events:none;
+ transition:transform .23s cubic-bezier(.22,.74,.28,1),visibility .23s;
+ box-shadow:0 0 25px #0e153c34;touch-action:pan-y pinch-zoom;
+}
+html.shtab-mobile #shtab-nav.is-open{transform:translateX(0);visibility:visible;pointer-events:auto}
+html.shtab-mobile #shtab-edge{
+ position:fixed;inset:50% 0 auto auto;transform:translateY(-50%);
+ width:26px;height:min(148px,50dvh);min-width:0;min-height:0;
+ display:grid;place-items:center;touch-action:pan-y pinch-zoom;
+ padding:0;border:0;border-radius:12px 0 0 12px;background:transparent;
+ color:var(--blue,#315782);z-index:89;
+}
+html.shtab-mobile #shtab-edge::before{
+ content:"";position:absolute;right:2px;top:50%;transform:translateY(-50%);
+ width:11px;height:40px;border-radius:9px 0 0 9px;
+ background:var(--paper,#fcf7ef);border:1px solid var(--line,#dacec1);
+ box-shadow:0 2px 6px #101a3022;pointer-events:none;
+}
+html.shtab-mobile #shtab-edge svg{width:12px;height:16px;z-index:1;margin-left:auto;margin-right:2px;pointer-events:none}
+html.shtab-mobile #shtab-edge:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+html.shtab-mobile #shtab-nav #shtab-drawer-close{min-height:44px}
+html.shtab-mobile #shtab-fab{right:max(10px,calc((100vw - 640px)/2));z-index:88}
+html.shtab-mobile #notice:not(:empty){right:10px;max-width:calc(100% - 24px)}
+@media(prefers-reduced-motion:reduce){
+ html.shtab-mobile #shtab-nav,html.shtab-mobile #shtab-drawer-shade{transition:none}
+}
+
+/* Android toolbar owns the bell once the native bridge answers. */
+html.shtab-mobile[data-native-notices] #inlineNotices{display:none!important}
+
+html.shtab-mobile[data-native-plan-counts] #stats{display:none!important}
+html.shtab-mobile[data-native-plan-counts][data-native-notices][data-native-contacts] main>.inline-notices{display:none!important}
+html.shtab-mobile #shtab-nav #openProjectsCompact:not([hidden]){display:grid;min-height:53px;padding:5px 2px}
+html.shtab-mobile .shtab-plan-counts{
+ display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px;padding:2px 6px 6px;
+ color:var(--ink,#243550);font:500 .77rem/1.35 system-ui,sans-serif;
+}
+html.shtab-mobile .shtab-plan-counts>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+html.shtab-mobile .shtab-plan-counts svg{width:15px;height:15px;color:var(--accent,var(--ink,#243550));flex-shrink:0}
+html.shtab-mobile .shtab-plan-counts b{font-weight:750;font-variant-numeric:tabular-nums;margin-inline-start:2px}

@@ -1,0 +1,7 @@
+Python, Qt and Qt for Python retain their respective copyrights.
+The runtime folders include CPython and PySide6/Shiboken license metadata.
+Qt Widgets, Qt Core and the other Qt libraries here are dynamically linked,
+replaceable files. LGPL v3, with GPL v3 referenced for full terms; see included text.
+Source URLs for Qt, PySide6/Shiboken and Python are listed in README.md.
+Windows includes Microsoft runtime files supplied by the official Python and
+PySide6 redistributions.

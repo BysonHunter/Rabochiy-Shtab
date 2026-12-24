@@ -1,0 +1,68 @@
+/* Only the authenticated personal Android appearance. Never filter photos or saved ink. */
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink][data-shtab-style] {
+ color-scheme:light;
+ --bg:#f7f6f1;--paper:#fcfbf7;--line:#b6b4aa;--ink:#171714;--muted:#504e47;--soft:#eceae2;
+ --nav:#f7f6f1;--blue:#292824;--accent:#24231f;--accent-ink:#fffefa;
+ --lesson:#f7f6f1;--lesson-stroke:#5e5c54;--task:#f7f6f1;--task-stroke:#5e5c54;
+ --amber-bg:#eeede5;--amber-ink:#24231f;--surface:#fcfbf7;--green:#282722;
+ --clock-tile:#292824;--plan-reminder:#494741;--plan-purchase:#24231f;
+ --dock-shell:#f7f6f1;--dock-pressed:#e2e0d7;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan{
+ --shn-col:clamp(54px,16vw,70px);--shn-paper:#f7f6f1;--shn-paper-bottom:#f7f6f1;
+ --shn-ink:#171714;--shn-muted:#55534b;--shn-gold:#969389;--shn-nav:#f7f6f1;--shn-nav-text:#171714;
+ --shn-nav-cell:#f7f6f1;--shn-action:#f7f6f1;--shn-action-ink:#181814;--shn-action-press:#dfddd4;
+ --shn-rule:#dad8cf;--shn-margin:#8b897f;--shn-lesson:#f7f6f1;--shn-task:#f7f6f1;
+ --shn-reminder:#f7f6f1;--shn-purchase:#f7f6f1;--shn-lesson-ink:#31302c;--shn-task-ink:#31302c;
+ --shn-reminder-ink:#31302c;--shn-purchase-ink:#31302c;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan .shn-heading{
+ margin:0 0 7px;padding:4px 2px 6px;border:0;border-bottom:1px solid #6c695e;border-radius:0;
+ background:var(--bg);color:var(--ink);box-shadow:none;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan .shn-heading h2{color:inherit;font:700 clamp(1.05rem,5vw,1.55rem)/1.15 Georgia,serif}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan .shn-page-nav{margin-top:5px;border:0;border-top:1px solid var(--line);border-radius:0}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan .shn-page-nav button{background:transparent;color:var(--ink);box-shadow:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] .shn-ink-date:not([hidden]){display:grid;min-width:0;gap:3px;padding:7px 0 5px;text-align:center;color:var(--ink)}
+.shn-ink-date strong{font:700 clamp(1.4rem,7.4vw,2.4rem)/1.07 Georgia,serif;overflow-wrap:anywhere}
+.shn-ink-date span{font:500 .9rem/1.1 Georgia,serif;text-transform:capitalize}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan .layout>section.pane[data-shn]{
+ margin-inline:0;padding:5px 2px 6px;border:0;border-radius:0;background:var(--bg);box-shadow:none;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-shn]::before{display:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-shn] #timeline{background:none;gap:0}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-shn] #timeline>.row{background:none;border-bottom:1px solid var(--line);align-items:start}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-shn] #timeline>.row>.plan-copy{
+ background:none;color:var(--ink);border-inline-start:1px solid var(--line);border-radius:0;padding-inline-start:9px;min-height:54px;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-shn] #timeline>.row:has(.day-reminder-check)>.plan-copy{min-height:68px}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-shn] #timeline>.row>.plan-copy>strong{font:700 clamp(.96rem,4.2vw,1.18rem)/1.2 Georgia,serif}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-shn] #timeline>.row>.time{
+ color:var(--ink);font:700 clamp(.92rem,4.45vw,1.3rem)/1.19 Georgia,serif;font-variant-numeric:tabular-nums;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan .shn-sheet-title h3{color:var(--ink)}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan #mastTime :is(.flip-top,.flip-bottom,.flip-face,.flip-digit){background:#292824;color:#fffefa;border-color:#393831;text-shadow:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan #mastTime .mast-separator i{background:#24231f}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #todayUnplannedPurchases:not([hidden]){border:0;border-top:1px dashed #646258;border-radius:0;background:var(--bg);box-shadow:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #todayUnplannedPurchases h3{font:700 1.24rem Georgia,serif}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #todayUnplannedPurchases ul li{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] :is(#shtab-valley-calendar-dock,#shtab-nav,#purchaseChecklistDialog){background:var(--bg);color:var(--ink);border-color:#777568;box-shadow:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] :is(#shtab-valley-calendar-dock,#shtab-nav) button{color:var(--ink);border-color:var(--line);box-shadow:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #shtab-valley-calendar-dock button.valley-add{background:#171714!important;color:#fffefa!important;border-color:#171714!important}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #shtab-nav button[aria-current=page]{background:#e2e0d7;color:#171714}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] :is(.primary,.day-reminder-check[aria-checked=true]){background:#24231f;color:#fffefa;border-color:#24231f}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] .month-cell.is-today .date-pill{background:#24231f;color:#fffefa}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink][data-shtab-style]{
+ --dock-surface:#f7f6f1;--dock-bg:#f7f6f1;--dock-text:#171714;--dock-border:#777568;--dock-line:#777568;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink][data-shtab-unified-dock] #shtab-valley-calendar-dock:not([hidden]){
+ background:#f7f6f1;border-color:#777568;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan :is(.shn-today,.shn-hide-done,.plan-day-filter,.reference-free-toggle,.shn-icon-button){filter:grayscale(1)}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan .shn-heading button:not([hidden]),
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan .reference-free-toggle,
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-plan-past-row]>.time{filter:grayscale(1)}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] :is(#dayPlan,#purchases,#calendar,#overview) :is(.ghost,.secondary,.segment-btn):not([aria-pressed=true]){
+ background:#f7f6f1;color:#24231f;border-color:#a6a397;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] .month-count i{filter:grayscale(1)}

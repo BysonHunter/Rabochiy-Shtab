@@ -1,0 +1,110 @@
+#compactContacts{display:inline-flex;align-items:center;font-size:.81rem;padding:.38rem .55rem}
+.tri-desktop #compactContacts,html.shtab-mobile #compactContacts,html.shtab-mobile #topContacts{display:none!important}
+#contactsDialog{box-sizing:border-box;width:min(960px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 28px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 20px 66px #11172558;font:inherit;text-align:left}
+#contactsDialog::backdrop{background:#121c2c75}
+.contacts-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px clamp(12px,3vw,26px);background:var(--soft);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.contacts-head h2,.contact-title h3{margin:0;font:700 clamp(1.35rem,4vw,2rem)/1.15 var(--vermeer-serif,Georgia,serif)}
+.contacts-head .eyebrow{margin:0 0 3px;font-size:.66rem}
+.contacts-actions,.contact-card-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.contacts-head .secondary{min-width:42px}
+.contacts-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch}
+.contacts-catalog,.contact-details{padding:14px clamp(12px,2.4vw,24px);min-width:0}
+.contact-details{border-left:1px solid var(--line)}
+.contacts-search{display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--paper);border:1px solid var(--line);border-radius:9px}
+.contacts-search span{font-size:1.55rem}
+#contactsDialog .contacts-search input{border:0;background:transparent;padding:.65rem 0;min-width:0;color:var(--ink)}
+.contact-filters{display:flex;flex-wrap:wrap;gap:6px;margin:.65rem 0}
+#contactsDialog .contact-chip{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;font-size:.8rem;padding:.34rem .65rem}
+#contactsDialog .contact-chip[aria-pressed=true]{color:var(--accent-ink);background:var(--accent)}
+.contacts-group{font-size:.83rem;margin:14px 0 2px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px}
+.contact-rows{padding:0;margin:0;list-style:none}
+.contact-row{display:flex;align-items:center;min-width:0;gap:5px;border-bottom:1px solid var(--line)}
+.contact-row.is-selected{background:var(--soft)}
+#contactsDialog .contact-name{display:flex;flex:1;align-items:center;gap:8px;padding:5px 3px;text-align:left;color:var(--ink);background:transparent;border:0;min-width:0}
+.contact-name-lines{overflow:hidden;min-width:0}
+.contact-name strong,.contact-name small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
+.contact-name small,.contact-tag,.contact-empty,#contactStatus,#contactFormStatus,.contact-card-status{color:var(--muted);font-size:.81rem}
+.contact-avatar{display:grid;place-items:center;flex:0 0 auto;width:35px;height:35px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font:700 .88rem/1 Georgia,serif}
+.contact-avatar.large{width:53px;height:53px;font-size:1.1rem}
+.contact-star{color:var(--vermeer-gold,#99804d)}
+.contact-dial,.contact-call{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-decoration:none}
+.contact-dial{color:var(--ink)}.contact-call{color:var(--accent-ink);background:var(--accent);border-radius:8px;padding:0 10px}
+.contact-dial svg,.contact-call svg{width:18px;height:18px;flex-shrink:0}.contact-call svg{margin-right:5px}
+.contact-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.contact-title h3{font-size:1.3rem;overflow-wrap:anywhere}
+.contact-tag{padding:2px 6px;border-radius:5px;background:var(--soft)}
+.contact-number{font-variant-numeric:tabular-nums;user-select:text;margin:.6rem 0}
+.contact-card-actions{margin:.5rem 0}
+.contact-note-text{margin:.25rem 0 .65rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.contact-linked{border-top:1px solid var(--line);margin:.7rem 0;padding:.6rem 0;display:grid;justify-items:start;gap:6px}
+#contactsDialog h4{margin:0 0 4px;font-size:.91rem}
+#contactsDialog .contact-note{line-height:1.3;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap;width:100%;max-height:6.5em;overflow:auto;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+#contactsDialog .contact-note[data-tone=sky]{border-inline-start:4px solid #6c94bb}#contactsDialog .contact-note[data-tone=rose]{border-inline-start:4px solid #b67885}
+#contactsDialog .contact-note[data-tone=sun]{border-inline-start:4px solid #ba9b57}#contactsDialog .contact-note[data-tone=stone]{border-inline-start:4px solid #9a8abd}
+.contact-confirm{background:var(--soft);border:1px solid var(--line);padding:.5rem;border-radius:8px}
+#contactsDialog [hidden]{display:none!important}
+#contactBack{display:none}
+#contactForm{display:grid;gap:7px}#contactForm h3{margin:0}#contactForm input:not([type=checkbox]),#contactForm textarea{width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px;box-sizing:border-box}#contactForm textarea{font:inherit}
+#contactForm .contact-check{display:flex;align-items:center;gap:6px}#contactForm .contact-check input{width:auto}
+#contactStatus:empty,#contactFormStatus:empty,.contact-card-status:empty{display:none}
+@media(max-width:700px){
+ #contactsDialog{width:calc(100% - 12px);max-height:calc(100dvh - 16px)}
+ .contacts-body{display:block}.contact-details{display:none;border:0}.contact-details.contact-selected{display:block;background:var(--paper);border-top:1px solid var(--line);border-radius:12px 12px 0 0}
+ .contacts-body:has(.contact-selected) .contacts-catalog{max-height:28dvh;overflow:auto}
+ #contactsDialog:has(#contactForm:not([hidden])) .contacts-catalog{display:none}
+ #contactBack{display:inline-flex;margin-bottom:.65rem}.contacts-head p.eyebrow{display:none}
+ #contactsDialog button,#contactsDialog .contact-call{min-height:42px}
+}
+.contact-link-existing{width:100%;min-width:0;font-size:.83rem;color:var(--ink)}.contact-link-existing select{display:block;width:100%;min-width:0;margin:6px 0}
+#noteContactLabel{padding:0 12px}
+#contactImport{display:inline-flex;align-items:center;width:fit-content;min-height:42px;padding:4px 10px;text-decoration:none}
+.contact-digital:empty{display:none}.contact-digital{display:grid;gap:6px;margin:.6rem 0}
+.contact-channel{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;padding:5px 0;border-top:1px solid var(--line)}
+.contact-channel>div{min-width:0;overflow-wrap:anywhere;user-select:text}.contact-channel small{display:block;color:var(--muted)}
+.contact-channel a{color:inherit;text-underline-offset:.2em}
+.contact-incoming{display:grid;gap:.45rem}.contact-incoming-card{display:grid;gap:4px;padding:.65rem;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.contact-incoming-card small{color:var(--muted)}
+
+/* Keep the phone's contact-list header to one stable row. */
+@media(max-width:700px){
+ #contactsDialog .contacts-head{padding:7px 12px;gap:8px;min-width:0}
+ #contactsDialog .contacts-head>div:first-child{min-width:0}
+ #contactsDialog #contactsHeading{font-size:clamp(1.2rem,4.5vw,1.42rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #contactsDialog .contacts-head .contacts-actions{flex:0 0 auto;flex-wrap:nowrap;gap:6px}
+ #contactsDialog .contacts-head :is(#contactAdd,#contactClose){display:inline-grid;place-items:center;min-inline-size:44px;min-block-size:44px;padding:0 10px;white-space:nowrap;line-height:1}
+ #contactsDialog .contacts-head #contactClose{inline-size:44px;font-size:1.3rem}
+}
+@media(max-width:360px){
+ #contactsDialog .contacts-head #contactAdd{inline-size:44px;font-size:0}
+ #contactsDialog .contacts-head #contactAdd::before{content:"＋";font-size:1.25rem}
+}
+
+#contactAdd .contact-add-icon{display:none}
+@media(max-width:700px){
+ #contactsDialog[open]{display:flex;flex-direction:column;overflow:hidden}
+ #contactsDialog .contacts-head{position:static;flex:none}
+ #contactsDialog .contacts-body{overflow:auto;min-block-size:0;overscroll-behavior:contain}
+ #contactsDialog:not(:has(.contact-selected)) .contacts-catalog{padding-block-end:68px}
+ #contactsDialog .contacts-head #contactAdd{
+  position:absolute;z-index:3;inset:auto 10px max(10px,env(safe-area-inset-bottom)) auto;
+  inline-size:47px;block-size:47px;padding:0;border:0;border-radius:13px;
+  background:var(--accent,var(--blue));color:var(--accent-ink,#fff);
+  box-shadow:0 5px 13px #151b4e50;
+ }
+ #contactsDialog .contacts-head #contactAdd::before{content:none}
+ #contactsDialog .contacts-head #contactAdd .contact-add-icon{display:block;width:24px;height:24px}
+ #contactsDialog .contacts-head #contactAdd .contact-add-label,
+ #contactsDialog:has(.contact-selected) .contacts-head #contactAdd{display:none}
+}
+
+/* The plus is painted by the button, including with cached HTML or hidden SVGs. */
+html.shtab-mobile #shtab-fab{border-radius:50%}
+@media(max-width:700px){
+ #contactsDialog .contacts-head #contactAdd{border-radius:50%}
+ #contactsDialog .contacts-head #contactAdd .contact-add-icon{display:none}
+ #contactsDialog .contacts-head #contactAdd::before,
+ #contactsDialog .contacts-head #contactAdd::after{
+  content:"";display:block;position:absolute;inset:50% auto auto 50%;
+  border:0;border-radius:20px;transform:translate(-50%,-50%);pointer-events:none;
+ }
+ #contactsDialog .contacts-head #contactAdd::before{width:20px;height:0;border-top:2.5px solid currentColor}
+ #contactsDialog .contacts-head #contactAdd::after{width:0;height:20px;border-left:2.5px solid currentColor}
+}

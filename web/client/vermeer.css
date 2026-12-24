@@ -1,0 +1,2105 @@
+/* A daylight palette for the planner, independent of account state and data. */
+html[data-shtab-style=vermeer]{
+ --bg:#f4efe6;--paper:#fbf8f1;--line:#d8d0c3;--blue:#19345d;--ink:#172b49;--muted:#495469;--soft:#ece5d9;
+ --nav:#fbf8f1;--accent:#19345d;--accent-ink:#fff9ed;--lesson:#d5e0ed;--lesson-stroke:#48688f;
+ --task:#f0dfc0;--task-stroke:#956626;--amber-bg:#efdfc3;--amber-ink:#593a14;--clock-tile:#203657;
+ --vermeer-bar:#132747;--vermeer-gold:#ddb66d;--vermeer-hero:#f8f0e2;--vermeer-serif:Georgia,"Times New Roman",serif;
+}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]{
+ color-scheme:dark;--bg:#141b28;--paper:#1e2939;--line:#42516a;--blue:#c3d6f1;--ink:#f7ecd9;--muted:#c2cbd8;--soft:#29364a;
+ --nav:#172237;--accent:#c5d7ee;--accent-ink:#162744;--lesson:#283d58;--lesson-stroke:#90b3dd;
+ --task:#403421;--task-stroke:#e1b976;--amber-bg:#493920;--amber-ink:#f5d6a5;--clock-tile:#34496a;
+ --vermeer-hero:#1d293b;
+}
+[data-shtab-style=vermeer] .bar{background:var(--vermeer-bar);color:#fff7e8;border-color:#263e60}
+[data-shtab-style=vermeer] :is(.brand,.hero h1,.paneHead h2,.overview h2,.tri-num,.tri-day h4,.tri-month-head strong){font-family:var(--vermeer-serif);letter-spacing:0}
+[data-shtab-style=vermeer] .brand{font-weight:700}
+[data-shtab-style=vermeer] .tri-nav button{color:#f7ecd9;border-radius:0;padding:7px 11px;border-bottom:2px solid transparent;font:600 .93rem var(--vermeer-serif)}
+[data-shtab-style=vermeer] .tri-nav button:is(.tri-top-active,:hover){color:#fff9ee;background:transparent;border-bottom-color:var(--vermeer-gold)}
+html[data-shtab-style=vermeer] .hero{
+ background:var(--vermeer-hero);color:var(--ink);border:1px solid var(--line);
+ border-radius:11px;padding:12px;align-items:center;gap:clamp(10px,2.2vw,24px);min-height:132px;
+}
+.hero-art{
+ display:block;flex:none;width:clamp(100px,25%,280px);height:auto;aspect-ratio:2/1;
+ object-fit:cover;border-radius:7px;
+}
+.hero-title{flex:1;min-width:0}
+[data-shtab-style=vermeer] .hero h1{font-size:clamp(2rem,4.3vw,3.55rem);line-height:1.04}
+[data-shtab-style=vermeer] .hero .eyebrow{display:none}
+.vermeer-date{margin:.45rem 0 0;color:var(--muted);font:500 1rem/1.3 var(--vermeer-serif)}
+[data-shtab-style=vermeer] :is(.pane,.stat,.overview-head,.month-grid,.overview-footer,.tri-month,.tri-day,.tri-visible .day-column>.layout>.queue){background:var(--paper);border-color:var(--line);box-shadow:none}
+[data-shtab-style=vermeer] .tri-visible .overview{background:transparent}
+[data-shtab-style=vermeer] .overview-head>.calendar-switch:not([hidden]),[data-shtab-style=vermeer] :is(.tri-add,.tri-full,.tri-day>header){border-color:var(--line)}
+[data-shtab-style=vermeer] .tri-day>header{background:#f1ebe0}
+[data-shtab-style=vermeer] .tri-day.tri-selected>header{background:#e8eaf0}
+[data-shtab-style=vermeer] :is(.tri-selected .tri-num,.tri-mini-date.tri-start){background:var(--accent);color:var(--accent-ink)}
+[data-shtab-style=vermeer] .tri-mini-date.tri-range:not(.tri-start){background:#e7eaf0}
+[data-shtab-style=vermeer] .tri-record.lesson,[data-shtab-style=vermeer] .row.lesson{background:var(--lesson);border-color:var(--lesson-stroke);color:var(--ink)}
+[data-shtab-style=vermeer] .tri-record.task,[data-shtab-style=vermeer] .row.task{background:var(--task);border-color:var(--task-stroke);color:var(--ink)}
+[data-shtab-style=vermeer] .tri-record{border:0;border-left:3px solid transparent}
+[data-shtab-style=vermeer] .tri-record.gap{background:var(--paper);border:1px dashed var(--line)}
+[data-shtab-style=vermeer] .tri-record.task .tri-stamp>span{background:#e7d4b0;color:#563a16}
+[data-shtab-style=vermeer] .tri-legend i.task,[data-shtab-style=vermeer] .tri-mini-grid i.task{background:#956626}
+[data-shtab-style=vermeer] .tri-mini-grid .tri-start i.task{background:#f2d394}
+[data-shtab-style=vermeer] :is(.tri-kicker,.tri-day header small,.tri-month-head button,.tri-add,.tri-full){color:var(--muted)}
+[data-shtab-style=vermeer] .overview .kind-lesson{--event-ink:var(--ink);--event-bg:var(--lesson)}
+[data-shtab-style=vermeer] .overview .kind-task{--event-ink:var(--ink);--event-bg:var(--task)}
+[data-shtab-style=vermeer] .overview .kind-deadline{--event-ink:var(--amber-ink);--event-bg:var(--amber-bg)}
+html[data-shtab-style=vermeer].shtab-mobile .hero{
+ flex-direction:row;align-items:center;gap:8px;min-height:0;padding:8px;
+}
+html[data-shtab-style=vermeer].shtab-mobile .hero-art{
+ flex:1 1 0;min-width:0;height:clamp(66px,22vw,108px);width:0;object-position:center;
+}
+html[data-shtab-style=vermeer].shtab-mobile .hero-title{
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+html[data-shtab-style=vermeer].shtab-mobile .hero .mast-clock{
+ align-self:center;padding:5px;border-radius:7px;background:var(--vermeer-bar);color:#fff7e8;
+}
+html[data-shtab-style=vermeer].shtab-mobile #shtab-nav button[aria-current=page]{box-shadow:inset 0 -2px var(--vermeer-gold)}
+@media(max-width:620px){
+ html[data-shtab-style=vermeer]:not(.shtab-mobile) .hero{flex-direction:row;flex-wrap:wrap}
+ html[data-shtab-style=vermeer]:not(.shtab-mobile) .heroControls{margin-inline-start:auto}
+}
+
+/* Gold punctuation stays legible against both the navy masthead and mobile tile. */
+html[data-shtab-style=vermeer] .mast-separator{
+ width:.43em;gap:.22em;flex:none;margin-inline:.025em;
+}
+html[data-shtab-style=vermeer] .mast-separator i{
+ display:block;width:.2em;height:.2em;min-width:3px;min-height:3px;
+ background:#f6cb7e;animation:mast-vermeer-blink 2s steps(1,end) infinite;
+}
+html[data-shtab-style=vermeer] .mast-separator i+i{animation-delay:-1s}
+@keyframes mast-vermeer-blink{0%{opacity:1}50%{opacity:.42}}
+@media(prefers-reduced-motion:reduce){
+ html[data-shtab-style=vermeer] .mast-separator i{animation:none}
+}
+
+.task-project-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px 8px}
+.task-project-field>label{min-width:0}
+#newProjectFields{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+@media(max-width:365px){.task-project-field,#newProjectFields{grid-template-columns:1fr}.task-project-field button{justify-self:start}}
+
+html.tri-desktop #openTodos{display:none!important}
+#todoDialog{width:min(650px,calc(100% - 24px));max-height:calc(100dvh - 26px);padding:16px;background:var(--paper);color:var(--ink);border-color:var(--line)}
+#todoHeading{font-family:var(--vermeer-serif);font-size:1.75rem;line-height:1.1}
+#todoDialog .eyebrow{font-size:.64rem;color:var(--blue)}
+.todo-tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}
+#todoStatus:not(:empty){margin-bottom:8px}
+#todoList{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.todo-row{min-width:0;display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:stretch;gap:4px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--task)}
+.todo-row.todo-done{background:var(--soft)}
+.todo-state,.todo-name{border:0;background:transparent;color:var(--ink);border-radius:6px;min-height:44px}
+.todo-state{font-size:1.2rem;color:var(--blue)}
+.todo-name{text-align:left;padding:5px 8px;overflow-wrap:anywhere}
+.todo-name small{display:block;color:var(--muted);font-size:.81rem;margin-top:3px}
+.todo-done .todo-name strong{text-decoration:line-through}
+.todo-delete{margin:auto 0;padding-inline:8px;font-size:.8rem}
+.todo-row button:hover{background:var(--paper)}
+html.shtab-mobile #todoDialog .calendar-modes{background:var(--soft)}
+html.shtab-mobile #todoDialog .calendar-modes [aria-pressed=true]{background:var(--paper)}
+
+.purchase-input{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) auto;align-items:end}
+.purchase-input:has(.purchase-for[hidden]){grid-template-columns:minmax(0,1fr) auto}
+.purchase-for,.purchase-toolbar>label{color:var(--muted);font-size:.76rem;gap:2px}
+.purchase-for select,.purchase-toolbar select,.purchase-recipient{width:auto;min-width:0;background:var(--paper);color:var(--ink);border-color:var(--line)}
+.purchase-toolbar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.purchase-toolbar select,.purchase-recipient{min-height:36px;font-size:.81rem;padding:4px 8px}
+#purchaseList .actions{align-items:center}
+@media(max-width:450px){.purchase-input:has(.purchase-for:not([hidden])){grid-template-columns:minmax(0,1fr) auto}.purchase-input:has(.purchase-for:not([hidden]))>input{grid-column:1/-1}}
+
+.purchase-notify{margin:-3px 0 12px;color:var(--ink);font-size:.88rem}
+.notices-launch{position:relative;display:grid;place-items:center;min-width:40px;height:40px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.bar .notices-launch{background:#20385b;color:#fff4db;border-color:#516688}
+.notice-number{position:absolute;inset:1px 0 auto auto;border-radius:12px;background:#edd3a1;color:#352508;padding:0 4px;font-size:.67rem;font-weight:800;line-height:1.55}
+.inline-notices{display:none}
+.stat .stat-compact-label{display:none}
+html.shtab-mobile .inline-notices{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-bottom:6px}
+html.shtab-mobile .inline-notices:not(:has(> :not([hidden]))){display:none}
+html.shtab-mobile:not([data-shtab-tab=today]) .inline-notices:has(>button[hidden]){display:none}
+html.shtab-mobile:not([data-shtab-tab=today]) .inline-notices #stats{display:none}
+html.shtab-mobile[data-shtab-tab=today] .inline-notices #stats:not([hidden]){
+ display:grid;flex:1;min-width:0;grid-template-columns:1fr 1.35fr 1fr;gap:4px;margin:0;
+}
+html.shtab-mobile .inline-notices .stat{
+ min-width:0;display:grid;align-content:center;justify-items:center;gap:1px;
+ padding:4px 3px;border-radius:7px;line-height:1.12;text-align:center;
+}
+html.shtab-mobile .inline-notices .stat b{
+ font-size:clamp(.8rem,3.8vw,1.04rem);font-variant-numeric:tabular-nums;
+ letter-spacing:0;white-space:normal;overflow-wrap:anywhere;max-width:100%;
+}
+html.shtab-mobile .inline-notices .stat .stat-compact-label{
+ display:block;font-size:.68rem;overflow-wrap:anywhere;max-width:100%;
+}
+html.shtab-mobile .inline-notices .stat-label{
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+html.shtab-mobile .notices-launch{height:36px}
+#noticesDialog{max-height:calc(100dvh - 26px);background:var(--paper);color:var(--ink)}
+.notice-tools{margin:8px 0;display:flex;justify-content:flex-end}
+#noticesList{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:7px}
+.personal-notice{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 8px;padding:8px;background:var(--lesson);border-left:3px solid var(--lesson-stroke);border-radius:6px}
+.personal-notice.is-read{background:var(--soft);border-color:transparent}
+.personal-notice div{flex:1;min-width:140px;overflow-wrap:anywhere}
+.personal-notice strong,.personal-notice small{display:block}
+.personal-notice small{color:var(--muted);font-size:.75rem}
+
+html.tri-desktop #openReminders{display:none!important}
+#reminderDialog{width:min(590px,calc(100% - 24px));max-height:calc(100dvh - 26px);padding:16px;background:var(--paper);color:var(--ink);border-color:var(--line)}
+#reminderHeading{font-family:var(--vermeer-serif);font-size:1.75rem;line-height:1.1}
+#reminderForm{display:grid;gap:8px;margin:12px 0}
+#reminderForm .pair>*{min-width:0}
+#reminderForm input{min-width:0;width:100%;box-sizing:border-box}
+.reminder-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#reminderList{margin:8px 0 0;padding:0;display:grid;gap:6px;list-style:none}
+.reminder-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.reminder-row[data-due]{border-inline-start:3px solid var(--blue)}
+.reminder-row>div:first-child{min-width:0;flex:1 1 11rem;overflow-wrap:anywhere}
+.reminder-row small{display:block;color:var(--muted);margin-top:3px}
+.reminder-row .reminder-actions button{min-height:40px}
+#reminderTiming{padding:.35rem .5rem;background:var(--soft);border:1px solid var(--line);border-radius:8px}
+#reminderTiming summary{padding:.3rem 0;cursor:pointer;color:var(--blue)}
+#reminderTiming .pair{margin-top:5px}
+
+:root{--plan-task:#305b9c;--plan-reminder:#744495;--plan-purchase:#8a5018;--plan-task-bg:#e9f1fb;--plan-reminder-bg:#f2eafb;--plan-purchase-bg:#fcf0dc}
+html[data-shtab-theme=dark]{--plan-task:#a6c8ff;--plan-reminder:#e5baf5;--plan-purchase:#ffd391;--plan-task-bg:#253950;--plan-reminder-bg:#392d4b;--plan-purchase-bg:#42321f}
+.kind-reminder,.tri-record.reminder{--plan-color:var(--plan-reminder);--plan-tint:var(--plan-reminder-bg)}
+.kind-purchase,.tri-record.purchase{--plan-color:var(--plan-purchase);--plan-tint:var(--plan-purchase-bg)}
+.slot-kind.kind-task{--plan-color:var(--plan-task);--plan-tint:var(--plan-task-bg)}
+.slot-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px}
+.slot-kind{min-height:60px;text-align:left;background:var(--plan-tint);color:var(--plan-color);border:1px solid currentColor;border-radius:8px;padding:8px;font:inherit}
+.slot-kind strong,.slot-kind small{display:block}
+.slot-kind small{margin-top:3px;font-size:.81rem}
+.slot-shopping{display:grid;gap:3px;max-height:13rem;overflow:auto;min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px}
+.slot-shopping label{display:flex;align-items:flex-start;gap:7px;min-width:0;overflow-wrap:anywhere}
+.slot-shopping input{width:auto;margin:3px 0}
+.purchase-plan-label{display:block;margin-top:3px;color:var(--plan-purchase);font-size:.77rem}
+.plan-marker,.cal-event.kind-reminder,.cal-event.kind-purchase,.tri-record.reminder,.tri-record.purchase,.month-chip.kind-reminder,.month-chip.kind-purchase{border-inline-start:3px solid var(--plan-color);background:var(--plan-tint);color:var(--plan-color)}
+.tri-record.reminder:hover,.tri-record.purchase:hover{background:var(--plan-tint);border-color:var(--plan-color)}
+i.kind-reminder,.tri-legend i.reminder,.tri-mini-date i.reminder{background:var(--plan-reminder)}
+i.kind-purchase,.tri-legend i.purchase,.tri-mini-date i.purchase{background:var(--plan-purchase)}
+.overview.only-lessons .personal-kind{display:none!important}
+.detail-slots{margin-top:10px}
+.detail-slots h5{font-size:.85rem;margin:0 0 4px;color:var(--muted)}
+.detail-slots>div{display:flex;flex-wrap:wrap;gap:6px}
+.detail-slots button{border:1px dashed var(--line);border-radius:8px;min-height:40px}
+[data-shtab-style=vermeer] .tri-record.task,[data-shtab-style=vermeer] .row.task{background:var(--plan-task-bg);border-color:var(--plan-task);color:var(--ink)}
+[data-shtab-style=vermeer] .tri-record.task .tri-stamp>span{background:var(--plan-task-bg);color:var(--plan-task)}
+[data-shtab-style=vermeer] .overview .kind-task{--event-ink:var(--plan-task);--event-bg:var(--plan-task-bg)}
+#reminderForm select{max-width:100%;width:100%;min-width:0}
+#reminderNextLabel:not([hidden]){margin-top:7px}
+
+
+/* Swipe date surfaces without taking over scrolling or two-finger zoom. */
+html.shtab-mobile :is(#dayPlan,#overview){touch-action:pan-y pinch-zoom}
+html.shtab-mobile :is(#dayPlan .weekControls,#overview .period-controls){display:none}
+
+/* Use the same compact schedule cards in the browser, Windows panel and Android. */
+#dayPlan .paneHead .hours{display:none}
+:is(#dayPlan,.tri-events) .plan-more{
+ display:grid;place-items:center;width:var(--more-size,44px);height:var(--more-size,44px);padding:0;
+ color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;
+}
+:is(#dayPlan,.tri-events) .plan-more:is(:hover,[aria-expanded=true]){background:var(--soft)}
+#dayPlan :is(#timeline>.row,#queue>.qitem),.tri-events>.tri-record{
+ display:grid;grid-template-columns:minmax(0,1fr) var(--more-size,44px);
+ grid-template-areas:"title more" "time time" "note note" "actions actions";
+ align-items:start;gap:0 5px;
+}
+#dayPlan #timeline>.row,.tri-events>.tri-record{
+ margin-inline:clamp(4px,1.65vw,8px);padding:4px 6px 6px 9px;width:auto;
+}
+.tri-events>.tri-record{--more-size:36px;margin-inline:3px}
+#dayPlan #timeline>.row>.plan-copy{display:contents}
+#dayPlan :is(.plan-copy>strong,.queue-title),.tri-events>.tri-record>strong{
+ grid-area:title;align-self:center;line-height:1.22;min-width:0;padding:4px 0;margin:0;
+ overflow-wrap:anywhere;
+}
+#dayPlan #timeline>.row>.time,.tri-events>.tri-record>.tri-stamp{
+ grid-area:time;color:var(--muted);font-size:.79rem;line-height:1.2;padding:1px 0 2px;
+}
+.tri-events .tri-stamp>b{color:inherit}
+#dayPlan :is(.plan-copy>small,.qitem>p),.tri-events>.tri-record>small{
+ grid-area:note;min-width:0;line-height:1.25;font-size:.78rem;
+}
+:is(#dayPlan,.tri-events) .plan-more{grid-area:more;align-self:center}
+:is(#dayPlan,.tri-events) .plan-actions{
+ display:none;grid-area:actions;min-width:0;margin:4px 0 0;padding:4px;gap:3px;max-width:none;
+ border:1px solid var(--line);border-radius:8px;background:var(--paper);
+}
+:is(#dayPlan,.tri-events) .plan-more[aria-expanded=true]+.plan-actions{display:grid}
+:is(#dayPlan,.tri-events) .plan-actions button{
+ display:block;min-height:44px;width:100%;text-align:left;color:var(--ink);
+ background:transparent;border:0;border-radius:5px;padding:7px 8px;white-space:normal;
+}
+:is(#dayPlan,.tri-events) .plan-actions button:hover{background:var(--soft)}
+
+.brand>.brand-mark{display:block;width:38px;height:38px;object-fit:contain;flex:none}
+@media(max-width:540px){.brand>.brand-mark{width:32px;height:32px}}
+
+/* Wrap the calendar key on narrower desktop windows. */
+.tri-month .tri-legend{justify-content:flex-start;flex-wrap:wrap;gap:3px 6px}
+
+/* Web chrome follows the Windows 1.2 shell; the Android wrapper keeps its own theme. */
+.brand-subtitle{display:none}
+html:not(.shtab-mobile)[data-shtab-style=vermeer]{
+ --panel-ink:#152141;--panel-cobalt:#244390;--panel-frame:#e2eaf9;--panel-paper:#f6f9ff;
+ --panel-muted:#374a70;--panel-ice:#bcdbff;--panel-line:#74aaff;
+ --bg:var(--panel-paper);--paper:#fff;--line:#d6e2f5;--blue:var(--panel-cobalt);
+ --ink:var(--panel-ink);--muted:var(--panel-muted);--soft:#edf3ff;
+ --accent:var(--panel-cobalt);--accent-ink:#fff;
+ --lesson:#edf1fa;--lesson-stroke:#5e729f;--task:var(--plan-task-bg);--task-stroke:var(--plan-task);
+ --clock-tile:#2f4e91;--vermeer-bar:var(--panel-ink);--vermeer-gold:var(--panel-ice);
+ --vermeer-serif:"Segoe UI",system-ui,sans-serif;
+}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .bar{
+ background:linear-gradient(90deg,var(--panel-ink),var(--panel-cobalt));color:white;
+ border-bottom:2px solid var(--panel-line);height:auto;min-height:68px;padding-block:9px;gap:clamp(7px,1vw,15px);
+}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .brand{gap:9px;line-height:1.16;font-weight:750}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .brand-label{display:block}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .brand-subtitle{
+ display:block;color:var(--panel-ice);font-size:.72rem;font-weight:500;margin-top:3px;
+}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] :is(.tri-nav button,.bar .notices-launch){
+ border:1px solid #ffffff3d;border-radius:8px;color:#f6f9ff;background:#ffffff0b;
+}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .tri-nav{
+ margin-inline:auto;gap:4px;justify-content:center;flex-wrap:wrap;
+}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .tri-nav button{
+ padding:5px clamp(7px,.86vw,13px);min-height:34px;font-size:.81rem;
+}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] :is(.tri-nav button:is(.tri-top-active,:hover),.bar .notices-launch:hover){
+ border-color:#bcdbffa3;background:#ffffff25;color:#fff;
+}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .bar button:focus-visible{outline-color:var(--panel-ice)}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .mast-separator i{background:var(--panel-ice)}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .hero-art{display:none}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .hero{
+ background:linear-gradient(114deg,#fff 15%,#f1f6ff 69%,#e4edff 100%);min-height:0;
+ padding:clamp(11px,2vw,21px);line-height:1.2;border-radius:12px;
+}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .hero h1{font-size:clamp(1.5rem,3vw,2.4rem)}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .hero .eyebrow{
+ display:block;margin:0 0 5px;color:var(--panel-muted);font-size:.64rem;letter-spacing:.11em;
+}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .hero h1,
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .vermeer-date{min-width:0;overflow-wrap:anywhere}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .vermeer-date{font-size:.85rem}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .tri-day>header{background:#edf3fe}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .tri-day.tri-selected>header{background:#e2ecfe}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .tri-mini-date.tri-range:not(.tri-start){background:#e3edff}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .tri-legend i.task,
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .tri-mini-grid i.task{background:var(--plan-task)}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .tri-mini-grid .tri-start i.task{background:var(--panel-ice)}
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .tri-slot,
+html:not(.shtab-mobile)[data-shtab-style=vermeer] .secondary{border-radius:8px}
+@media(max-width:620px){
+ html:not(.shtab-mobile)[data-shtab-style=vermeer] .bar{min-height:58px}
+ html:not(.shtab-mobile)[data-shtab-style=vermeer] .hero-title{flex-basis:100%}
+ html:not(.shtab-mobile)[data-shtab-style=vermeer] .heroControls{margin-inline-start:0}
+}
+
+#purchaseList .purchase-delete{color:#982f18}
+#purchaseDeleteDialog{
+ width:min(440px,calc(100% - 24px));background:var(--paper);color:var(--ink);
+ border-color:var(--line);overflow-wrap:anywhere;
+}
+#purchaseDeleteName{font-weight:750;margin:8px 0}
+#purchaseDeleteError:empty{display:none}
+#purchaseDeleteError{color:#982f18}
+#purchaseDeleteDialog .purchase-delete-confirm{background:#9e342b;color:#fff}
+#purchaseDeleteDialog .purchase-delete-confirm:hover{background:#82281f}
+html[data-shtab-theme=dark] :is(#purchaseList .purchase-delete,#purchaseDeleteError){color:#ffb6ac}
+
+/* Per-day completion for reminders, separate from the record menu. */
+.day-reminder-check{
+ display:grid;place-items:center;inline-size:var(--more-size,44px);block-size:var(--more-size,44px);
+ padding:0;border:0;border-radius:8px;color:var(--ink);background:transparent;align-self:center;cursor:pointer
+}
+.day-reminder-check:hover{background:var(--soft)}
+.day-reminder-check:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.day-reminder-check>span{
+ display:grid;place-items:center;width:18px;height:18px;border:1px solid var(--muted);
+ background:var(--paper);border-radius:4px
+}
+.day-reminder-check svg{visibility:hidden}
+.day-reminder-check[aria-checked=true]>span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.day-reminder-check[aria-checked=true] svg{visibility:visible}
+#dayPlan #timeline>.row.kind-reminder:has(>.day-reminder-check),.tri-events>.tri-record.reminder:has(>.day-reminder-check){
+ grid-template-columns:minmax(0,1fr) repeat(2,var(--more-size,44px));
+ grid-template-areas:"title mark more" "time time time" "note note note" "actions actions actions";
+}
+:is(#timeline,.tri-events) .day-reminder-check{grid-area:mark}
+#timeline>.kind-reminder.done .plan-copy>strong,.tri-record.reminder.is-done>strong{text-decoration:line-through}
+.cal-event.kind-reminder{grid-template-columns:minmax(0,1fr) 44px}
+/* Keep the drafting sheet and brass dividers in the short Android banner. */
+html[data-shtab-style=vermeer].shtab-mobile .hero-art[src="vermeer-workshop.webp"]{object-position:center 73%}
+
+/* Desktop masthead only. Real controls remain above the decorative painting. */
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;
+  gap:clamp(7px,.82vw,16px);min-height:clamp(86px,6.875vw,132px);
+  padding-inline:max(20px,7.4vw);
+  background:
+   linear-gradient(90deg,#12234412 0%,#12234473 21%,#122344a0 48%,#1223442b 69%,#12234421 79%,#142440 88%,#1b3156 100%),
+   linear-gradient(180deg,#14244028,transparent 50%,#0b182a50),
+   url('vermeer-masthead.webp') left 61.2% / 88.28% auto no-repeat,
+   #192d4c;
+  border-bottom-color:#b99761;color:#fff4dd;
+ }
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .brand{gap:clamp(8px,.86vw,17px);font-size:clamp(1.05rem,1.25vw,1.5rem);white-space:nowrap}
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .brand-mark{
+  width:clamp(38px,2.77vw,53px);height:clamp(38px,2.87vw,55px);padding:5px;border:1px solid #b09a76;
+  border-radius:10px;background:#162844;
+ }
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .brand-subtitle{color:#d0dbe8;font-size:clamp(.65rem,.73vw,.875rem)}
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .tri-nav{width:100%;margin:0;gap:clamp(4px,.42vw,8px)}
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar :is(.tri-nav button,.notices-launch){
+  border-color:#4c607e;background:#192e50eb;color:#f3eddf;border-radius:8px;
+  min-height:clamp(34px,2.29vw,44px);
+ }
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .tri-nav button{
+  padding-inline:clamp(6px,.9vw,17px);font-size:clamp(.75rem,.84vw,1rem);white-space:nowrap;
+ }
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar :is(.tri-nav button:is(.tri-top-active,:hover),.notices-launch:hover){
+  border-color:#ada07b;background:linear-gradient(#4f5c70,#31486a);color:#fff4dd;
+ }
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .tri-top-active{box-shadow:inset 0 -2px #dfbd79}
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar #topBuyCount{background:#ead0a2;color:#20334d}
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .notices-launch{width:clamp(34px,2.4vw,46px);padding:4px;color:#f4e3bf}
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar #mastTime{font-size:clamp(1.38rem,1.53vw,1.84rem)}
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .flip-card{width:1.12em;--tile-h:1.67em;border-radius:6px;color:#fff3da;background:#253f67}
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .flip-top{background:linear-gradient(#233c63,#1b3152)}
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .flip-bottom{background:linear-gradient(#2b456b,#253f67)}
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .mast-separator i{background:#f3d9a3}
+}
+@media (forced-colors:active){
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar{background-image:none}
+}
+
+/* Project editing uses the same dialogs on desktop and compact clients. */
+#openProjectsCompact{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;min-height:32px}
+html.tri-desktop #openProjectsCompact{display:none}
+html:not(.tri-desktop) main>.inline-notices:has(#openProjectsCompact:not([hidden])){display:flex;justify-content:flex-end;align-items:center;gap:6px}
+#renameTaskProject{grid-column:1/-1;justify-self:start}
+.project-rename-button{margin:8px 0}
+#projectRenameError:not(:empty){color:var(--ink);font-weight:650}
+#projectRenameDialog form{display:grid;gap:12px;padding:16px}
+#projectRenameDialog h2,#projectRenameDialog p{margin:0}
+html.shtab-mobile #openProjectsCompact{padding:4px 6px}
+html.shtab-mobile #openProjectsCompact>span{display:none}
+
+/* Only the raised paw moves; the original artwork stays the static fallback. */
+.cat-wave-button{display:none}
+@media (min-width:1100px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .brand>.brand-mark{display:none}
+ html.tri-desktop:not(.shtab-mobile)[data-shtab-style=vermeer] .bar .cat-wave-button{
+  box-sizing:border-box;display:grid;place-items:center;flex:none;
+  width:clamp(38px,2.77vw,53px);height:clamp(38px,2.87vw,55px);padding:5px;border:1px solid #b09a76;
+  border-radius:10px;background:#162844;color:inherit;
+ }
+ .cat-wave-button svg{width:100%;height:auto;display:block;overflow:visible}
+ .cat-raised-paw{
+  transform-box:view-box;transform-origin:72.66% 58.59%;
+  animation:shtab-cat-wrist 2s ease-in-out infinite;
+ }
+ .cat-palm{animation:shtab-cat-palm 2s ease-in-out infinite}
+ .cat-wave-button[data-static] :is(.cat-raised-paw,.cat-palm){animation:none}
+}
+@keyframes shtab-cat-wrist{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.43)}}
+@keyframes shtab-cat-palm{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+
+/* Day card controls use separate 44px targets, including in the Android notebook. */
+.day-mark-task{display:none}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #dayPlan #timeline>.row.task>.day-mark-task{display:grid}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #dayPlan #timeline>.row.task:has(>.day-mark-task){
+ grid-template-columns:minmax(0,1fr) repeat(2,var(--more-size,44px));
+ grid-template-areas:"title mark more" "time time time" "note note note" "actions actions actions";
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:has(>.day-reminder-check){
+ grid-template-columns:var(--shn-col) minmax(0,1fr);grid-template-areas:"time copy" ". actions";
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:has(>.day-reminder-check)>.plan-copy{
+ min-height:88px;padding-inline-end:45px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:has(>.day-reminder-check)>.plan-more,
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row>.day-reminder-check{
+ position:absolute;right:0;width:44px;height:44px;min-width:44px;min-height:44px;grid-area:auto;touch-action:manipulation;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row>.day-reminder-check{top:44px;color:var(--shn-card-ink)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #dayPlan #timeline>.row.task.done .plan-copy>strong{text-decoration:line-through}
+
+.day-mark-purchase{display:none}
+html.shtab-mobile #dayPlan #timeline>.row.kind-purchase>.day-mark-purchase{display:grid}
+html.shtab-mobile #dayPlan #timeline>.row.kind-purchase:has(>.day-mark-purchase){
+ grid-template-columns:minmax(0,1fr) repeat(2,var(--more-size,44px));
+ grid-template-areas:"title mark more" "time time time" "note note note" "actions actions actions";
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row.kind-purchase:has(>.day-mark-purchase){
+ grid-template-columns:var(--shn-col) minmax(0,1fr);grid-template-areas:"time copy" ". actions";
+}
+
+/* A notebook only in the authenticated Andrey Android day view. */
+html.shtab-mobile #dayPlan[data-marina-notebook]:has([data-shn-marina-pane]) {
+ --shn-col:clamp(54px,16vw,77px);
+ /* Vermeer: pearl paper, Delft blue and muted gold. */
+ --shn-gold:#9a8b75; --shn-rule:#51749828;
+ --shn-paper:#fffaf0; --shn-paper-bottom:#eee8dd;
+ --shn-ink:#273851; --shn-muted:#4f5c69; --shn-margin:#8ba3bb;
+ --shn-nav:#e8eef5; --shn-nav-text:#243a55; --shn-nav-cell:#dce7f1;
+ --shn-action:#d4e4f2; --shn-action-ink:#1f3a55; --shn-action-press:#bfd5e9;
+ --shn-lesson:#e1ebf5; --shn-lesson-ink:#345675;
+ --shn-task:#f1e4c9; --shn-task-ink:#704512;
+ --shn-reminder:#eae4f0; --shn-reminder-ink:#62446d;
+ --shn-purchase:#f2e1d8; --shn-purchase-ink:#804a3c;
+}
+html.shtab-mobile[data-shtab-theme=dark] #dayPlan[data-marina-notebook]:has([data-shn-marina-pane]){
+ --shn-gold:#8a7f69; --shn-rule:#a3b8d127;
+ --shn-paper:#263b53; --shn-paper-bottom:#1b2b40;
+ --shn-ink:#f4efe4; --shn-muted:#c6ced8; --shn-margin:#7391b3;
+ --shn-nav:#192a42; --shn-nav-text:#f6eee0; --shn-nav-cell:#243a54;
+ --shn-action:#315679; --shn-action-ink:#f3f6fb; --shn-action-press:#3b6285;
+ --shn-lesson:#344e6a; --shn-lesson-ink:#c4defd;
+ --shn-task:#51453a; --shn-task-ink:#ffe0a6;
+ --shn-reminder:#433b57; --shn-reminder-ink:#e7cef4;
+ --shn-purchase:#503b45; --shn-purchase-ink:#f8ccbe;
+}
+/* Steampunk: parchment and brass by day, copper and aged leather by night. */
+/* Lighten the surrounding surface only while Andrey's notebook is open. */
+html.shtab-mobile[data-steam][data-shtab-theme=light] body:has(#dayPlan[data-marina-notebook]:not([hidden]) [data-shn-marina-pane]){
+ background:#f8f2e7;
+}
+html.shtab-mobile[data-steam][data-shtab-theme=light] #dayPlan[data-marina-notebook]:has([data-shn-marina-pane]){
+ --shn-gold:#a47642; --shn-rule:#9663312c;
+ --shn-paper:#fffaf0; --shn-paper-bottom:#f6eedf;
+ --shn-ink:#392921; --shn-muted:#644d3a; --shn-margin:#bd856c;
+ --shn-nav:#f1dfb8; --shn-nav-text:#392921; --shn-nav-cell:#e8cfa1;
+ --shn-action:#daba7e; --shn-action-ink:#39271c; --shn-action-press:#edd096;
+ --shn-lesson:#dfe9eb; --shn-lesson-ink:#354e62;
+ --shn-task:#f1ddb5; --shn-task-ink:#6b461c;
+ --shn-reminder:#e9ddeb; --shn-reminder-ink:#60466c;
+ --shn-purchase:#efd9ce; --shn-purchase-ink:#794332;
+}
+html.shtab-mobile[data-steam][data-shtab-theme=dark] #dayPlan[data-marina-notebook]:has([data-shn-marina-pane]){
+ --shn-gold:#b48453; --shn-rule:#dbad732b;
+ --shn-paper:#3e3028; --shn-paper-bottom:#30241f;
+ --shn-ink:#fff0d6; --shn-muted:#d8bfa1; --shn-margin:#b77e67;
+ --shn-nav:#32261f; --shn-nav-text:#ffe9bf; --shn-nav-cell:#49372b;
+ --shn-action:#a87743; --shn-action-ink:#1e150e; --shn-action-press:#c69760;
+ --shn-lesson:#354351; --shn-lesson-ink:#c1def6;
+ --shn-task:#51402c; --shn-task-ink:#ffd599;
+ --shn-reminder:#473647; --shn-reminder-ink:#edcef2;
+ --shn-purchase:#50352d; --shn-purchase-ink:#f9c9b5;
+}
+html.shtab-mobile #dayPlan[data-marina-notebook]:has([data-shn-marina-pane]) > .dates,
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] > .paneHead {display:none!important}
+#dayPlan[data-marina-notebook] .shn-heading {margin:3px 1px 8px;padding:4px 10px 4px;border:1px solid var(--shn-gold);border-radius:14px;background:var(--shn-nav);color:var(--shn-nav-text)}
+#dayPlan[data-marina-notebook] .shn-heading h2{color:inherit;margin:0 0 9px;font:700 clamp(1.45rem,6.6vw,2rem)/1.1 Georgia,serif}
+#dayPlan[data-marina-notebook] .shn-page-nav {border:1px solid #af8d6280;border-radius:10px;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center}
+#dayPlan[data-marina-notebook] .shn-page-nav button{background:var(--shn-nav-cell);color:inherit;border:0;border-radius:8px;min-height:44px;padding:0;font:700 1.65rem/1 system-ui}
+#dayPlan[data-marina-notebook] .shn-page-nav time{padding:3px 4px;font-size:.87rem;font-weight:780;text-transform:uppercase;overflow-wrap:anywhere;letter-spacing:.055em}
+html.shtab-mobile #dayPlan[data-marina-notebook] .layout > section.pane[data-shn-marina-pane] {
+ position:relative;margin:0 5px 13px 6px;padding:13px 9px 10px 19px;min-width:0;overflow:visible;
+ border:1px solid var(--shn-gold);border-radius:14px;color:var(--shn-ink);
+ background:linear-gradient(180deg,var(--shn-paper),var(--shn-paper-bottom));
+ box-shadow:3px 3px 0 color-mix(in srgb,var(--shn-paper-bottom),var(--shn-gold) 34%),5px 5px 0 color-mix(in srgb,var(--shn-paper-bottom),var(--shn-gold) 57%);
+}
+#dayPlan[data-marina-notebook] [data-shn-marina-pane]::before{
+ content:"";position:absolute;inset:23px auto 13px -7px;width:17px;pointer-events:none;
+ background:
+  radial-gradient(ellipse 4px 3px at 13px 10px,#684c38 87%,transparent) 0 0/17px 76px repeat-y,
+  radial-gradient(ellipse 7px 4px at 8px 12px,transparent 48%,#81552e 55%,#e0b478 75%,#f2ce90 91%,transparent) 0 0/17px 76px repeat-y;
+}
+#dayPlan[data-marina-notebook] .shn-sheet-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px}
+#dayPlan[data-marina-notebook] .shn-sheet-title h3{margin:0;color:var(--shn-ink);font:700 clamp(1.19rem,5vw,1.56rem)/1.15 Georgia,serif}
+#dayPlan[data-marina-notebook] .shn-completed{border:1px solid #a87e5360;color:var(--shn-ink);padding:4px 7px;border-radius:8px;font-size:.72rem;font-weight:750}
+#dayPlan[data-marina-notebook] .shn-columns{display:grid;grid-template-columns:var(--shn-col) minmax(0,1fr);column-gap:8px;color:var(--shn-muted);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;padding:0 0 6px}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline {
+ display:grid;gap:7px;margin:0;padding:4px 0;
+ background:linear-gradient(90deg,transparent calc(var(--shn-col) - 2px),var(--shn-margin) calc(var(--shn-col) - 2px),var(--shn-margin) calc(var(--shn-col) - 1px),transparent calc(var(--shn-col) - 1px)),
+ repeating-linear-gradient(180deg,transparent 0 21px,var(--shn-rule) 21px 22px);
+}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row {
+ display:grid;position:relative;grid-template-columns:var(--shn-col) minmax(0,1fr);grid-template-areas:"time copy" ". actions";
+ column-gap:8px;row-gap:0;align-items:start;min-width:0;width:100%;margin:0;padding:0;
+ border:0;border-radius:0;background:transparent;color:var(--shn-ink);box-shadow:none;
+}
+#dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row.task{--shn-card:var(--shn-task);--shn-card-ink:var(--shn-task-ink)}
+#dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row.kind-reminder{--shn-card:var(--shn-reminder);--shn-card-ink:var(--shn-reminder-ink)}
+#dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row.kind-purchase{--shn-card:var(--shn-purchase);--shn-card-ink:var(--shn-purchase-ink)}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row .time {
+ grid-area:time;display:block;width:auto;min-width:0;margin:0;padding:9px 0 0;color:var(--shn-ink);
+ background:none;border:0;border-radius:0;box-shadow:none;font:750 clamp(.87rem,3.8vw,1.06rem)/1.12 system-ui;white-space:normal;
+ font-variant-numeric:tabular-nums;
+}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row .time small{display:block;color:var(--shn-muted);font:550 .64rem/1.3 system-ui;margin-top:3px;white-space:normal}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row .time.shn-untimed{font-size:.66rem;color:var(--shn-muted)}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row .plan-copy{
+ grid-area:copy;min-width:0;background:var(--shn-card,var(--shn-lesson));border-inline-start:3px solid var(--shn-card-ink,var(--shn-lesson-ink));border-radius:9px;
+ margin:0;padding:9px 41px 9px 9px;color:var(--shn-ink);min-height:57px;overflow-wrap:anywhere;
+}
+#dayPlan[data-marina-notebook] [data-shn-marina-pane] .shn-kind{display:block;margin:0 0 3px;color:var(--shn-card-ink,var(--shn-lesson-ink));font-size:.64rem;line-height:1.15;letter-spacing:.075em;text-transform:uppercase;font-weight:850}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] .plan-copy strong{font-size:.92rem;line-height:1.21;display:block;color:inherit}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] .plan-copy small{color:var(--shn-muted);font-size:.70rem;line-height:1.22;margin-top:3px}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row .plan-more{
+ position:absolute;right:0;top:0;min-width:40px;width:40px;height:40px;min-height:40px;z-index:1;
+ padding:0;background:none;color:var(--shn-card-ink,var(--shn-lesson-ink));border:0;border-radius:8px;
+}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row .plan-more[aria-expanded=true]{background:var(--shn-rule)}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row .day-reminder-check{position:absolute;right:0;top:33px;width:40px;height:40px;min-height:40px;color:var(--shn-reminder-ink)}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row.kind-reminder:has(.day-reminder-check) .plan-copy{min-height:75px}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row.free .plan-copy{
+ background:none;border:0;border-bottom:1px dashed var(--shn-gold);border-radius:0;min-height:40px;padding-top:7px;padding-bottom:5px;
+}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row.free .time{font-size:.75rem}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] .row.free .plan-copy strong{font-size:.78rem;color:var(--shn-muted)}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] .row.free .plan-copy small{display:none}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row.free .plan-more{color:var(--shn-muted)}
+#dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row .plan-actions{grid-area:actions;position:static}
+#dayPlan[data-marina-notebook] [data-shn-marina-pane] .empty{color:var(--shn-muted);background:var(--shn-paper);padding:9px}
+#dayPlan[data-marina-notebook] [data-shn-marina-pane] :focus-visible,#dayPlan[data-marina-notebook] .shn-heading :focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+/* The compact legacy cards flatten the content; the sheet keeps it together. */
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row>.plan-copy{display:block}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row>.plan-copy>strong{padding:0}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row :is(.plan-more,.day-reminder-check){grid-area:auto}
+
+#dayPlan[data-marina-notebook] .shn-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+#dayPlan[data-marina-notebook] .shn-title-row h2{margin:0;min-width:0;overflow-wrap:anywhere}
+#dayPlan[data-marina-notebook] .shn-today{
+ flex:0 0 auto;min-height:44px;padding:4px 11px;background:var(--shn-action);color:var(--shn-action-ink);
+ border:1px solid var(--shn-gold);border-radius:9px;font:750 .78rem/1.15 system-ui;
+}
+#dayPlan[data-marina-notebook] .shn-today:active{background:var(--shn-action-press)}
+#dayPlan[data-marina-notebook] .shn-today:focus-visible{outline:2px solid var(--shn-nav-text);outline-offset:2px}
+
+/* Day card controls use separate 44px targets, including in the Android notebook. */
+
+html.shtab-mobile #dayPlan[data-marina-notebook] #timeline>.row.task>.day-mark-task{display:grid}
+html.shtab-mobile #dayPlan[data-marina-notebook] #timeline>.row.task:has(>.day-mark-task){
+ grid-template-columns:minmax(0,1fr) repeat(2,var(--more-size,44px));
+ grid-template-areas:"title mark more" "time time time" "note note note" "actions actions actions";
+}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row:has(>.day-reminder-check){
+ grid-template-columns:var(--shn-col) minmax(0,1fr);grid-template-areas:"time copy" ". actions";
+}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row:has(>.day-reminder-check)>.plan-copy{
+ min-height:88px;padding-inline-end:45px;
+}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row:has(>.day-reminder-check)>.plan-more,
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row>.day-reminder-check{
+ position:absolute;right:0;width:44px;height:44px;min-width:44px;min-height:44px;grid-area:auto;touch-action:manipulation;
+}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row>.day-reminder-check{top:44px;color:var(--shn-card-ink)}
+html.shtab-mobile #dayPlan[data-marina-notebook] #timeline>.row.task.done .plan-copy>strong{text-decoration:line-through}
+
+
+html.shtab-mobile #dayPlan[data-marina-notebook] #timeline>.row.kind-purchase>.day-mark-purchase{display:grid}
+html.shtab-mobile #dayPlan[data-marina-notebook] #timeline>.row.kind-purchase:has(>.day-mark-purchase){
+ grid-template-columns:minmax(0,1fr) repeat(2,var(--more-size,44px));
+ grid-template-areas:"title mark more" "time time time" "note note note" "actions actions actions";
+}
+html.shtab-mobile #dayPlan[data-marina-notebook] [data-shn-marina-pane] #timeline>.row.kind-purchase:has(>.day-mark-purchase){
+ grid-template-columns:var(--shn-col) minmax(0,1fr);grid-template-areas:"time copy" ". actions";
+}
+
+/* The day filter hides rows visually; the completion count stays for the full day. */
+#dayOpenOnly[hidden]{display:none!important}
+html.shtab-mobile #dayOpenOnly:not([hidden]){
+ display:block;margin:0 0 7px auto;min-height:44px;max-width:100%;padding:5px 12px;
+ border:1px solid var(--shn-gold,var(--muted));border-radius:8px;
+ background:var(--shn-nav,var(--paper));color:var(--shn-ink,var(--ink));
+ font:700 .78rem/1.2 system-ui;cursor:pointer;touch-action:manipulation;
+}
+html.shtab-mobile #dayOpenOnly[aria-pressed=true]{background:var(--shn-action,var(--accent));color:var(--shn-action-ink,var(--accent-ink))}
+html.shtab-mobile #timeline[data-open-only]>.row.done:is(.task,.kind-reminder){display:none!important}
+
+/* Icon-only controls retain separate 44px touch targets and text for screen readers. */
+html.shtab-mobile #dayPlan .shn-heading .shn-title-row>h2{
+ font-size:clamp(1.15rem,4.9vw,1.35rem);line-height:1.15;margin:0;
+}
+
+html.shtab-mobile #dayPlan .shn-day-controls{
+ display:flex;gap:4px;align-items:center;flex:0 0 auto;
+}
+html.shtab-mobile #dayPlan :is(#dayOpenOnly:not([hidden]),.shn-day-controls>.shn-today){
+ display:grid;place-items:center;box-sizing:border-box;flex:0 0 44px;
+ inline-size:44px;block-size:44px;min-width:44px;min-height:44px;
+ margin:0;padding:0;border-radius:9px;touch-action:manipulation;
+}
+html.shtab-mobile #dayPlan #dayOpenOnly:not([hidden]){margin-inline-start:auto}
+html.shtab-mobile #dayPlan .shn-day-controls>#dayOpenOnly:not([hidden]){margin:0}
+html.shtab-mobile #dayPlan :is(#dayOpenOnly,.shn-day-controls>.shn-today)>svg{width:19px;height:19px;pointer-events:none}
+#dayPlan #dayOpenOnly .shn-eye-off{visibility:hidden}
+#dayPlan #dayOpenOnly[aria-pressed=true] .shn-eye-off{visibility:visible}
+html.shtab-mobile #dayPlan .shn-day-controls>:is(#dayOpenOnly:not([hidden]),.shn-today){
+ position:relative;isolation:isolate;border:0;background:transparent;color:var(--shn-ink,var(--ink));
+}
+html.shtab-mobile #dayPlan .shn-day-controls>:is(#dayOpenOnly:not([hidden]),.shn-today)::before{
+ content:"";position:absolute;inset:5px;border:1px solid var(--shn-gold,var(--muted));
+ border-radius:8px;background:var(--shn-nav,var(--paper));z-index:-1;
+}
+html.shtab-mobile #dayPlan .shn-day-controls>:is(#dayOpenOnly[aria-pressed=true],.shn-today:active){color:var(--shn-action-ink,var(--accent-ink))}
+html.shtab-mobile #dayPlan .shn-day-controls>:is(#dayOpenOnly[aria-pressed=true],.shn-today:active)::before{background:var(--shn-action,var(--accent))}
+
+
+/* Desktop notebook: the same completion controls as the Android day plan. */
+.nb-paper .nb-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.nb-paper .nb-title-row .nb-kicker{margin:0;font-size:.78rem}
+.nb-paper .nb-controls{display:flex;gap:3px;flex-shrink:0}
+.nb-paper .nb-controls>button{position:relative;isolation:isolate;display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:9px;background:transparent;color:inherit}
+.nb-paper .nb-controls>button::before{content:"";position:absolute;inset:4px;border:1px solid currentColor;border-radius:8px;opacity:.34;z-index:-1}
+.nb-paper .nb-controls>button:hover::before{background:currentColor;opacity:.13}
+.nb-paper .nb-controls>button[aria-pressed=true]{color:var(--accent-ink)}
+.nb-paper .nb-controls>button[aria-pressed=true]::before{background:var(--accent);border-color:var(--accent);opacity:1}
+.nb-paper .nb-controls>button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.nb-paper .nb-controls>button>svg{width:19px;height:19px;pointer-events:none}
+.nb-paper [data-nb-filter] .shn-eye-off{visibility:hidden}
+.nb-paper [data-nb-filter][aria-pressed=true] .shn-eye-off{visibility:visible}
+.nb-sheet #nbSchedule[data-open-only] .nb-done:is(.nb-task,.nb-deadline,.nb-reminder){display:none!important}
+.nb-sheet #nbSchedule[data-open-only] .nb-untimed:not(:has(.nb-row:not(.nb-done))){display:none}
+.nb-sheet .nb-event:has(>.day-reminder-check){display:grid;grid-template-columns:minmax(0,1fr) 40px auto;align-items:center;gap:4px}
+.nb-sheet .nb-event:has(>.day-reminder-check)>.nb-copy{min-width:0;overflow-wrap:anywhere}
+.nb-sheet .nb-event>.day-reminder-check{display:grid;position:static;width:40px;height:40px;min-height:40px;grid-area:auto;color:inherit}
+.nb-sheet .nb-event:has(>.day-reminder-check)>.nb-more{grid-column:3}
+.nb-sheet .nb-done:is(.nb-task,.nb-deadline,.nb-reminder) .nb-copy>strong{text-decoration:line-through}
+
+/* Private notes linked to a task or an affair. */
+button.entity-note-icon[hidden]{display:none!important}
+button.entity-note-icon{appearance:none;display:inline-grid;place-items:center;vertical-align:middle;inline-size:31px;block-size:31px;min-height:0;padding:0;margin-inline:3px;border:1px solid var(--line);border-radius:8px;color:inherit;background:var(--paper);touch-action:manipulation}
+button.entity-note-icon[data-linked]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+button.entity-note-icon:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html.shtab-mobile button.entity-note-icon{inline-size:36px;block-size:36px}
+.todo-row:has(>button.entity-note-icon){grid-template-columns:42px minmax(0,1fr) auto auto}
+.todo-row button.entity-note-icon{align-self:center}
+.cal-event button.entity-note-icon{align-self:center}
+.entity-note-dialog{box-sizing:border-box;width:min(510px,calc(100% - 24px));max-height:86dvh;overflow:auto;padding:16px}
+.entity-note-dialog>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.entity-note-dialog h2{margin:0 0 4px;font-size:1.27rem}
+.entity-note-dialog p{margin:0 0 8px;overflow-wrap:anywhere}
+.entity-note-dialog .entity-note-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;margin-bottom:5px}
+.entity-note-dialog .entity-note-row>button:first-child{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;text-align:start}
+.entity-note-dialog .entity-note-options{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin-top:12px}
+.entity-note-dialog .entity-note-options>label{flex:1 1 11rem;min-width:0;margin:0}
+.entity-note-dialog select{display:block;width:100%;min-width:0;max-width:100%}
+.entity-note-dialog [data-note-status]{margin-top:8px}
+
+#calendar .semester-tabs{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;margin:0 0 10px;gap:4px}
+#calendar .semester-tabs>button{padding-inline:11px;min-height:40px}
+
+#calendar .semester-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+#calendar .semester-toolbar .semester-tabs{margin:0}
+#calendar #lessonCatalogButton[hidden]{display:none!important}
+#calendar #lessonCatalogButton{min-height:40px}
+#scheduleFields .lesson-catalog-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+#scheduleFields .lesson-catalog-fields>label{min-width:0}
+#scheduleFields .lesson-catalog-fields textarea{width:100%;min-width:0;box-sizing:border-box;resize:vertical}
+#noteInkRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+#noteInkRow[hidden],#noteInkRow button[hidden]{display:none!important}
+#noteInkRow button{min-height:44px}
+#noteInkThumb{width:50px;height:80px;vertical-align:middle;border-radius:4px;background:#fff9ed;border:1px solid #d6c6a9;margin-inline-end:7px}
+#noteInkDialog{box-sizing:border-box;width:min(560px,calc(100% - 12px));height:min(880px,calc(100dvh - 12px));max-width:none;max-height:none;overflow:auto;padding:12px;border-radius:14px;color:var(--ink,#211f1a);background:var(--surface,#f2e9db)}
+#noteInkDialog[open]{display:flex;flex-direction:column;gap:8px}
+#noteInkDialog header,#noteInkDialog footer,#noteInkDialog .ink-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:0 0 auto}
+#noteInkDialog header,#noteInkDialog footer{justify-content:space-between}
+#noteInkDialog h2{margin:0;font-size:1.15rem}
+#noteInkDialog button{min-height:44px;min-width:40px;padding:4px 8px;flex-shrink:0}
+#noteInkDialog .ink-tools button{border:1px solid #ac9a7f;border-radius:8px;background:#fffbf0;color:#28231c}
+#noteInkDialog .ink-tools [data-ink-tool="0"]{color:#182747}
+#noteInkDialog .ink-tools [data-ink-tool="1"]{color:#1f5baa}
+#noteInkDialog .ink-tools [data-ink-tool="2"]{color:#98373e}
+#noteInkDialog .ink-tools [aria-pressed="true"]{box-shadow:inset 0 0 0 2px #8e632c;background:#f4e3bf}
+#noteInkDialog .ink-paper{display:grid;place-items:center;flex:1 1 0;min-height:130px;container-type:size}
+#noteInkDialog canvas{display:block;width:min(100cqw,62.5cqh);aspect-ratio:5/8;height:auto;touch-action:none;user-select:none;cursor:crosshair;background:repeating-linear-gradient(#fff9ed 0 23px,#e6dcc9 23px 24px);border:1px solid #b8a88d;border-radius:5px}
+#noteInkDialog .ink-status{font-size:.77rem;line-height:1.3;margin:0;min-height:1em}
+@media(max-width:480px){
+ #noteInkDialog{width:calc(100% - 6px);height:calc(100dvh - 6px);padding:8px;gap:6px;border-radius:10px}
+ #noteInkDialog .ink-tools{gap:4px}
+ #noteInkDialog .ink-tools button{min-width:36px;padding:4px 5px;font-size:.81rem}
+}
+
+/* Give the typed note its own tall workspace on a phone. */
+@media(max-width:600px){
+ #noteEditor[open]{box-sizing:border-box;width:min(560px,calc(100% - 12px));max-width:none;max-height:calc(100dvh - 12px);overflow:auto;padding:12px;overscroll-behavior:contain}
+ #noteEditor #noteForm{display:flex;flex-direction:column;gap:4px;min-width:0}
+ #noteEditor #noteText{box-sizing:border-box;display:block;min-height:145px;height:clamp(145px,49dvh,480px);max-height:none;resize:none;font-size:max(16px,1em);line-height:1.55}
+ #noteEditor #noteText[readonly]{height:clamp(120px,32dvh,300px);min-height:120px}
+ #noteEditor #noteInkThumb{width:27px;height:43px}
+ #noteEditor .note-text-label{margin-block:0 2px}
+ #noteEditor #noteInkRow{margin-block:3px}
+ #noteEditor #noteColors{margin-block:2px}
+ #noteEditor .notes-buttons{margin-block-start:5px}
+}
+
+.note-exchange-entry{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+#noteExchange,#noteShareConfirm{box-sizing:border-box;width:min(560px,calc(100% - 14px));max-width:none;max-height:calc(100dvh - 16px);overflow:auto;padding:14px;overscroll-behavior:contain}
+#noteExchange header,#noteShareConfirm header,#noteShareConfirm footer,#noteExchange nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#noteExchange h2,#noteShareConfirm h2{margin:0;font-size:1.2rem}
+#noteExchange nav{justify-content:flex-start;flex-wrap:wrap}
+#noteExchange button,#noteShareConfirm button{min-height:44px}
+#noteExchange nav button{border:1px solid var(--line,#b7a691);border-radius:8px;background:transparent;color:inherit;padding:5px 10px}
+#noteExchange nav button[aria-pressed=true]{background:var(--accent,#2d4d70);color:var(--accent-ink,#fff)}
+#noteExchange .shared-note-card{display:grid;gap:4px;width:100%;margin-bottom:6px;text-align:start;padding:9px 10px;border:1px solid var(--line,#b7a691);border-radius:9px;color:inherit;background:transparent}
+#noteExchange .shared-note-card strong,.shared-note-text{overflow-wrap:anywhere;white-space:pre-wrap}
+#noteExchange figure,#noteShareConfirm figure{margin:8px 0;display:grid;place-items:center}
+#noteExchange canvas,#noteShareConfirm canvas{display:block;width:min(100%,360px);height:auto;max-height:none;box-sizing:border-box;background:#fff9ed;border:1px solid #b8a88d;border-radius:6px}
+#noteShareConfirm footer{position:sticky;bottom:-14px;padding-block:6px;background:inherit}
+#noteExchange [hidden],#noteShareConfirm [hidden],#noteEditor #shareSavedNote[hidden]{display:none!important}
+
+/* A little larger on Andrey's phone, without changing the steam or web clock. */
+html.shtab-mobile[data-shtab-style=vermeer]:is([data-shtab-personal-owner],[data-shtab-marina-steam]):not([data-steam]) .hero #mastTime{
+ font-size:clamp(1.07rem,5.55vw,1.42rem);
+}
+html.shtab-mobile[data-shtab-style=vermeer]:is([data-shtab-personal-owner],[data-shtab-marina-steam]):not([data-steam]) .hero #mastTime .mast-digits{
+ font-size:inherit;
+}
+
+/* Dock the same flip clock in the personal Android day plan. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-personal-plan-clock] .hero{display:none!important}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-personal-plan-clock] #dayPlan .shn-heading .shn-title-row{
+ display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:7px;align-items:center;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-personal-plan-clock] #dayPlan .shn-heading .shn-title-row>h2{
+ font-size:clamp(1.02rem,5.1vw,1.3rem);line-height:1.13;justify-self:stretch;text-align:center;word-break:normal;overflow-wrap:anywhere;text-wrap:balance;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-steam][data-personal-plan-clock] #dayPlan #mastClock{
+ grid-column:1;justify-self:start;min-width:0;margin:0;padding:0;background:transparent;color:var(--steam-clock-ink);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-steam][data-personal-plan-clock] #dayPlan #mastTime{
+ font-size:clamp(1.13rem,6.6vw,1.62rem);color:var(--steam-clock-ink);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-personal-plan-clock] #dayPlan #mastTime .mast-digits{font-size:inherit}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-steam][data-personal-plan-clock] #dayPlan #mastClock .flip-card{
+ width:.87em;--tile-h:1.58em;color:var(--steam-clock-ink);
+ background:var(--steam-tile-bottom);border-radius:5px;outline:1px solid var(--steam-metal);
+ box-shadow:0 2px 3px var(--steam-shadow);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-steam][data-personal-plan-clock] #dayPlan #mastClock .flip-top{background:var(--steam-tile-top)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-steam][data-personal-plan-clock] #dayPlan #mastClock .flip-bottom{background:var(--steam-tile-bottom)}
+
+/* Steampunk parity for both mobile profiles; keep the Vermeer blues rather than parchment. */
+html.shtab-mobile[data-shtab-theme=light] #dayPlan .shn-heading{
+ --shn-nav:#edf2f7;
+ --shn-nav-cell:#e5edf5;
+}
+html.shtab-mobile[data-steam][data-shtab-theme=light] #dayPlan .shn-heading{
+ --shn-nav:#f6edde;
+ --shn-nav-cell:#efe4d2;
+}
+html.shtab-mobile #dayPlan{--shn-past-time:#596779}
+html.shtab-mobile[data-shtab-theme=dark] #dayPlan{--shn-past-time:#aebdd0}
+html.shtab-mobile[data-steam] #dayPlan{--shn-past-time:#756556}
+html.shtab-mobile[data-steam][data-shtab-theme=dark] #dayPlan{--shn-past-time:#bba58c}
+/* Keep overdue open tasks and affairs fully visible; the event text and controls stay readable. */
+html.shtab-mobile #dayPlan:is(:has([data-shn]),[data-marina-notebook]) #timeline>.row[data-plan-past-row]:not(:is(.task,.kind-reminder):not(.done))>.time,
+html.shtab-mobile #dayPlan:is(:has([data-shn]),[data-marina-notebook]) #timeline>.row[data-plan-past-row]:not(:is(.task,.kind-reminder):not(.done))>.time small{
+ color:var(--shn-past-time);
+}
+html.shtab-mobile #dayPlan:is(:has([data-shn]),[data-marina-notebook]) #timeline>.row[data-plan-past-row]:not(.free):not(:is(.task,.kind-reminder):not(.done))>.plan-copy{
+ background:color-mix(in srgb,var(--shn-card,var(--shn-lesson)) 52%,var(--shn-paper));
+ border-inline-start-color:color-mix(in srgb,var(--shn-card-ink,var(--shn-lesson-ink)) 62%,var(--shn-paper));
+}
+html.shtab-mobile #dayPlan:is(:has([data-shn]),[data-marina-notebook]) #timeline>.row.free[data-plan-past-row]>.plan-copy strong{
+ color:var(--shn-past-time);
+}
+
+/* Vermeer shares the compact layout, but retains its own blue tiles and gold separator. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-personal-plan-clock]:not([data-steam]) #dayPlan #mastClock{
+ grid-column:1;justify-self:start;min-width:0;margin:0;padding:0;background:transparent;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-personal-plan-clock]:not([data-steam]) #dayPlan #mastTime{
+ font-size:clamp(1.13rem,6.6vw,1.62rem);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-personal-plan-clock]:not([data-steam]) #dayPlan #mastClock .flip-card{
+ width:.87em;--tile-h:1.58em;
+}
+
+/* Graphite surfaces; brass is reserved for rules, controls and clock accents. */
+html.shtab-mobile[data-shtab-style=vermeer]:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-steam][data-shtab-theme=dark]{
+ --bg:#191c20;--paper:#25292f;--ink:#f2eee7;--muted:#bcc2cb;--blue:#b9c9d9;
+ --line:#656158;--soft:#30353d;--nav:#21252a;--accent:#d9bd85;--accent-ink:#211b13;
+ --lesson:#283843;--lesson-stroke:#94b3c9;--task:#33312c;--task-stroke:#cdb07b;
+ --amber-bg:#3a3326;--amber-ink:#ebcf99;--plan-task:#e1c38a;--plan-task-bg:#34312b;
+ --plan-reminder:#d8bce6;--plan-reminder-bg:#37323d;--plan-purchase:#b6d5d8;--plan-purchase-bg:#27383b;
+ --vermeer-gold:#c7a86f;--vermeer-bar:#21252a;--vermeer-hero:#24282e;
+ --steam-tile-top:#32373e;--steam-tile-bottom:#23272d;--steam-clock-ink:#efd7a7;
+ --steam-metal:#a98c5c;--steam-shadow:#0005;--steam-buy:#30363d;--steam-line:#8d7955;
+}
+html.shtab-mobile[data-shtab-style=vermeer]:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-steam][data-shtab-theme=dark] #dayPlan:has(:is([data-shn],[data-shn-marina-pane])){
+ --shn-gold:#8a7753;--shn-rule:#a4a9b32b;
+ --shn-paper:#292d33;--shn-paper-bottom:#22262c;
+ --shn-ink:#f2eee6;--shn-muted:#c6c6c9;--shn-margin:#8b7651;
+ --shn-nav:#272b31;--shn-nav-text:#f2ecdf;--shn-nav-cell:#343840;
+ --shn-action:#d1b582;--shn-action-ink:#251e14;--shn-action-press:#dec597;
+ --shn-lesson:#303c47;--shn-lesson-ink:#a9c5db;
+ --shn-task:#38352f;--shn-task-ink:#dfc391;
+ --shn-reminder:#3a3541;--shn-reminder-ink:#dbbfe8;
+ --shn-purchase:#2d3e40;--shn-purchase-ink:#b8d7d9;
+ --shn-past-time:#a9a9ab;
+}
+
+/* The compact transcript label remains hidden, but not the drawer's pictogram. */
+html.shtab-mobile #shtab-nav #openProjectsCompact:not([hidden]){
+ display:grid;min-height:53px;padding:5px 2px;
+}
+html.shtab-mobile #shtab-nav #openProjectsCompact>.shtab-icon{display:grid}
+
+/* A folded paper corner with directional shading. The planner itself does not move. */
+html.shtab-mobile #dayPlan #timeline:has(>.plan-page-turn){position:relative}
+html.shtab-mobile #dayPlan .plan-page-turn{
+ position:absolute;z-index:5;inset-block-start:var(--fold-top,0px);inset-inline:0;
+ height:var(--fold-height,94px);display:block;overflow:hidden;
+ pointer-events:none;user-select:none;contain:strict;
+ --turn-edge:color-mix(in srgb,var(--shn-paper-bottom,var(--paper,#eee4d3)),#000 26%);
+ --turn-lit:color-mix(in srgb,var(--shn-paper,var(--paper,#fff7e6)),#fff 28%);
+}
+html.shtab-mobile #dayPlan .plan-page-turn .plan-page-curl{
+ position:absolute;right:0;top:0;width:min(28%,93px);height:min(100%,83px);
+ clip-path:polygon(0 0,100% 0,100% 100%);
+ transform-origin:100% 0;
+ background:linear-gradient(43deg,transparent 46%,var(--turn-edge) 51%,var(--turn-lit) 63%,var(--shn-paper,var(--paper,#fff7e6)) 89%);
+ animation:plan-corner-curl .28s cubic-bezier(.18,.75,.32,1) both;
+}
+html.shtab-mobile #dayPlan .plan-page-turn .plan-page-glint{
+ position:absolute;inset:0;
+ background:linear-gradient(90deg,transparent 44%,color-mix(in srgb,var(--turn-edge),transparent 80%) 83%,transparent);
+ animation:plan-page-glint .28s ease-out both;
+}
+@keyframes plan-corner-curl{
+ 0%{opacity:0;transform:perspective(220px) rotateY(-54deg) scale(.50)}
+ 24%{opacity:.94;transform:perspective(220px) rotateY(-13deg) scale(1)}
+ 62%{opacity:.7;transform:perspective(220px) rotateY(-42deg) scale(.72,.86)}
+ 100%{opacity:0;transform:perspective(220px) rotateY(-63deg) scale(.26,.41)}
+}
+@keyframes plan-page-glint{
+ 0%{opacity:0;transform:translateX(19%)}
+ 26%{opacity:1}
+ 100%{opacity:0;transform:translateX(-22%)}
+}
+@media (prefers-reduced-motion: reduce){html.shtab-mobile #dayPlan .plan-page-turn{display:none!important}}
+
+@media (prefers-reduced-motion:no-preference){
+ html.shtab-mobile[data-plan-paper-flip]{view-transition-name:none}
+ html.shtab-mobile[data-plan-paper-flip] #dayPlan .pane:has(>#timeline){
+  view-transition-name:shtab-day-paper;
+ }
+ html[data-plan-paper-flip]::view-transition{pointer-events:none}
+ html[data-plan-paper-flip]::view-transition-group(shtab-day-paper){
+  animation-duration:.43s;animation-timing-function:cubic-bezier(.27,.75,.32,1);
+ }
+ html[data-plan-paper-flip]::view-transition-image-pair(shtab-day-paper){isolation:isolate}
+ html[data-plan-paper-flip]::view-transition-old(shtab-day-paper),
+ html[data-plan-paper-flip]::view-transition-new(shtab-day-paper){
+  animation-duration:.43s;animation-timing-function:cubic-bezier(.3,.7,.25,1);
+  animation-fill-mode:both;mix-blend-mode:normal;backface-visibility:hidden;
+ }
+ html[data-plan-paper-flip]::view-transition-new(shtab-day-paper){
+  z-index:1;animation-name:shtab-paper-under;
+ }
+ html[data-plan-paper-flip]::view-transition-old(shtab-day-paper){z-index:2}
+ html[data-plan-paper-flip=next]::view-transition-old(shtab-day-paper){
+  transform-origin:0 50%;animation-name:shtab-paper-over-left;
+ }
+ /* Reverse the same left binding: the current page stays underneath
+    while the previous page's right edge opens from left to right. */
+ html[data-plan-paper-flip=prev]::view-transition-old(shtab-day-paper){
+  z-index:1;animation-name:shtab-paper-back-under;
+ }
+ html[data-plan-paper-flip=prev]::view-transition-new(shtab-day-paper){
+  z-index:2;transform-origin:0 50%;animation-name:shtab-paper-back-in;
+ }
+}
+@keyframes shtab-paper-under{
+ from{filter:brightness(.91)}
+ to{filter:brightness(1)}
+}
+@keyframes shtab-paper-over-left{
+ 0%{opacity:1;transform:perspective(850px) rotateY(0deg);filter:brightness(1);box-shadow:0 0 0 #0000}
+ 48%{opacity:1;transform:perspective(850px) rotateY(-49deg);filter:brightness(.90);box-shadow:10px 6px 21px #0005}
+ 82%{opacity:.72;transform:perspective(850px) rotateY(-79deg);filter:brightness(.82);box-shadow:5px 2px 10px #0003}
+ 100%{opacity:0;transform:perspective(850px) rotateY(-89deg);filter:brightness(.82)}
+}
+@keyframes shtab-paper-back-under{
+ from{filter:brightness(1)}
+ to{filter:brightness(.91)}
+}
+@keyframes shtab-paper-back-in{
+ 0%{opacity:0;transform:perspective(850px) rotateY(-89deg);filter:brightness(.82)}
+ 18%{opacity:.82;transform:perspective(850px) rotateY(-79deg);filter:brightness(.82);box-shadow:5px 2px 10px #0003}
+ 52%{opacity:1;transform:perspective(850px) rotateY(-49deg);filter:brightness(.90);box-shadow:10px 6px 21px #0005}
+ 100%{opacity:1;transform:perspective(850px) rotateY(0deg);filter:brightness(1);box-shadow:0 0 0 #0000}
+}
+
+/* A narrow curl preview tracks the horizontal drag without shifting the layout. */
+html.shtab-mobile #dayPlan #timeline:has(>.plan-swipe-curl){position:relative}
+html.shtab-mobile #dayPlan .plan-swipe-curl{
+ position:absolute;z-index:5;pointer-events:none;user-select:none;display:block;
+ inset-block-start:var(--swipe-y);inline-size:calc(var(--swipe-width,0px) + 10px);
+ block-size:var(--swipe-height);inset-inline-end:0;overflow:hidden;
+ transform-origin:right var(--swipe-grab,50%);contain:strict;
+ background:linear-gradient(to left,#0000 5%,color-mix(in srgb,var(--shn-ink,var(--ink,#302622)),transparent 80%) 34%,#0000 99%);
+}
+html.shtab-mobile #dayPlan .plan-swipe-curl::after{
+ content:"";position:absolute;inset:0 0 0 12px;
+ clip-path:polygon(100% 0,100% 100%,0 calc(var(--swipe-grab,50%) + 12%),0 calc(var(--swipe-grab,50%) - 12%));
+ background:linear-gradient(90deg,color-mix(in srgb,var(--shn-paper,var(--paper,#fff6e8)),white 15%),var(--shn-paper,var(--paper,#fff6e8)) 48%,color-mix(in srgb,var(--shn-paper-bottom,var(--paper,#eee4d3)),#000 29%));
+}
+html.shtab-mobile #dayPlan .plan-swipe-curl[data-direction=prev]{
+ inset-inline-start:0;inset-inline-end:auto;transform-origin:left var(--swipe-grab,50%);
+ background:linear-gradient(to right,transparent 58%,#0004 86%,transparent);
+}
+html.shtab-mobile #dayPlan .plan-swipe-curl[data-direction=prev]::after{
+ inset:0 9px 0 0;
+ clip-path:polygon(0 0,28% 0,100% calc(var(--swipe-grab,50%) - 13%),100% calc(var(--swipe-grab,50%) + 13%),28% 100%,0 100%);
+ background:linear-gradient(to right,var(--shn-paper,var(--paper,#fff6e8)) 16%,color-mix(in srgb,var(--shn-paper,var(--paper,#fff6e8)),white 15%) 76%,color-mix(in srgb,var(--shn-paper-bottom,var(--paper,#eee4d3)),#000 29%));
+}
+html.shtab-mobile #dayPlan .plan-swipe-curl.returning{opacity:0;transition:inline-size .15s ease-out,opacity .14s ease-out}
+/* In miniature, the bent edge is still animated even if a WebView could not take the page snapshot. */
+html.shtab-mobile #dayPlan .plan-page-turn .plan-page-glint{
+ background:linear-gradient(90deg,transparent 35%,color-mix(in srgb,var(--turn-edge),transparent 82%) 54%,color-mix(in srgb,var(--turn-edge),transparent 52%) 69%,transparent 75%);
+ animation:plan-page-glint .40s cubic-bezier(.27,.75,.32,1) both;
+}
+html.shtab-mobile #dayPlan .plan-page-turn .plan-page-curl{
+ animation-duration:.40s;
+}
+@media (prefers-reduced-motion:reduce){html.shtab-mobile #dayPlan .plan-swipe-curl{display:none!important}}
+
+/* Dark Vermeer mobile: keep calendar and editors legible without changing other themes. */
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]){
+ --vd-cell:#25354b;--vd-inactive:#1a2535;--vd-raised:#334964;--vd-ink:#f7ecd9;
+ --vd-muted:#becce0;--vd-line:#8094ae;--vd-accent:#eed09a;--vd-accent-ink:#252332;
+ --vd-danger:#ffbcb5;--vd-danger-bg:#412b35;
+}
+
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-grid{background:var(--vd-inactive)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-weekday{color:var(--vd-muted)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell{
+  color:var(--vd-ink);background:var(--vd-cell);border-color:var(--vd-line);
+ }
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell.is-outside{color:var(--vd-muted);background:var(--vd-inactive)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell:is(:hover,.is-selected,[aria-pressed=true]){background:var(--vd-raised);color:var(--vd-ink)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell:is(.is-selected,[aria-pressed=true]){border-color:var(--vd-accent);box-shadow:inset 0 0 0 1px var(--vd-accent)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell.is-today .date-pill{background:var(--vd-accent);color:var(--vd-accent-ink)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell :is(.month-count,.month-more){color:var(--vd-muted)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell .month-count i.kind-lesson{background:#a6c8ff}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell .month-count i.kind-task{background:#e8c486}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell .month-count i.kind-deadline{background:#ffc276}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell .month-count i.kind-reminder{background:var(--plan-reminder)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell .month-count i.kind-purchase{background:var(--plan-purchase)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) #overview:has(.month-grid) :is(.secondary,.ghost,.todo-state,.entity-note-icon){
+  color:var(--vd-ink);background:var(--vd-cell);border:1px solid var(--vd-line);
+ }
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) #overview:has(.month-grid) :is(.secondary,.ghost,.todo-state,.entity-note-icon):is(:hover,:active):not(:disabled){
+  background:var(--vd-raised);
+ }
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) #overview:has(.month-grid) .calendar-modes{background:var(--vd-inactive);border-color:var(--vd-line)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) #overview:has(.month-grid) .calendar-modes button{color:var(--vd-muted)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) #overview:has(.month-grid) .calendar-modes button:hover{background:var(--vd-raised);color:var(--vd-ink)}
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) #overview:has(.month-grid) .calendar-modes button[aria-pressed=true]{
+  background:var(--vd-raised);color:var(--vd-ink);box-shadow:inset 0 0 0 1px var(--vd-accent);
+ }
+html.shtab-mobile[data-shtab-style=vermeer][data-shtab-theme=dark]:not([data-steam]) .month-cell:focus-visible{
+  outline:2px solid var(--vd-accent);outline-offset:1px;
+ }
+
+/* One dark editor palette per active mobile theme; do not touch the web UI. */
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) {
+ color-scheme:dark; color:var(--editor-ink);background:var(--paper);
+ border-color:var(--editor-line);
+ --editor-ink:var(--vd-ink,var(--ink));
+ --editor-muted:var(--vd-muted,var(--muted));
+ --editor-well:var(--vd-inactive,var(--bg));
+ --editor-control:var(--vd-cell,var(--soft));
+ --editor-hover:var(--vd-raised,color-mix(in srgb,var(--soft),var(--blue) 15%));
+ --editor-line:var(--vd-line,color-mix(in srgb,var(--line),var(--muted) 48%));
+ --editor-action:var(--vd-accent,var(--accent));
+ --editor-action-ink:var(--vd-accent-ink,var(--accent-ink));
+ --editor-danger:var(--vd-danger,#ffc4b9);
+ --editor-danger-bg:var(--vd-danger-bg,#402d34);
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) :is(.tri-project,.lesson-overlap,.task-sender){
+ background:var(--editor-control);color:var(--editor-ink);border-color:var(--editor-line);
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) :is(.tri-project summary>span,.formNote,.empty,.todo-name small){
+ color:var(--editor-muted);
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) :is(button.secondary,button.ghost,.todo-state,.entity-note-icon){
+ color:var(--editor-ink);background:var(--editor-control);border:1px solid var(--editor-line);
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) :is(button.secondary,button.ghost,.todo-state,.entity-note-icon,.todo-name):is(:hover,:active):not(:disabled){
+ background:var(--editor-hover);color:var(--editor-ink);
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) button.primary {
+ background:var(--editor-action);color:var(--editor-action-ink);border-color:var(--editor-action);
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) button.primary:is(:hover,:active):not(:disabled) {
+ background:color-mix(in srgb,var(--editor-action),white 16%);
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) :is(button.danger,.todo-delete,[data-reminder-ask],.project-delete-button) {
+ color:var(--editor-danger);background:var(--editor-danger-bg);border:1px solid #c2878a;
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) :is(button.danger,.todo-delete,[data-reminder-ask],.project-delete-button):is(:hover,:active):not(:disabled) {
+ color:var(--editor-danger);background:#563943;
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) #confirmProjectDelete {
+ min-height:40px;padding:8px 13px;border-radius:10px;font-weight:700;
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) :is(input:not([type=checkbox],[type=radio]),select,textarea){
+ color:var(--editor-ink);background:var(--editor-well);border-color:var(--editor-line);
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) input::placeholder{color:var(--editor-muted);opacity:1}
+/* Stop native date/time inputs from setting the minimum width of a whole row. */
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) :is(form,#fields,#fields > *,#fields label,.pair > *,input,select) {min-inline-size:0}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) .pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) :is(.dialogButtons,.task-project-field){overflow-wrap:anywhere}
+@media (max-width:380px){
+ html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) .pair {grid-template-columns:minmax(0,1fr)}
+ html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) .dialogButtons{flex-wrap:wrap}
+}
+
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) :is(#formError,#projectRenameError,#projectDeleteError){color:var(--editor-danger)}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) .calendar-modes{background:var(--editor-well);border-color:var(--editor-line)}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) .calendar-modes button{background:transparent;color:var(--editor-muted)}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) .calendar-modes button:hover{background:var(--editor-hover);color:var(--editor-ink)}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) .calendar-modes button[aria-pressed=true]{
+ background:var(--editor-hover);color:var(--editor-ink);box-shadow:inset 0 0 0 1px var(--editor-action);
+}
+html.shtab-mobile[data-shtab-theme=dark] :is(#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#todoDialog,#reminderDialog,#dialog[data-task-editor]) :is(button,input,select,summary):focus-visible{
+ outline:2px solid var(--editor-action);outline-offset:1px;
+}
+
+/* Full writing area for the desktop web editor; keep the phone layout unchanged. */
+@media(min-width:601px){
+ html:not(.shtab-mobile) #noteEditor[open]{
+  width:min(820px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 26px);
+  overflow:auto;overscroll-behavior:contain
+ }
+ html:not(.shtab-mobile) #noteEditor #noteText{
+  display:block;height:clamp(150px,calc(100dvh - 330px),600px);
+  max-height:calc(100dvh - 90px);min-height:120px;resize:vertical;line-height:1.55
+ }
+ html:not(.shtab-mobile) #noteEditor #noteText[readonly]{height:clamp(120px,30dvh,280px)}
+}
+
+#noteImageRow{display:grid;gap:4px;margin:6px 0}
+#noteImageRow[hidden],#noteImageRow [hidden]{display:none!important}
+#noteImageRow .note-image-tools{display:flex;flex-wrap:wrap;gap:6px}
+#noteImageRow img{max-width:100%;max-height:min(230px,30dvh);object-fit:contain;justify-self:start;border-radius:6px}
+#noteImageRow [data-image-status]:empty{display:none}
+#noteImageRow [data-image-status]{font-size:.82rem}
+@media(min-width:601px){
+ html:not(.shtab-mobile) #noteEditor #noteText{height:clamp(145px,calc(100dvh - 380px),600px)}
+ html:not(.shtab-mobile) #noteEditor #noteText[readonly]{height:clamp(120px,30dvh,280px)}
+}
+
+/* Note paper is intentionally pale even when the surrounding workspace is dark. */
+html:is([data-shtab-theme="dark"],[data-shtab-web-theme$="-dark"]) #notes #noteList .note-card,
+html:is([data-shtab-theme="dark"],[data-shtab-web-theme$="-dark"]) #notes #noteList .note-card .note-copy,
+html:is([data-shtab-theme="dark"],[data-shtab-web-theme$="-dark"]) #noteEditor #noteText {
+ color:#242d3e;
+}
+html:is([data-shtab-theme="dark"],[data-shtab-web-theme$="-dark"]) #noteEditor #noteText {
+ background:var(--note-bg,#fff3bf);
+}
+html:is([data-shtab-theme="dark"],[data-shtab-web-theme$="-dark"]) #noteEditor #noteText::placeholder {color:#505a6b;opacity:1}
+html:is([data-shtab-theme="dark"],[data-shtab-web-theme$="-dark"]) #notes #addNote {
+ background:var(--blue,#c3d6f1);border-color:var(--blue,#c3d6f1);color:#182438;
+}
+html:is([data-shtab-theme="dark"],[data-shtab-web-theme$="-dark"]) #notes .note-exchange-entry button {
+ background:var(--paper);color:var(--ink);border-color:var(--line);
+}
+html:is([data-shtab-theme="dark"],[data-shtab-web-theme$="-dark"]) #notes .note-exchange-entry button:is(:hover,:active) {
+ background:var(--soft);
+}
+
+/* Mobile inbox: consistent circular icon controls, without changing their actions. */
+html.shtab-mobile #dayPlan #queue .qitem :is(button.plan-more,button.entity-note-icon){
+ border-radius:50%;
+}
+
+/* Icon-only controls share a round shape in every Android palette.
+   Text actions and task-completion checkboxes keep their original silhouettes. */
+html.shtab-mobile button.entity-note-icon,
+html.shtab-mobile #dayPlan #timeline .row button.plan-more,
+html.shtab-mobile #dayPlan :is(.shn-page-nav>button,.shn-day-controls>#dayOpenOnly,.shn-day-controls>.shn-today),
+html.shtab-mobile #dayPlan .shn-day-controls>:is(#dayOpenOnly,.shn-today)::before{
+ border-radius:50%!important;
+}
+html.shtab-mobile #overview :is(#periodPrev,#periodNext),
+html.shtab-mobile :is(#closeProjectList,#close,#closeSchedule,#closeNote,#closeTodos,#closeReminders,#closeNotices,#closeTransfers,#contactsDialog #contactClose,dialog button[data-note-close],#noteExchange button[data-exit]){
+ display:inline-grid;place-items:center;inline-size:44px;block-size:44px;
+ min-inline-size:44px;min-block-size:44px;padding:0;border-radius:50%!important;line-height:1;
+}
+
+
+/* Match the notebook controls: overflow above completion on the right. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:has(>.day-reminder-check)>.plan-copy{padding-inline-end:48px!important;min-height:88px!important;}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:has(>.day-reminder-check)>.plan-copy>strong{max-inline-size:100%;overflow-wrap:anywhere!important;}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:has(>.day-reminder-check)>.plan-copy small{max-inline-size:100%;overflow-wrap:anywhere!important;}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:has(>.day-reminder-check)>:is(.plan-more,.day-reminder-check){grid-area:auto!important;position:absolute!important;inset:auto 0 auto auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;z-index:2;}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:has(>.day-reminder-check)>.plan-more{top:0!important;}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:has(>.day-reminder-check)>.day-reminder-check{top:44px!important;color:var(--shn-card-ink);}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:has(>.day-reminder-check)>.plan-copy .entity-note-icon:not([hidden]){position:static!important;transform:none!important;align-self:start;margin:2px 0 0!important;flex:none;}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:not(.free)>.plan-copy>strong{font-size:max(15px,1rem)!important;line-height:1.24!important;overflow-wrap:anywhere!important;}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:not(.free)>.plan-copy .shn-kind,html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:not(.free)>.plan-copy small{font-size:max(12px,.78rem)!important;line-height:1.25!important;max-inline-size:100%;overflow-wrap:anywhere!important;}
+
+/* Personal Android day planner: the existing paper turns, now with themed paper. */
+@media screen {
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .layout > section.pane:is([data-shn],[data-shn-marina-pane]){
+ color-scheme:light;position:relative;min-inline-size:0;min-block-size:270px;box-sizing:border-box;
+ margin:0 6px 15px 3px;padding:15px 12px 16px 21px;
+ color:var(--shn-ink);border:1px solid var(--book-edge);border-radius:var(--book-radius);
+ background:linear-gradient(180deg,var(--shn-paper),var(--shn-paper-bottom));
+ box-shadow:2px 3px 0 -1px var(--book-stack),4px 6px 0 -2px var(--book-edge),0 10px 24px var(--book-shadow);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"][data-shtab-ubuntu] #dayPlan .layout > section.pane:is([data-shn],[data-shn-marina-pane]){
+ --shn-paper:#fff7e8;--shn-paper-bottom:#f8ead6;--shn-ink:#30202a;--shn-muted:#654c55;
+ --shn-gold:#aa5b32;--shn-rule:#a86a3c2a;--shn-margin:#bc603b68;
+ --book-edge:#c19578;--book-stack:#f3dcc3;--book-shadow:#1a091440;--book-radius:10px 14px 14px 10px;
+ --book-ring:#886045;--book-hole:#74564f;--book-tag:#f5e1ce;--book-accent:#893713;
+ --shn-action:#f5dbc5;--shn-action-ink:#713111;
+ --book-lesson:#f8eadd;--book-task:#f1e4ee;--book-deal:#fae3cb;--book-buy:#efe7d5;
+ --book-lesson-ink:#745133;--book-task-ink:#683e66;--book-deal-ink:#8f3914;--book-buy-ink:#665234;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"][data-shtab-ios] #dayPlan .layout > section.pane:is([data-shn],[data-shn-marina-pane]){
+ --shn-paper:#fcfdff;--shn-paper-bottom:#eef5ff;--shn-ink:#192b49;--shn-muted:#405b7a;
+ --shn-gold:#6c9ace;--shn-rule:#4b79b724;--shn-margin:#5488c662;
+ --book-edge:#abc6e8;--book-stack:#dceafd;--book-shadow:#294a812b;--book-radius:16px;
+ --book-ring:#7c9fc9;--book-hole:#6c90b7;--book-tag:#e4effe;--book-accent:#275a9b;
+ --shn-action:#dcecff;--shn-action-ink:#234f87;
+ --book-lesson:#e6f4fb;--book-task:#eee9fb;--book-deal:#e2eeff;--book-buy:#faeee6;
+ --book-lesson-ink:#28597c;--book-task-ink:#57417c;--book-deal-ink:#2e568a;--book-buy-ink:#823e2b;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .layout > section.pane:is([data-shn],[data-shn-marina-pane])::before{
+ display:block;z-index:1;inset:23px auto 13px -5px;inline-size:17px;
+ background:
+ radial-gradient(ellipse 3px 3px at 12px 9px,var(--book-hole) 84%,transparent 100%) 0 0/17px 58px repeat-y,
+ radial-gradient(ellipse 8px 4px at 8px 10px,transparent 58%,var(--book-ring) 66% 85%,transparent 100%) 0 0/17px 58px repeat-y;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title{padding:0 0 7px;margin:0 0 8px;border-block-end:1px solid var(--shn-rule)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title h3{color:var(--shn-ink);font:750 clamp(1.11rem,5vw,1.42rem)/1.16 system-ui;letter-spacing:-.025em}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"][data-shtab-ubuntu] #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title h3{font-family:Georgia,serif;letter-spacing:0}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) :is(.shn-completed,.reference-free-toggle){
+ background:var(--book-tag);color:var(--book-accent);border:1px solid var(--shn-rule);border-radius:9px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .reference-free-toggle[aria-pressed=false]{background:var(--book-tag)!important;color:var(--book-accent)!important;border-color:var(--book-edge)!important}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline{
+ --shn-col:clamp(47px,13vw,60px);min-block-size:144px;align-content:start;margin:0;padding:4px 0 10px;gap:8px;
+ background:
+ linear-gradient(90deg,transparent calc(var(--shn-col) + 1px),var(--shn-margin) calc(var(--shn-col) + 1px) calc(var(--shn-col) + 2px),transparent calc(var(--shn-col) + 2px)),
+ repeating-linear-gradient(180deg,transparent 0 23px,var(--shn-rule) 23px 24px);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row>.time{align-self:start;padding:10px 4px 0 0;border:0;color:var(--shn-ink)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row{
+ --shn-card:var(--book-lesson);--shn-card-ink:var(--book-lesson-ink);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row.task{--shn-card:var(--book-task);--shn-card-ink:var(--book-task-ink)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row.kind-reminder{--shn-card:var(--book-deal);--shn-card-ink:var(--book-deal-ink)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row.kind-purchase{--shn-card:var(--book-buy);--shn-card-ink:var(--book-buy-ink)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:not(.free)>.plan-copy{
+ color:var(--shn-ink);background:var(--shn-card);border:0;border-inline-start:2px solid var(--shn-card-ink);
+ border-radius:var(--book-item-radius,9px);box-shadow:none;padding-inline-start:9px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"][data-shtab-ios] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:not(.free)>.plan-copy{--book-item-radius:13px}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row>.plan-more{background:none;color:var(--shn-card-ink)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row>.plan-more[aria-expanded=true]{background:var(--book-tag)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row .entity-note-icon[data-linked]{background:var(--book-tag);color:var(--book-accent);border-color:var(--book-edge)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row :is(.plan-copy small,.time small){color:var(--shn-muted)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row.free>.plan-copy{border-block-end-color:var(--shn-margin)}
+@media (min-width:365px) and (max-width:640px){
+ html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .layout > section.pane:is([data-shn],[data-shn-marina-pane]){margin-inline-end:35px}
+ html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline{margin-inline-end:0!important}
+}
+@media (max-width:364px){
+ html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .layout > section.pane:is([data-shn],[data-shn-marina-pane]){padding-inline:16px 8px}
+}
+}
+
+/* Schedule header touch target. Keep the button's existing accessible text and action. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title{flex-wrap:nowrap;justify-content:flex-start;column-gap:4px;min-block-size:45px;padding-block:0 2px}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title h3{order:0;min-inline-size:0}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title .shn-completed{order:2;margin-inline-start:auto;white-space:nowrap;font-size:clamp(.65rem,2.7vw,.72rem)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title .reference-free-toggle{
+ order:1;position:relative;isolation:isolate;flex:0 0 44px;inline-size:44px;min-inline-size:44px;
+ block-size:44px;margin:0;padding:0;align-items:center;justify-content:center;line-height:0;
+ font-size:0!important;border:0!important;background:transparent!important;color:var(--book-accent)!important;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title .reference-free-toggle::before{
+ content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid var(--book-edge);background:var(--book-tag);z-index:-1;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title .reference-free-toggle::after{
+ content:"";display:block;width:20px;height:20px;background:currentColor;
+ mask:url("/free-time.svg") center/contain no-repeat;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title .reference-free-toggle[aria-pressed=true]{color:white!important}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title .reference-free-toggle[aria-pressed=true]::before{background:var(--book-accent);border-color:var(--book-accent)}
+
+/* Compact day header for the two personal mobile notebooks. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) body > main{padding-block-start:2px}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) main > .inline-notices{margin-block:0;padding-block:0}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .shn-heading{
+ margin-block:0 2px;padding-block:0 3px;border-block-end:0;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu])[data-personal-plan-clock] #dayPlan .shn-heading .shn-title-row{
+ min-block-size:44px;margin-block-end:2px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .shtab-plan-counts{
+ padding-block:1px 3px;column-gap:11px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .layout > section.pane:is([data-shn],[data-shn-marina-pane]){padding-block-start:3px}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title{
+ min-block-size:44px;padding-block:0;margin-block:0 2px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline{padding-block-start:1px}
+
+/* Use the existing minute-change animation, with compact theme-specific tiles. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu])[data-personal-plan-clock] #dayPlan #mastClock{
+ --day-flip-top:#4d2a42;--day-flip-bottom:#5a344e;--day-flip-ink:#fff5ee;
+ --day-flip-seam:#24101f;--day-flip-dot:#ffa37d;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu])[data-personal-plan-clock][data-shtab-ios] #dayPlan #mastClock{
+ --day-flip-top:#ecf5ff;--day-flip-bottom:#d9eaff;--day-flip-ink:#16375f;
+ --day-flip-seam:#8daed1;--day-flip-dot:#2c6097;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu])[data-personal-plan-clock] #dayPlan #mastTime{
+ position:relative;display:inline-flex;font-size:clamp(.94rem,4.7vw,1.27rem);letter-spacing:0;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu])[data-personal-plan-clock] #dayPlan #mastReading{
+ position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;
+ white-space:nowrap;margin:0;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu])[data-personal-plan-clock] #dayPlan #mastTime .mast-digits{display:inline-flex;gap:1px}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu])[data-personal-plan-clock] #dayPlan #mastClock .flip-card{
+ width:.87em;--tile-h:1.55em;background:var(--day-flip-bottom);color:var(--day-flip-ink);
+ outline:0;box-shadow:0 1px 2px #1725452e;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan #mastClock .flip-card::after{background:var(--day-flip-seam);opacity:.52}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan #mastClock .flip-top{background:var(--day-flip-top);color:var(--day-flip-ink)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan #mastClock .flip-bottom{background:var(--day-flip-bottom);color:var(--day-flip-ink)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan #mastClock .mast-separator{width:7px;gap:4px;margin:0}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan #mastClock .mast-separator i{
+ width:3px;height:3px;min-width:3px;min-height:3px;
+ background:var(--day-flip-dot);animation:shtab-day-clock-blink 1s steps(1,end) infinite;
+}
+@keyframes shtab-day-clock-blink{0%{opacity:1}50%{opacity:.24}}
+@media(prefers-reduced-motion:reduce){
+ html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan #mastClock .mast-separator i{animation:none}
+}
+
+.google-event-copy {min-width:0;cursor:default}
+.kind-google,.kind-birthday,.nb-google,.nb-birthday,.tri-record.google,.tri-record.birthday {--google-accent:#557aad}
+.nb-birthday,.kind-birthday,.tri-record.birthday {--google-accent:#a2608d}
+.row.kind-google,.tri-record.google,.tri-record.birthday,.cal-event.kind-google,.cal-event.kind-birthday,.nb-google .nb-event,.nb-birthday .nb-event {border-inline-start:3px solid var(--google-accent)}
+.tri-mini-date i.google,.month-count i.kind-google,.nb-date i.nb-google {background:#6489bd}
+.tri-mini-date i.birthday,.month-count i.kind-birthday,.nb-date i.nb-birthday {background:#a2608d}
+#googleCalendarSettings[hidden],#googleCalendarDialog [hidden]{display:none!important}
+#googleCalendarDialog {max-width:min(30rem,calc(100% - 24px))}
+#googleCalendarDialog .actions {display:flex;flex-wrap:wrap;gap:.5rem}
+#googleCalendarDialog p {margin:.65rem 0}
+#googleCalendarDialog .google-settings {padding:0 16px 16px}
+#googleCalendarDialog input {box-sizing:border-box;min-width:0;width:100%;margin:.25rem 0 .6rem}
+
+#googleCalendarDialog .google-birthdays{border-top:1px solid currentColor;margin-top:1rem;padding-top:.85rem}
+#googleCalendarDialog .google-birthdays h3{margin:0 0 .45rem;font-size:1.04rem}
+#googleCalendarDialog [data-birthday-preview]{max-height:10rem;overflow:auto;padding-inline-start:1.3rem;overflow-wrap:anywhere}
+#googleCalendarDialog .birth-import-foot{font-size:.87rem}
+
+/* Ubuntu mobile: match text, control surfaces and native pickers in event editors. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) {
+ --ubu-editor-bg:#291c29;--ubu-editor-field:#39283a;--ubu-editor-hover:#493249;
+ --ubu-editor-ink:#fff5f7;--ubu-editor-muted:#e7cedd;--ubu-editor-line:#a87d9a;
+ --ubu-editor-accent:#ffa77f;--ubu-editor-accent-ink:#28160e;--ubu-editor-alert:#ffbdc4;
+ color-scheme:dark; color:var(--ubu-editor-ink);background-color:var(--ubu-editor-bg);border-color:var(--ubu-editor-line);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(.dialogHead,.dialogButtons,.dialog-body,.note-confirm,.slot-choices,.entry-events,.reminder-actions,.todo-tools,.task-project-field){color:var(--ubu-editor-ink)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(label,legend,.dialogHead h2,.dialogHead h3){color:var(--ubu-editor-ink);overflow-wrap:anywhere}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(.formNote,small,.eyebrow,.empty,.form-note,.slot-kind small,#purchaseNotifyLabel){color:var(--ubu-editor-muted)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(#scheduleError,#formError,#reminderError,#purchaseStatus,[role=alert]){color:var(--ubu-editor-alert)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(select,textarea,input:not([type=checkbox],[type=radio],[type=color],[type=range],[type=hidden])){
+ color:var(--ubu-editor-ink);-webkit-text-fill-color:var(--ubu-editor-ink);caret-color:var(--ubu-editor-ink);
+ background-color:var(--ubu-editor-field);border-color:var(--ubu-editor-line);min-inline-size:0;max-inline-size:100%;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(input,textarea)::placeholder{color:var(--ubu-editor-muted);-webkit-text-fill-color:var(--ubu-editor-muted);opacity:1}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(option,optgroup){color:var(--ubu-editor-ink);background-color:var(--ubu-editor-field)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--ubu-editor-accent)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(input,select,textarea):is(:disabled,[readonly]){opacity:1;color:var(--ubu-editor-muted);-webkit-text-fill-color:var(--ubu-editor-muted)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(button.secondary,button.ghost,a.secondary,a.ghost,.slot-kind,.calendar-modes button,.todo-state,.todo-name){
+ background-color:var(--ubu-editor-field);color:var(--ubu-editor-ink);border-color:var(--ubu-editor-line);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(button.secondary,button.ghost,a.secondary,a.ghost,.slot-kind,.calendar-modes button,.todo-state,.todo-name):is(:hover,:active):not(:disabled){background-color:var(--ubu-editor-hover)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(button.primary,.calendar-modes button[aria-pressed=true]){
+ background-color:var(--ubu-editor-accent);color:var(--ubu-editor-accent-ink);border-color:var(--ubu-editor-accent);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(button.danger,button[data-remove-reminder],.todo-delete){
+ background-color:var(--ubu-editor-field);color:var(--ubu-editor-alert);border-color:var(--ubu-editor-line);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) button:disabled:not([hidden]){opacity:1;background-color:var(--ubu-editor-field);color:var(--ubu-editor-muted);border-color:var(--ubu-editor-line)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(button,input,select,textarea,summary):focus-visible{outline:2px solid var(--ubu-editor-accent);outline-offset:3px}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(form,#fields,#scheduleFields,.pair>* ,label,.dialogButtons>*){min-inline-size:0}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(.dialogButtons,.entry-actions,.reminder-actions,.todo-tools){flex-wrap:wrap}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) :is(.dialogButtons,.entry-actions,.reminder-actions) button{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:380px){html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-ubuntu] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog) .pair{grid-template-columns:minmax(0,1fr)}}
+
+/* Next Valley: opt-in on the authenticated Andrey Android profile only. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] {
+ color-scheme:light;--bg:#e8eff8;--paper:#f8fbff;--line:#c6d6ea;--ink:#112642;
+ --muted:#415873;--blue:#1455a0;--blue2:#246bc1;--soft:#dfebf9;--nav:#eef5fd;
+ --app-edge:#b8cce4;--app-divider:#c6d6ea;--app-glint:#fff;
+ --app-panel:#f5f9ff;--app-surface:#fff;--app-panel-shadow:0 6px 22px #24487829;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] body {
+ background:radial-gradient(ellipse at 87% 1%,#bfdcff 0%,transparent 35rem),#e8eff8;
+ color:#112642;font-family:system-ui,sans-serif;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-shtab-tab=today] main{
+ padding-block-start:4px;padding-block-end:calc(78px + env(safe-area-inset-bottom,0px));
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan:has(:is([data-shn],[data-shn-marina-pane])) {
+ --shn-col:clamp(47px,14vw,65px);--shn-gold:#b3cae5;--shn-rule:#ccdbed;
+ --shn-paper:#f6faff;--shn-paper-bottom:#eef5fd;--shn-ink:#102545;--shn-muted:#425b79;--shn-margin:#cadbed;
+ --shn-nav:#e5f0ff;--shn-nav-text:#102545;--shn-nav-cell:#edf5ff;
+ --shn-action:#dcecff;--shn-action-ink:#17477e;--shn-action-press:#c6e0ff;
+ --shn-lesson:#fff;--shn-lesson-ink:#165aad;--shn-task:#fff;--shn-task-ink:#216ca7;
+ --shn-reminder:#fff;--shn-reminder-ink:#4853a0;--shn-purchase:#fff;--shn-purchase-ink:#885018;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-heading{
+ margin:1px 0 7px;padding:8px;
+ border:1px solid #bfd4ee;border-radius:14px;
+ background:
+ radial-gradient(ellipse 180% 125% at 105% -43%,#8bbff3 0%,#d1e6ff 55%,#f9fcff 56%,transparent 58%),
+ linear-gradient(145deg,#f3f8ff,#dfedfd);
+ box-shadow:0 2px 6px #395f8e16;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-personal-plan-clock] #dayPlan .shn-heading .shn-title-row {
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin:0 0 4px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-personal-plan-clock] #dayPlan .shn-title-row>#mastClock {
+ grid-column:1/-1;display:grid;justify-items:center;min-height:0;padding:5px 0 3px;border:0;background:transparent;box-shadow:none;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-personal-plan-clock] #dayPlan .shn-heading .shn-title-row>h2{
+ margin:0;padding-inline-start:5px;text-align:start;white-space:normal;
+ font:750 clamp(1.05rem,5vw,1.42rem)/1.14 system-ui;letter-spacing:-.02em;color:#102545;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-personal-plan-clock] #dayPlan #mastTime{
+ position:relative;font-size:clamp(1.85rem,8vw,2.4rem);line-height:1;font-weight:780;white-space:nowrap;letter-spacing:0;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #mastTime .mast-reading{
+ position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #mastTime .mast-digits{display:inline-flex!important;gap:2px;font-size:inherit;color:#102545;}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #mastClock .flip-card{
+ width:.92em!important;--tile-h:1.55em;background:#e4edf9!important;color:#102545!important;border:1px solid #c1d6ee;
+ border-radius:9px;box-shadow:0 4px 12px #17477e26;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #mastClock .flip-top{background:#fcfdff!important;color:#102545!important}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #mastClock .flip-bottom{background:#e5effb!important;color:#102545!important}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #mastClock .flip-card::after{background:#819dbf;opacity:.49}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .mast-separator{width:7px;gap:5px;margin:0 3px}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .mast-separator i{height:4px;width:4px;background:#1f5893;animation:shtab-day-clock-blink 1s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){
+ html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .mast-separator i{animation:none}
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-page-nav{
+ border-color:#c3d6ed;background:#f3f8fe;border-radius:12px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-page-nav time{
+ color:#183e6c;font-size:.81rem;text-transform:none;letter-spacing:0;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is(.shn-page-nav button,.shn-day-controls button){
+ background:#edf5ff;color:#17477e;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shtab-plan-counts{display:none!important}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .valley-summary:not([hidden]){
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 7px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .valley-summary>span{
+ min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:43px;padding:4px 6px;
+ color:#193956;background:#f1f7ff;border:1px solid #c9daee;border-radius:11px;font-size:.81rem;line-height:1.15;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .valley-summary svg{flex:none;color:#165cad}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .layout > section.pane:is([data-shn],[data-shn-marina-pane]){
+ margin:0 0 10px;padding:7px 7px 10px;border:1px solid #bfd0e6;border-radius:14px;
+ background:#edf4fc;box-shadow:0 4px 12px #244f8220;color:#102545;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane])::before{display:none}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) :is(.shn-columns,.shn-completed){display:none}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title{
+ padding:0 2px;margin:0;gap:3px;justify-content:start;min-height:44px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title h3{
+ color:#102545;font:750 clamp(1.06rem,5vw,1.3rem)/1.2 system-ui;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan:has(#timeline>.row.free):has(#timeline>.row:not(.free)) .reference-free-toggle{
+ display:inline-grid;place-items:center;inline-size:44px;block-size:44px;padding:0;border:0;border-radius:50%;
+ font-size:0;background:transparent;color:#18589e;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .reference-free-toggle::before{
+ content:"";display:block;width:24px;height:24px;border-radius:50%;background:#dfedff url('/free-time.svg') center/18px no-repeat;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .reference-free-toggle[aria-pressed=true]::before{
+ background-color:#c6deff;outline:1px solid #487bb6;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan:not([data-reference-free]):has(#timeline>.row:not(.free)) #timeline>.row.free{display:none}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline{
+ background:none;margin:0;padding:1px 0;gap:7px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row>.time{
+ padding-block-start:12px;text-align:start;border:0;background:none;color:#12304c;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:not(.free)>.plan-copy{
+ position:relative;min-height:60px;padding:8px 45px 8px 10px;
+ background:#fff;border-radius:10px;border-inline-start-width:4px;box-shadow:0 2px 6px #244d741c;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:not(.free)>.plan-copy>strong{
+ font:700 clamp(.94rem,4vw,1.06rem)/1.23 system-ui;overflow-wrap:anywhere;letter-spacing:-.015em;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:has(>.day-reminder-check)>.plan-copy{
+ padding-inline-end:48px;min-height:88px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row>.plan-more{
+ background:none;color:#1a4779;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row>.plan-more[aria-expanded=true]{background:#e7f2ff}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row .entity-note-icon[data-linked]{
+ color:#1255a1;background:#e5f0ff;border-color:#c7dcf3;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-shtab-tab=today] #shtab-fab,
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-shtab-tab=today] #shtab-edge{display:none!important}
+:is(#shtab-valley-dock,#shtab-valley-calendar-dock):not([hidden]){
+ display:grid;position:fixed;z-index:85;left:50%;transform:translateX(-50%);
+ bottom:max(7px,env(safe-area-inset-bottom,0px));width:min(calc(100% - 24px),470px);
+ grid-template-columns:repeat(4,minmax(44px,1fr));place-items:center;padding:3px;box-sizing:border-box;
+ border-radius:14px;border:1px solid #fff;background:#e8f2fdf2;
+ box-shadow:0 4px 19px #12294935;
+}
+:is(#shtab-valley-dock,#shtab-valley-calendar-dock) button{
+ display:grid;place-items:center;padding:0;width:44px;height:44px;border-radius:50%;border:0;
+ background:none;color:#1a4f91;
+}
+:is(#shtab-valley-dock,#shtab-valley-calendar-dock) button:active{background:#c9e2ff}
+:is(#shtab-valley-dock,#shtab-valley-calendar-dock) button:focus-visible{outline:2px solid #114d93}
+:is(#shtab-valley-dock,#shtab-valley-calendar-dock) button.valley-add{background:#145ba9;color:#fff}
+:is(#shtab-valley-dock,#shtab-valley-calendar-dock) button.valley-add:disabled{background:#c3d5eb;color:#43546a}
+/* A compact two-row header: flip clock/date, then all day controls. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-personal-plan-clock] #dayPlan .shn-heading:not([hidden]){
+ display:grid;grid-template-columns:44px minmax(0,1fr) repeat(3,44px);gap:2px;align-items:center;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-personal-plan-clock] #dayPlan .shn-heading :is(.shn-title-row,.shn-page-nav,.shn-day-controls){display:contents}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-personal-plan-clock] #dayPlan .shn-title-row>#mastClock{
+ grid-row:1;align-items:center;justify-items:start;grid-template-columns:auto minmax(0,1fr);column-gap:12px;padding:4px 3px 6px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .valley-date{
+ color:#19395d;padding-inline-start:10px;border-inline-start:1px solid #91b3da;
+ font:650 clamp(.87rem,3.8vw,1.1rem)/1.2 system-ui;overflow-wrap:anywhere;white-space:normal;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .valley-date::first-letter{text-transform:uppercase}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-personal-plan-clock] #dayPlan .shn-heading .shn-title-row>h2{
+ grid-column:2;grid-row:2;padding:0 2px;text-align:center;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-page-nav time{
+ position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-page-nav button:first-child{grid-column:1;grid-row:2}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-page-nav button:last-child{grid-column:3;grid-row:2}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-today{grid-column:4;grid-row:2}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #dayOpenOnly{grid-column:5;grid-row:2}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #dayOpenOnly[aria-pressed=true]{background:#c9e2ff;color:#133d75}
+
+/* Bottom drawer for the owner’s Android themes only. */
+.valley-drawer-label{display:none}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-style] #shtab-nav{
+ position:fixed;inset:auto 0 0;margin-inline:auto;inline-size:min(calc(100% - 14px),470px);
+ max-block-size:min(80dvh,520px);box-sizing:border-box;padding:8px 10px max(10px,env(safe-area-inset-bottom,0px));
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-content:start;
+ border:1px solid #fff;border-block-end:0;border-radius:20px 20px 0 0;
+ background:var(--dock-surface,#edf5ff);color:var(--dock-text,#122a48);box-shadow:0 -8px 28px #17345138;
+ transform:translateY(calc(100% + 28px));transition:transform .23s cubic-bezier(.22,.74,.28,1),visibility .23s;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-style] #shtab-nav.is-open{transform:translateY(0)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-style] #shtab-drawer-shade.is-open{opacity:.25}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-style] #shtab-nav>.valley-drawer-label{
+ display:block;grid-column:1/4;grid-row:1;align-self:center;min-inline-size:0;
+ padding-inline-start:5px;color:var(--dock-text,#122a48);font:750 1.06rem/1.2 system-ui;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-style] #shtab-nav>button{
+ min-block-size:64px;color:var(--dock-text,#173c6b);border-color:var(--dock-border,#cddff1);border-radius:12px;background:var(--dock-tile,#f8fbff);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-style] #shtab-nav>button[aria-current=page]{
+ color:var(--dock-text,#11457c);background:var(--dock-current,#d9eaff);border-color:var(--dock-border,#88b4e5);box-shadow:none;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-style] #shtab-nav>button:active{background:var(--dock-pressed,#c9e2ff)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-style] #shtab-nav>button>span:last-child:not(.shtab-icon){
+ display:block;position:static;width:auto;height:auto;max-width:100%;clip-path:none;white-space:normal;
+ font:650 .7rem/1.1 system-ui;overflow-wrap:anywhere;padding-inline:1px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-style] #shtab-nav>#shtab-drawer-close{
+ grid-column:4;grid-row:1;justify-self:end;width:44px;height:44px;min-height:44px;
+ border-radius:50%;border-color:var(--dock-border,#c7ddf1);background:var(--dock-current,#e1eeff);
+}
+@media (prefers-reduced-motion:reduce){
+ html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-style] #shtab-nav{transition:none}
+}
+
+
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock]{
+ --dock-surface:#fff9ee;--dock-tile:#fffdfa;--dock-border:#d1c1a8;--dock-text:#223d5d;
+ --dock-current:#e4edf7;--dock-accent:#254c75;--dock-pressed:#dbe8f6;--dock-on-accent:#fff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-steam]{
+ --dock-surface:#f2e5cc;--dock-tile:#fbf1dc;--dock-border:#b99a63;--dock-text:#44321c;
+ --dock-current:#e9d3a8;--dock-accent:#745120;--dock-pressed:#e8c995;--dock-on-accent:#fff8e9;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-ios]{
+ --dock-surface:#edf6ffed;--dock-tile:#fbfdff;--dock-border:#bdd3f2;--dock-text:#183d6e;
+ --dock-current:#dcecff;--dock-accent:#115cbe;--dock-pressed:#d0e7ff;--dock-on-accent:#fff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-ubuntu]{
+ --dock-surface:#301d2e;--dock-tile:#442b3d;--dock-border:#805870;--dock-text:#fff1e9;
+ --dock-current:#644053;--dock-accent:#ff9a71;--dock-pressed:#744654;--dock-on-accent:#27131b;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock][data-shtab-valley]{
+ --dock-surface:#edf5ff;--dock-tile:#f8fbff;--dock-border:#cddff1;--dock-text:#173c6b;
+ --dock-current:#d9eaff;--dock-accent:#145ba9;--dock-pressed:#c9e2ff;--dock-on-accent:#fff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-dock-area] :is(#shtab-edge,#shtab-fab,#shtab-reference-dock){display:none!important}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-dock-area] main{
+ padding-block-end:calc(78px + env(safe-area-inset-bottom,0px));
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-dock-area][data-shtab-tab=today]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .layout>:is(section.pane:is([data-shn],[data-shn-marina-pane]),.queue){
+ margin-inline-end:5px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-dock-area][data-shtab-tab=today]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline{
+ margin-inline-end:0!important;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock]:not([data-shtab-valley]) #shtab-valley-calendar-dock{
+ background:var(--dock-surface);border-color:var(--dock-border);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock]:not([data-shtab-valley]) #shtab-valley-calendar-dock button{color:var(--dock-text)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock] #shtab-valley-calendar-dock svg{width:20px;height:20px}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock]:not([data-shtab-valley]) #shtab-valley-calendar-dock button:active{background:var(--dock-pressed)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock]:not([data-shtab-valley]) #shtab-valley-calendar-dock .valley-add{
+ background:var(--dock-accent);color:var(--dock-on-accent);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-unified-dock] #shtab-valley-calendar-dock button:disabled{opacity:.55}
+
+
+/* Sapphire palette for the existing Next Valley theme. No layout or data changes. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-shtab-style]{
+ color-scheme:dark;--bg:#050d2e;--paper:#0e1b3d;--line:#3d5d8a;--ink:#f1f7ff;--muted:#b7cde9;
+ --blue:#a4d5ff;--blue2:#6bb7ff;--soft:#182d56;--nav:#0d1b3c;
+ --accent:#a4d5ff;--accent-ink:#0b1b38;--lesson:#13264c;--lesson-stroke:#8bd5ff;
+ --task:#14264c;--task-stroke:#6ab7ff;--amber-bg:#25335f;--amber-ink:#eaddff;
+ --app-edge:#4b6a99;--app-divider:#3d5d8a;--app-glint:#657fa6;--app-panel:#0f2146;
+ --app-surface:#122549;--app-panel-shadow:0 6px 22px #03092180;
+ --vermeer-bar:#091635;--vermeer-gold:#9fd1ff;--vermeer-hero:#0c1a3b;--vermeer-serif:system-ui,sans-serif;
+ --vd-cell:#122449;--vd-inactive:#0c1737;--vd-raised:#203a69;--vd-ink:#edf5ff;
+ --vd-muted:#b6ccec;--vd-line:#48648f;--vd-accent:#a4d5ff;--vd-accent-ink:#081834;
+ --vd-danger:#ffb9cf;--vd-danger-bg:#412940;
+ --dock-surface:#0d1c41;--dock-tile:#152952;--dock-border:#42618e;--dock-text:#e5f1ff;
+ --dock-current:#243d71;--dock-accent:#a4d5ff;--dock-pressed:#21417a;--dock-on-accent:#061636;
+ --plan-task:#99caff;--plan-reminder:#d8c8ff;--plan-purchase:#c0d7ff;
+ --plan-task-bg:#162b56;--plan-reminder-bg:#261d4a;--plan-purchase-bg:#1a3055;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-shtab-style] body{
+ isolation:isolate;background:#050d2e;color:#f1f7ff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-shtab-style] body::before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(180deg,#050d2e 0%,#050d2ef5 35%,#050d2e90 70%,#050d2e25),
+  url('/sapphire-wall.webp') center bottom/cover no-repeat,#050d2e;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan:has(:is([data-shn],[data-shn-marina-pane])){
+ --shn-gold:#41608d;--shn-rule:#36557e;--shn-paper:#0b1737;--shn-paper-bottom:#0e1f45;
+ --shn-ink:#f1f7ff;--shn-muted:#bdcfe8;--shn-past-time:#a2b7d7;--shn-margin:#5b7aaa;
+ --shn-nav:#101e40;--shn-nav-text:#eef6ff;--shn-nav-cell:#192f58;
+ --shn-action:#274c83;--shn-action-ink:#eff8ff;--shn-action-press:#345f9d;
+ --shn-lesson:#13274e;--shn-lesson-ink:#9fddff;--shn-task:#142851;--shn-task-ink:#81c7ff;
+ --shn-reminder:#172850;--shn-reminder-ink:#c6caff;--shn-purchase:#15264d;--shn-purchase-ink:#a9c5ff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-heading{
+ background:radial-gradient(ellipse at 87% -10%,#1d3c73c9,transparent 71%),linear-gradient(150deg,#14274de8,#0b1638f7);
+ border-color:#385b8e;box-shadow:0 2px 9px #02061e70;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley][data-personal-plan-clock] #dayPlan .shn-heading .shn-title-row>h2,
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .valley-date{
+ color:#f1f7ff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .valley-date{border-color:#5d83b6}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #mastTime .mast-digits{color:#f4f9ff}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #mastClock .flip-card{
+ color:#f0f7ff!important;background:#142955!important;border-color:#587db0;box-shadow:0 4px 12px #02092391;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #mastClock .flip-top{background:#1b365f!important;color:#f2f8ff!important}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #mastClock .flip-bottom{background:#101f47!important;color:#f2f8ff!important}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #mastClock .flip-card::after{background:#83a8cf;opacity:.56}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .mast-separator i{background:#b4dafe;animation-delay:0s}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-page-nav{
+ background:var(--shn-nav);border-color:#385b8e;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-page-nav time{color:#d5e8ff}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is(.shn-page-nav button,.shn-day-controls button),
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-day-controls>button::before{
+ background:#192e58;color:#cde7ff;border-color:#426694;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #dayOpenOnly[aria-pressed=true],
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan #dayOpenOnly[aria-pressed=true]::before{
+ background:#a4d5ff;color:#081834;border-color:#a4d5ff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .valley-summary>span{
+ color:#e4efff;background:#102249f2;border-color:#3e6392;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .valley-summary svg{color:#8fceff}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .layout > section.pane:is([data-shn],[data-shn-marina-pane]){
+ background:linear-gradient(160deg,#0b1739f7,#0d1c42ef);border-color:#365987;color:#f1f7ff;
+ box-shadow:0 4px 13px #030b28a8;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) .shn-sheet-title h3{color:#eff7ff}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .reference-free-toggle::before{
+ background:#9dd6ff url('/free-time.svg') center/18px no-repeat;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .reference-free-toggle[aria-pressed=true]::before{
+ background-color:#d1ebff;outline-color:#a1d0ff;outline-offset:2px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row>.time{color:#e8f4ff}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row[data-plan-past-row]>.time{color:#abc3e4}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row:not(.free)>.plan-copy{
+ background:var(--shn-card,var(--shn-lesson));color:#f1f7ff;box-shadow:0 2px 7px #0207227a;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row>.plan-more{background:none;color:#b0d7ff}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan :is([data-shn],[data-shn-marina-pane]) #timeline>.row>.plan-more[aria-expanded=true]{background:#244779}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .entity-note-icon[data-linked]{
+ color:#cde8ff;background:#213e69;border-color:#547aab;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] .day-reminder-check>span{border-color:#9bd0ff}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] .day-reminder-check[aria-checked=true]>span{background:#a4d5ff;color:#081834}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#shtab-valley-dock,#shtab-valley-calendar-dock){
+ background:#102550f2;border-color:#5b80b4;box-shadow:0 5px 16px #020721b0;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#shtab-valley-dock,#shtab-valley-calendar-dock) button{
+ color:#cce9ff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#shtab-valley-dock,#shtab-valley-calendar-dock) button:active{
+ background:#23457c;color:#fff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#shtab-valley-dock,#shtab-valley-calendar-dock) button.valley-add{
+ background:#2566ca;color:#fff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#shtab-valley-dock,#shtab-valley-calendar-dock) button.valley-add:disabled{
+ background:#1c3e71;color:#bfd6f8;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #overview :is(.month-cell,.date-pill){
+ color:#e8f4ff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #overview .month-cell{
+ background:#14274e;border-color:#3e5e8c;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #overview .month-cell.is-outside{
+ background:#0b1837;color:#9eb7d7;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #overview .month-cell.is-selected{
+ background:#223d6d;border-color:#9fcfff;box-shadow:inset 0 0 0 1px #9fcfff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #overview .month-cell.is-today .date-pill{
+ background:#a4d5ff;color:#0b1b38;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #overview :is(.calendar-modes,.calendar-switch,.month-grid,.overview-footer){
+ background-color:#0e1c3d;border-color:#365680;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #overview .calendar-modes button[aria-pressed=true]{
+ background:#203a69;color:#f3f8ff;border-color:#83b9ee;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-day-controls>:is(#dayOpenOnly,.shn-today){
+ background:transparent;color:#cde7ff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-day-controls>:is(#dayOpenOnly,.shn-today)::before{
+ background:#192e58;border-color:#587db0;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-day-controls>:is(#dayOpenOnly[aria-pressed=true],.shn-today:active){
+ color:#081834;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shn-day-controls>:is(#dayOpenOnly[aria-pressed=true],.shn-today:active)::before{
+ background:#a4d5ff;border-color:#a4d5ff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#dayPlan,#overview,#notes,#purchases,#myData) :is(.secondary,.ghost,.counter,.period-controls button){
+ background-color:#162b53;color:#d9ecff;border-color:#5279ab;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#dayPlan,#overview,#notes,#purchases,#myData) :is(.secondary,.ghost,.period-controls button):hover{
+ background-color:#234279;color:#fff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#dayPlan,#overview,#notes,#purchases,#myData) .primary{
+ background:#a4d5ff;color:#081834;border-color:#a4d5ff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #overview .calendar-modes button:not([aria-pressed=true]){
+ background:transparent;color:#c0d5f1;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #overview .month-cell.is-outside .date-pill{color:#a7bfde}
+
+/* Sapphire mobile: match text, control surfaces and native pickers in event editors. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) {
+ --sap-editor-bg:#0e1b3d;--sap-editor-field:#172c54;--sap-editor-hover:#233d6a;
+ --sap-editor-ink:#eff6ff;--sap-editor-muted:#bdd1ee;--sap-editor-line:#698cbe;
+ --sap-editor-accent:#a4d5ff;--sap-editor-accent-ink:#0b1b38;--sap-editor-alert:#ffb9cf;
+ color-scheme:dark; color:var(--sap-editor-ink);background-color:var(--sap-editor-bg);border-color:var(--sap-editor-line);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(.dialogHead,.dialogButtons,.dialog-body,.note-confirm,.slot-choices,.entry-events,.reminder-actions,.todo-tools,.task-project-field){color:var(--sap-editor-ink)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(label,legend,.dialogHead h2,.dialogHead h3){color:var(--sap-editor-ink);overflow-wrap:anywhere}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(.formNote,small,.eyebrow,.empty,.form-note,.slot-kind small,#purchaseNotifyLabel){color:var(--sap-editor-muted)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(#scheduleError,#formError,#reminderError,#purchaseStatus,[role=alert]){color:var(--sap-editor-alert)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(select,textarea,input:not([type=checkbox],[type=radio],[type=color],[type=range],[type=hidden])){
+ color:var(--sap-editor-ink);-webkit-text-fill-color:var(--sap-editor-ink);caret-color:var(--sap-editor-ink);
+ background-color:var(--sap-editor-field);border-color:var(--sap-editor-line);min-inline-size:0;max-inline-size:100%;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(input,textarea)::placeholder{color:var(--sap-editor-muted);-webkit-text-fill-color:var(--sap-editor-muted);opacity:1}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(option,optgroup){color:var(--sap-editor-ink);background-color:var(--sap-editor-field)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--sap-editor-accent)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(input,select,textarea):is(:disabled,[readonly]){opacity:1;color:var(--sap-editor-muted);-webkit-text-fill-color:var(--sap-editor-muted)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(button.secondary,button.ghost,a.secondary,a.ghost,.slot-kind,.calendar-modes button,.todo-state,.todo-name){
+ background-color:var(--sap-editor-field);color:var(--sap-editor-ink);border-color:var(--sap-editor-line);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(button.secondary,button.ghost,a.secondary,a.ghost,.slot-kind,.calendar-modes button,.todo-state,.todo-name):is(:hover,:active):not(:disabled){background-color:var(--sap-editor-hover)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(button.primary,.calendar-modes button[aria-pressed=true]){
+ background-color:var(--sap-editor-accent);color:var(--sap-editor-accent-ink);border-color:var(--sap-editor-accent);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(button.danger,button[data-remove-reminder],.todo-delete){
+ background-color:var(--sap-editor-field);color:var(--sap-editor-alert);border-color:var(--sap-editor-line);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) button:disabled:not([hidden]){opacity:1;background-color:var(--sap-editor-field);color:var(--sap-editor-muted);border-color:var(--sap-editor-line)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(button,input,select,textarea,summary):focus-visible{outline:2px solid var(--sap-editor-accent);outline-offset:3px}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(form,#fields,#scheduleFields,.pair>* ,label,.dialogButtons>*){min-inline-size:0}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(.dialogButtons,.entry-actions,.reminder-actions,.todo-tools){flex-wrap:wrap}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) :is(.dialogButtons,.entry-actions,.reminder-actions) button{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:380px){html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] :is(#scheduleDialog,#calendarEntry,#dialog,#reminderDialog,#todoDialog,#triMoveDialog,#noteEditor,#purchaseForm,#purchaseDeleteDialog,#contactsDialog,#googleCalendarDialog,#projectListDialog,#projectRenameDialog,#projectDeleteDialog,#noticesDialog,#transfersDialog) .pair{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Preserve the chosen pastel paper and use dark ink on it in Sapphire. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #notes #noteList .note-card,
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #notes #noteList .note-card .note-copy,
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #notes #noteList .note-card .note-edit {
+ color:#1e2941;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteEditor #noteText {
+ color-scheme:light;color:#1e2941;-webkit-text-fill-color:#1e2941;caret-color:#1e2941;
+ background:var(--note-bg,#fff3bf);border-color:var(--note-edge,#e9bd42);
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteEditor #noteText::placeholder {
+ color:#4e586b;-webkit-text-fill-color:#4e586b;opacity:1;
+}
+
+
+/* Sapphire handwriting: theme the controls, never the canvas or saved ink. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog{
+ color-scheme:dark;background:#0e1b3d;color:#eef6ff;border-color:#587db0;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog h2{
+ color:#f0f7ff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog .ink-status{
+ color:#c0d7f4;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog button{
+ background:#192e56;color:#e0efff;border:1px solid #6c93c1;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog button:not(:disabled):hover{
+ background:#264675;color:#fff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog button[data-ink-back]{
+ width:44px;min-width:44px;height:44px;border-radius:50%;font-weight:750;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog button[data-ink-done]{
+ background:#a4d5ff;color:#081834;border-color:#a4d5ff;font-weight:750;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog button[data-ink-done]:not(:disabled):hover{
+ background:#d2edff;color:#081834;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog .ink-tools [data-ink-tool]:not([data-ink-tool="3"]){
+ background:#edf5ff;border-color:#7293bd;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog .ink-tools [data-ink-tool="0"][aria-pressed]{color:#182747}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog .ink-tools [data-ink-tool="1"][aria-pressed]{color:#1f5baa}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog .ink-tools [data-ink-tool="2"][aria-pressed]{color:#98373e}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog .ink-tools [aria-pressed=true]{
+ background:#c7e5ff;color:#072147;border-color:#a4d5ff;box-shadow:inset 0 0 0 2px #4f89c8;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog button:disabled{
+ opacity:1;color:#9eb4d2;background:#152548;border-color:#4d678e;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noteInkDialog button:focus-visible{
+ outline:2px solid #b6dfff;outline-offset:2px;
+}
+
+
+/* Purchases tabs: contrast both labels and their counts in the Sapphire palette. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #purchases .purchase-modes {
+ background:#112249;border-color:#587db0;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #purchases .purchase-modes button {
+ background:transparent;color:#d9ecff;box-shadow:none;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #purchases .purchase-modes button span {
+ color:inherit;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #purchases .purchase-modes button:hover:not([aria-pressed=true]){
+ background:#204173;color:#fff;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #purchases .purchase-modes button[aria-pressed=true] {
+ background:#a4d5ff;color:#081834;box-shadow:none;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #purchases .purchase-modes button:focus-visible{
+ outline:2px solid #fff;outline-offset:2px;
+}
+
+
+/* A long localized action must not push the toolbar outside the notification dialog. */
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noticesDialog .notice-tools{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));
+ gap:8px;align-items:stretch;inline-size:100%;margin-inline:0;justify-content:normal;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #noticesDialog .notice-tools>button{
+ box-sizing:border-box;min-inline-size:0;max-inline-size:100%;inline-size:100%;
+ min-block-size:44px;padding:7px 10px;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.27;
+}
+
+
+html.shtab-mobile #todayUnplannedPurchases:not([hidden]){
+ display:block;margin-block-start:9px;padding:8px;
+ border:1px solid var(--line);border-radius:11px;
+ background:var(--paper);color:var(--ink);
+}
+#todayUnplannedPurchases header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#todayUnplannedPurchases h3{margin:0;font:700 1rem/1.2 system-ui}
+#todayUnplannedPurchases [data-loose-count]{
+ min-width:28px;padding:3px 6px;border-radius:20px;text-align:center;background:var(--soft);color:var(--ink);
+ font:750 .78rem/1.2 system-ui;
+}
+#todayUnplannedPurchases ul{display:grid;gap:4px;padding:0;margin:6px 0 0;list-style:none}
+#todayUnplannedPurchases li{
+ display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;min-height:44px;
+ border-radius:9px;background:var(--soft);color:var(--ink);
+}
+#todayUnplannedPurchases li strong{padding:5px 8px 5px 3px;overflow-wrap:anywhere;font-weight:650;line-height:1.25}
+#todayUnplannedPurchases li>.day-reminder-check{
+ position:static;inset:auto;display:grid;inline-size:44px;min-inline-size:44px;block-size:44px;min-block-size:44px;color:var(--blue);
+}
+
+
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .valley-summary.valley-summary{display:none!important}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shtab-plan-counts.shtab-plan-counts{
+ display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;
+ color:#e4f0ff;gap:.45rem .8rem;margin:0 0 8px;padding:3px 5px;
+ font-size:.84rem;line-height:1.3;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shtab-plan-counts>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shtab-plan-counts svg{inline-size:1.2em;block-size:1.2em;flex:none;color:#a8d7ff}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-valley] #dayPlan .shtab-plan-counts b{font-variant-numeric:tabular-nums;font-weight:750}
+
+
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):not([data-shtab-valley]) #dayPlan .shtab-plan-counts[data-personal-counter-icons]{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;
+ color:var(--ink,#243550);gap:.45rem .8rem;margin:0 0 8px;padding:3px 5px;
+ font-size:.84rem;line-height:1.3;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):not([data-shtab-valley]) #dayPlan .shtab-plan-counts[data-personal-counter-icons] svg{
+ inline-size:1.2em;block-size:1.2em;flex:none;color:var(--blue,var(--ink,#243550));
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #dayPlan .shtab-plan-counts[data-personal-counter-icons] .win-stat-label{
+ position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+
+
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #valleyCreateMenu{
+ position:fixed;inset:auto 0 max(env(safe-area-inset-bottom),12px);margin:0 auto;
+ inline-size:min(28rem, calc(100% - 24px));max-inline-size:none;box-sizing:border-box;
+ max-block-size:calc(100dvh - 24px);overflow:auto;
+ padding:12px;border:1px solid var(--create-edge,#547297);border-radius:20px;
+ background:var(--create-surface,#102344);color:var(--create-ink,#eaf4ff);box-shadow:0 12px 40px #0009;
+}
+#valleyCreateMenu::backdrop{background:#071226a6}
+#valleyCreateMenu header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:8px}
+#valleyCreateMenu header h2{color:inherit;margin:0;font:700 1.12rem/1.2 system-ui}
+#valleyCreateMenu .valley-create-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));gap:7px}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #valleyCreateMenu button{
+ display:flex;align-items:center;justify-content:center;gap:8px;min-block-size:48px;min-inline-size:0;
+ background:var(--create-button,#1b365e);color:var(--create-ink,#eef6ff);border:1px solid var(--create-edge,#547297);border-radius:14px;padding:8px;
+ font:650 .96rem/1.2 system-ui;overflow-wrap:anywhere;white-space:normal;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]) #valleyCreateMenu header button{
+ flex:none;inline-size:44px;min-block-size:44px;border-radius:50%;font-size:1.35rem;
+}
+#valleyCreateMenu svg{inline-size:21px;block-size:21px;flex:none;color:var(--create-icon,#a8d7ff)}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam]):not([data-shtab-valley]) #valleyCreateMenu{
+ --create-surface:var(--paper,#fff9ed);--create-button:var(--soft,#eee0ca);
+ --create-ink:var(--ink,#243550);--create-edge:var(--line,#a4a8ae);--create-icon:var(--blue,var(--ink,#243550));
+}
+
+
+
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:not([data-shtab-valley],[data-shtab-ios],[data-shtab-ubuntu]) #dayPlan:has(#timeline>.row.free) .shn-sheet-title{
+ justify-content:flex-start;column-gap:4px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:not([data-shtab-valley],[data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .shn-sheet-title h3{order:0;min-inline-size:0}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:not([data-shtab-valley],[data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .shn-sheet-title .shn-completed{order:2;margin-inline-start:auto;white-space:nowrap}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:not([data-shtab-valley],[data-shtab-ios],[data-shtab-ubuntu]) #dayPlan:has(#timeline>.row.free) .shn-sheet-title .reference-free-toggle{
+ order:1;display:inline-grid;place-items:center;inline-size:44px;min-inline-size:44px;
+ block-size:44px;min-block-size:44px;padding:0;border:0;border-radius:50%;
+ font-size:0;background:transparent;color:var(--blue,var(--ink,#243550));
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:not([data-shtab-valley],[data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .reference-free-toggle::before{
+ content:"";display:block;width:26px;height:26px;border-radius:50%;
+ background:#f7ecd9 url('/free-time.svg') center/18px no-repeat;border:1px solid #bba78a;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:not([data-shtab-valley],[data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .reference-free-toggle[aria-pressed=true]::before{
+ background-color:#e4cfaa;outline:1px solid #68583c;outline-offset:1px;
+}
+html.shtab-mobile:is([data-shtab-personal-owner],[data-shtab-marina-steam])[data-shtab-tab="today"]:not([data-shtab-valley],[data-shtab-ios],[data-shtab-ubuntu]) #dayPlan[data-classic-free-hidden] #timeline>.row.free{display:none!important}
+
+
+html.shtab-mobile #shtab-nav #marinaSteamToggle[hidden],
+html.shtab-mobile #dayPlan[data-marina-notebook] .reference-free-toggle[hidden]{display:none!important}
+html.shtab-mobile #shtab-nav #marinaSteamToggle[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--line,#a47642)}
+html.shtab-mobile[data-shtab-marina-steam] #dayPlan[data-marina-notebook] .shn-heading{
+ background:#f4ecdc;border-color:#a47642;color:#392921;
+}
+html.shtab-mobile[data-shtab-marina-steam] #dayPlan[data-marina-notebook] .shn-heading h2{margin:0}
+
+/* Explicit mobile free-window preference, including days with no events. */
+html.shtab-mobile #dayPlan[data-mobile-free-choice="hide"] #timeline>.row.free{display:none!important}
+
+/* E-Ink: draw only the inner square; leave a full, contained 44px touch target. */
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-shn] #timeline>.row:has(>.day-reminder-check)>.plan-copy{
+ min-height:88px!important;
+ padding-inline-end:46px!important;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-shn] #timeline>.row>button.day-reminder-check{
+ display:grid;place-items:center;top:44px!important;right:0;bottom:auto;
+ width:44px;height:44px;min-width:44px;min-height:44px;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-shn] #timeline>.row>.day-reminder-check>span{
+ box-sizing:border-box;width:18px;height:18px;border:1px solid #494741;border-radius:4px;
+ background:#fcfbf7;color:#171714;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-eink] #dayPlan [data-shn] #timeline>.row>.day-reminder-check[aria-checked=true]>span{
+ background:#24231f;border-color:#24231f;color:#fffefa;
+}
+
+/* Shtab / OneNote-inspired, Android personal opt-in. */
+#personalOneNoteSettings{display:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-tab=settings] #personalOneNoteSettings:not([hidden]){
+ display:block;margin:4px 0 12px;padding:13px;border:1px solid #e3d8e8;background:#fffcff;border-radius:15px;color:#271a31;
+}
+#personalOneNoteSettings header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#personalOneNoteSettings h2{margin:0;color:#271a31;font:750 1.17rem/1.2 system-ui,sans-serif}
+#personalOneNoteSettings .one-note-glyph{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;color:#63347c;background:#eedff4}
+#personalOneNoteSettings .one-note-options{display:grid;gap:7px}
+#personalOneNoteSettings .one-note-options button{display:grid;justify-items:start;gap:4px;width:100%;min-height:54px;padding:10px 12px;text-align:left;background:#fff;color:#2b1d33;border:1px solid #daccdf;box-shadow:none;border-radius:11px;white-space:normal}
+#personalOneNoteSettings .one-note-options small{color:#5d5064;font-size:.81rem;line-height:1.26}
+#personalOneNoteSettings .one-note-options button[aria-pressed=true]{background:#f0e2f5;border-color:#805494;color:#53276a}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style]{
+ color-scheme:light;
+ --bg:#faf6fa;--paper:#fffdfd;--surface:#fffdfd;--ink:#22152d;--muted:#61516a;--nav:#fbf5fc;
+ --soft:#f1e7f2;--line:#dfd2e3;--accent:#6c3b84;--accent-ink:#fff;
+ --blue:#5c2f78;--green:#316761;--vermeer-bar:#6c3b84;--vermeer-hero:#f4e7f8;--vermeer-gold:#826097;
+ --vermeer-serif:system-ui,-apple-system,sans-serif;
+ --lesson:#edf3fa;--lesson-stroke:#58799c;--task:#f1e4f6;--task-stroke:#82549b;
+ --plan-task:#55306e;--plan-reminder:#744760;--plan-purchase:#704b30;
+ --plan-task-bg:#f1e4f6;--plan-reminder-bg:#f8e9f1;--plan-purchase-bg:#faf0de;
+ --clock-tile:#6c3b84;--amber-bg:#faf0de;--amber-ink:#623f23;
+ --dock-shell:#fffafe;--dock-bg:#fffafe;--dock-surface:#fffafe;--dock-text:#482c59;--dock-border:#dccce2;--dock-line:#dccce2;--dock-pressed:#ead8f1;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan{
+ --shn-col:clamp(50px,16vw,72px);--shn-paper:#fffefe;--shn-paper-bottom:#fffafe;
+ --shn-ink:#22152d;--shn-muted:#62536b;--shn-past-time:#74687e;--shn-gold:#ad83bd;
+ --shn-nav:#fffafe;--shn-nav-text:#4e2e60;--shn-nav-cell:#f3e7f7;
+ --shn-action:#f0e2f6;--shn-action-ink:#533065;--shn-action-press:#e8d2ef;
+ --shn-rule:#eae0ee;--shn-margin:#dcc7e4;
+ --shn-lesson:#eaf2fa;--shn-task:#f1e4f6;--shn-reminder:#f8e9f1;--shn-purchase:#faf0de;
+ --shn-lesson-ink:#315377;--shn-task-ink:#552c70;--shn-reminder-ink:#753d5b;--shn-purchase-ink:#664323;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote] body{
+ background:#faf6fa;color:#22152d;font-family:system-ui,-apple-system,sans-serif;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan .shn-heading{
+ background:#f2e5f7;color:#241631;border:1px solid #e5d6e8;border-radius:14px;box-shadow:none;
+ padding:5px 8px;margin:0 0 7px;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan :is(.shn-heading h2,.shn-sheet-title h3){
+ font-family:system-ui,-apple-system,sans-serif;color:#301941;font-weight:750;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan .shn-heading h2{font-size:clamp(1.03rem,4.4vw,1.35rem)}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan #mastTime :is(.flip-top,.flip-bottom,.flip-face,.flip-digit){background:#6c3b84;color:#fff;border-color:#845599;text-shadow:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan #mastTime .mast-separator i{background:#653b79}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan .shn-page-nav{
+ background:#fffafe;border-color:#e4d7e8;border-radius:12px;color:#482959;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan .layout>section.pane[data-shn]{
+ border-color:#e5d8e9;border-radius:14px;box-shadow:none;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan [data-shn] #timeline>.row>.time{
+ font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan [data-shn] #timeline>.row>.plan-copy{
+ font-family:system-ui,sans-serif;border-radius:9px;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan [data-shn] #timeline>.row>.plan-copy>strong{
+ color:#281a32;font:650 clamp(.96rem,4.0vw,1.12rem)/1.22 system-ui,sans-serif;overflow-wrap:anywhere;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan .day-reminder-check[aria-checked=true]{background:#6c3b84;color:white;border-color:#6c3b84}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote] :is(#shtab-nav,#shtab-valley-calendar-dock,#purchaseChecklistDialog,#overview,#notes,#purchases){
+ background-color:#fffafc;color:#281a32;border-color:#dfd2e3;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-unified-dock] #shtab-valley-calendar-dock:not([hidden]){
+ background:#fffafe;border-color:#dfd2e3;box-shadow:0 4px 18px #41234e18;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote] :is(#shtab-valley-calendar-dock,#shtab-nav) button{
+ color:#512b65;border-color:#e2d4e7;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote] :is(#shtab-valley-calendar-dock .valley-add,button.primary){
+ background:#6c3b84!important;color:white!important;border-color:#6c3b84!important;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote] :is(.month-cell,.calendar-modes button,.shn-icon-button){
+ color:#452650;border-color:#e1d4e5;background-color:#fffdfd;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote] :is(.month-cell,.calendar-modes button)[aria-pressed=true]{
+ color:#4e2c62;background:#eddcf4;border-color:#bca2ca;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote] .month-cell.is-today .date-pill{background:#6c3b84;color:white}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote] :is(#dayPlan,#purchases,#calendar,#overview,.accountData,dialog) :is(.ghost,.secondary):not(.primary):not(.danger){
+ color:#512b65;border-color:#decde3;background-color:#fbf3fc;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote] :is(#projectListDialog,#projectRenameDialog,#todoDialog,#reminderDialog,#dialog,#valleyCreateMenu,#contactDialog,#notesListDialog){
+ --editor-ink:#281a32;--editor-surface:#fffdfd;color:#281a32;background:#fffdfd;border-color:#e0d1e4;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote] :focus-visible{outline:2px solid #6c3b84;outline-offset:2px}
+
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan [data-shn]::before{display:none}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan .layout>section.pane[data-shn]{background:linear-gradient(180deg,#fffefe,#fdf8ff)}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan :is(.reference-free-toggle,.shn-hide-done,.shn-today,.shn-page-nav button){
+ background:#f1e4f6;color:#552c70;border-color:#d9c4e1;box-shadow:none;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan :is(.reference-free-toggle,.shn-hide-done)[aria-pressed=true]{
+ background:#6c3b84;color:#fff;border-color:#6c3b84;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan :is(.shn-sheet-title,.shn-sheet-title h3){color:#352042}
+
+/* Only the glyph is painted, while the tap target stays easy to hit. */
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan [data-shn] #timeline>.row:has(>button.day-reminder-check)>.plan-copy{
+ min-height:84px!important;padding-inline-end:46px!important;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan [data-shn] #timeline>.row>button.day-reminder-check{
+ display:grid;place-items:center;top:40px!important;right:0;bottom:auto;
+ width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan [data-shn] #timeline>.row>button.day-reminder-check>span{
+ box-sizing:border-box;display:grid;place-items:center;width:18px;height:18px;border:1px solid #865997;border-radius:4px;
+ background:#fffafe;color:#592e71;box-shadow:none;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-onenote][data-shtab-style] #dayPlan [data-shn] #timeline>.row>button.day-reminder-check[aria-checked=true]>span{
+ background:#6c3b84;border-color:#6c3b84;color:#fff;
+}

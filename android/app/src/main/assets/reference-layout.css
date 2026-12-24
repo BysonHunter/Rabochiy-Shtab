@@ -1,0 +1,117 @@
+/* Reference compositions: only the two named personal themes. */
+#shtab-reference-dock,.reference-free-toggle{display:none}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu])[data-shtab-tab=today] #shtab-reference-dock{
+ display:block;position:fixed;right:0;top:44%;z-index:86;width:44px;
+ border:1px solid var(--app-glint);border-right:0;border-radius:26px 0 0 26px;background:var(--app-panel);
+ box-shadow:var(--app-panel-shadow);padding:4px 1px 4px 2px;color:var(--ink);
+}
+#shtab-reference-dock [data-reference-dock]{display:none}
+html[data-shtab-ios] #shtab-reference-dock [data-reference-dock=ios],
+html[data-shtab-ubuntu] #shtab-reference-dock [data-reference-dock=ubuntu]{display:grid;gap:4px}
+#shtab-reference-dock button{
+ display:grid;place-items:center;position:relative;width:40px;height:44px;border:0;border-radius:50%;
+ background:transparent;color:inherit;padding:0;
+}
+#shtab-reference-dock button:active{background:var(--soft)}
+html[data-shtab-ios] #shtab-reference-dock .ref-main{color:#0864df}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu][data-shtab-tab=today] #shtab-reference-dock{top:auto;bottom:104px}
+html[data-shtab-ubuntu] #shtab-reference-dock .ref-main::after{
+ content:"";position:absolute;right:2px;top:12px;width:5px;height:5px;border-radius:50%;background:#ff7545;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu])[data-shtab-tab=today] #shtab-edge{top:29%}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu])[data-shtab-tab=today]:has(#shtab-nav.is-open) #shtab-reference-dock{visibility:hidden}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] .shn-sheet-title{
+ padding:8px 0 5px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan:has(#timeline>.row.free):has(#timeline>.row:not(.free)) .reference-free-toggle{
+ display:inline-flex;align-items:center;min-height:34px;padding:4px 8px;white-space:nowrap;
+ border:1px solid var(--app-edge);border-radius:999px;background:var(--app-surface);color:var(--ink);font:650 .69rem/1.1 system-ui;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan .reference-free-toggle[aria-pressed=true]{
+ background:var(--shn-action);color:var(--shn-action-ink);
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan:not([data-reference-free]):has(#timeline>.row:not(.free)) #timeline>.row.free{display:none}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline{
+ gap:11px;--shn-col:clamp(44px,14vw,64px);
+}
+@media(min-width:365px) and (max-width:640px){
+ html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu])[data-shtab-tab=today] #dayPlan [data-shn] #timeline{
+  margin-inline-end:37px;
+ }
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free){
+ --ref-menu:38px;--ref-check:0px;--ref-note:0px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free):has(>.day-reminder-check){
+ --ref-check:36px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free):has(.entity-note-icon:not([hidden])){
+ --ref-note:34px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free)>.plan-copy{
+ position:relative;min-height:65px;padding-inline-end:calc(var(--ref-menu) + var(--ref-check) + var(--ref-note) + 2px);
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free)>.plan-copy>strong{
+ font-size:clamp(.83rem,3.8vw,1.04rem);line-height:1.2;overflow-wrap:break-word;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free)>.plan-copy .entity-note-icon:not([hidden]){
+ position:absolute;z-index:2;inset:auto;right:calc(var(--ref-menu) + var(--ref-check));top:50%;
+ width:32px;height:32px;margin:0;transform:translateY(-50%);
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free)>:is(.plan-more,.day-reminder-check){
+ grid-area:copy;position:relative;top:auto;left:auto;right:auto;bottom:auto;
+ justify-self:end;align-self:center;min-width:36px;width:36px;min-height:40px;height:40px;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free)>.day-reminder-check{
+ margin-inline-end:var(--ref-menu);z-index:1;
+}
+html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu]) #dayPlan [data-shn] #timeline>.row:not(.free)>.plan-more{
+ margin-inline-end:1px;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] body{
+ background:
+  linear-gradient(156deg,transparent 71%,#e0f0ffd0 71.2%,#9cc9f4ab 93%) 0 0/100% max(100%,100dvh),
+  radial-gradient(ellipse at 79% 25%,#b5daf8c9,transparent 52%),
+  radial-gradient(ellipse at 46% 0%,#d1e4ff,transparent 58%),#edf4ff;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] #timeline>.row:not(.free)>.plan-copy{
+ background:linear-gradient(148deg,#fcfdffdf,#e1efffb5);box-shadow:inset 0 1px 0 white,0 5px 12px #436da51c;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] #timeline>.row:not(.free)>.plan-more{
+ background:radial-gradient(circle,#f9fcffdb 46%,transparent 49%);
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] #timeline>.row .entity-note-icon[data-linked]{
+ background:#e6f0ff;color:#203e6b;border-color:#fff;box-shadow:0 2px 6px #35588932;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] body{
+ background:
+ linear-gradient(143deg,transparent 78%,#a439258a 78.25%,#5f1c3494 98%),
+ linear-gradient(20deg,#542047 15%,#72265990 30%,transparent 30.15%),
+ conic-gradient(from 220deg at 70% 70%,#561e4f,#39132f,#311725,#512047,#561e4f);
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan [data-shn] #timeline>.row:not(.free)>.plan-copy{
+ background:color-mix(in srgb,var(--shn-card,var(--shn-lesson)) 87%,#fff 13%);
+ border-color:#ffffff12;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan [data-shn] #timeline>.row:not(.free):not(:has(>.plan-copy .entity-note-icon))>.time{
+ border-inline-end:1px solid var(--app-divider);
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan [data-shn] #timeline>.row .entity-note-icon[data-linked]{
+ background:#ffffff20;color:#fff4f3;border-color:#ffffff21;
+}
+@media(max-width:364px){
+ html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu])[data-shtab-tab=today] #shtab-reference-dock{display:none}
+}
+/* Reserve touch space beside the dock throughout the day view, including the inbox. */
+@media(min-width:365px) and (max-width:640px){
+ html.shtab-mobile[data-shtab-personal-owner]:is([data-shtab-ios],[data-shtab-ubuntu])[data-shtab-tab=today] #dayPlan .layout>.queue{
+  margin-inline-end:37px;
+ }
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ubuntu] #dayPlan .queue #refreshInbox{
+ background:#4d2e41;color:#ffcea9;border-color:#80536c;
+}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] .row.lesson{--shn-lesson-ink:#1885bf}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] .row.task{--shn-task-ink:#634ab1}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] .row.kind-reminder{--shn-reminder-ink:#345fb1}
+html.shtab-mobile[data-shtab-personal-owner][data-shtab-ios] #dayPlan [data-shn] .row.kind-purchase{--shn-purchase-ink:#a04436}

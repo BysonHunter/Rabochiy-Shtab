@@ -5,7 +5,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from http.cookiejar import CookieJar
 
-ORIGIN = "https://rabochiy-shtab-private.pages.dev"
+ORIGIN = "https://shtab.example.invalid"
 
 class Error(Exception):
     def __init__(self, message, status=None):

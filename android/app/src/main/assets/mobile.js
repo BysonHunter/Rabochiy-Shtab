@@ -8,7 +8,7 @@ if(!rule){rule=document.createElement('style');rule.id='shtab-mobile-style';rule
 // The live app sets this artwork only after an authenticated Andrey profile
 // loads in the Android shell. It is an appearance signal, not authorization.
 root.dataset.shtabClassic=boot.dark?'dark':'light';
-const own=({0:0,1:0,2:2,3:2,4:4,5:5,6:6,7:7,8:8})[boot.personalTheme]??2;
+const own=({0:0,1:0,2:2,3:2,4:4,5:5,6:6,7:7,8:8,9:9})[boot.personalTheme]??2;
 // The native chooser owns all appearance on this APK. Legacy settings must not override it.
 root.dataset.shtabPersonal="native-"+own;
 root.setAttribute("data-shtab-native-theme-menu","");
@@ -18,6 +18,7 @@ function setTheme(personal){
  const marina=!personal&&root.hasAttribute('data-shtab-marina-steam');
  root.toggleAttribute('data-shtab-eink',Boolean(personal)&&selected===7);
  root.toggleAttribute('data-shtab-onenote-native',Boolean(personal)&&selected===8);
+ root.toggleAttribute('data-shtab-atlas-native',Boolean(personal)&&selected===9);
  root.toggleAttribute('data-steam',personal?selected===2:marina);
  root.toggleAttribute('data-shtab-ios',Boolean(personal)&&selected===4);
  root.toggleAttribute('data-shtab-ubuntu',Boolean(personal)&&selected===5);
@@ -111,7 +112,10 @@ body.append(shade,edge);
 function drawer(open,{restore=false}={}){
  if(open===nav.classList.contains('is-open'))return;
  const refocus=restore && nav.contains(document.activeElement);
- if(!open && refocus)edge.focus({preventScroll:true});
+ if(!open && refocus){
+  if(root.hasAttribute('data-shtab-atlas-native'))requestAnimationFrame(()=>by('shtab-atlas-native-dock')?.querySelector('.atlas-native-toggle')?.focus({preventScroll:true}));
+  else edge.focus({preventScroll:true});
+ }
  nav.classList.toggle('is-open',open);
  shade.classList.toggle('is-open',open);
  nav.inert=!open;
@@ -208,16 +212,27 @@ if(notebookTimeline&&notebookPane){
  counts.after(valleyCounts);
  const valleyLessons=valleyCounts.querySelector('[data-valley-lessons]'),valleyDone=valleyCounts.querySelector('[data-valley-done]');
  const labels=['lessons','tasks','deals'].map(kind=>counts.querySelector('[data-count='+kind+']'));
+ const atlasCounts=document.createElement('div');atlasCounts.className='atlas-native-counts';
+ atlasCounts.setAttribute('role','group');atlasCounts.setAttribute('aria-label','Итоги выбранного дня');
+ const atlasKinds=[['Пары',paths.calendar],['Задачи',qTick()],['Дела','<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18"/>'],['Покупки',paths.purchases]];
+ for(const [label,path] of atlasKinds){const c=document.createElement('span');c.setAttribute('aria-label',label+': 0');c.innerHTML='<i>'+svg(path)+'<b>0</b></i><small>'+label+'</small>';atlasCounts.append(c);}
+ valleyCounts.after(atlasCounts);
+ const atlasValues=[...atlasCounts.querySelectorAll('b')];
  function updateCounts(){
-  const totals=[0,0,0];let ready=0;
+  const totals=[0,0,0,0];let ready=0;
   for(const row of notebookTimeline.children){
    if(!row.classList.contains('row'))continue;
    if(row.classList.contains('lesson'))totals[0]++;
    else if(row.classList.contains('task'))totals[1]++;
    else if(row.classList.contains('kind-reminder'))totals[2]++;
+   else if(row.classList.contains('kind-purchase'))totals[3]++;
    if(row.matches('.done:is(.task,.kind-reminder)'))ready++;
   }
   labels.forEach((label,i)=>{const value=String(totals[i]);if(label.textContent!==value)label.textContent=value;});
+  const loose=by('todayUnplannedPurchases');
+  const atlasTotals=totals.slice();
+  if(loose&&!loose.hidden)atlasTotals[3]+=loose.querySelectorAll('li.purchase-checklist-row').length;
+  atlasValues.forEach((label,i)=>{const value=String(atlasTotals[i]);if(label.textContent!==value){label.textContent=value;label.closest('span').setAttribute('aria-label',atlasKinds[i][0]+': '+value);}});
   valleyCounts.hidden=!root.hasAttribute('data-shtab-valley');
   const n=totals[0], mod=n%10, plural=n%100>=11&&n%100<=14?'пар':mod===1?'пара':mod>=2&&mod<=4?'пары':'пар';
   const lv=n+' '+plural, dv=ready+' из '+(totals[1]+totals[2])+' готово';
@@ -226,6 +241,7 @@ if(notebookTimeline&&notebookPane){
  }
  const countsObserver=new MutationObserver(updateCounts);
  countsObserver.observe(notebookTimeline,{childList:true});
+ const loose=by('todayUnplannedPurchases');if(loose)countsObserver.observe(loose,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
  countsObserver.observe(root,{attributes:true,attributeFilter:['data-shtab-valley']});
  updateCounts();
  root.setAttribute('data-native-plan-counts','');
@@ -254,7 +270,13 @@ if(notebookTimeline&&notebookDays&&notebookDate&&notebookPane){
   const shown=day.toggleAttribute('data-reference-free');
   freeToggle.setAttribute('aria-pressed',String(shown));
  });
- sheet.querySelector('.shn-sheet-title').append(freeToggle);
+ const atlasEye=document.createElement('button');atlasEye.type='button';atlasEye.className='atlas-native-eye';
+ atlasEye.setAttribute('aria-label','Только невыполненные');atlasEye.setAttribute('aria-controls','timeline');
+ atlasEye.innerHTML=svg('<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="atlas-eye-slash" d="M4 3l16 18"/>');
+ const syncAtlasEye=()=>{const source=by('dayOpenOnly');atlasEye.hidden=!source||source.hidden;atlasEye.setAttribute('aria-pressed',source?.getAttribute('aria-pressed')||'false');};
+ atlasEye.onclick=()=>by('dayOpenOnly')?.click();
+ const eyeSource=by('dayOpenOnly');if(eyeSource)new MutationObserver(syncAtlasEye).observe(eyeSource,{attributes:true,attributeFilter:['aria-pressed','hidden']});
+ sheet.querySelector('.shn-sheet-title').append(atlasEye,freeToggle);syncAtlasEye();
 
  const selected=()=>notebookDays.querySelector('[aria-pressed=true]')?.dataset.id;
  const dateFormat=new Intl.DateTimeFormat('ru-RU',{timeZone:'UTC',weekday:'short',day:'numeric',month:'long'});
@@ -271,11 +293,12 @@ if(notebookTimeline&&notebookDays&&notebookDate&&notebookPane){
  prev.addEventListener('click',()=>step(prev,-1));
  next.addEventListener('click',()=>step(next,1));
  const refreshNotebook=()=>{
+  syncAtlasEye();
   const visible=root.hasAttribute('data-shtab-personal-owner')&&!day.hidden;
   header.hidden=sheet.hidden=!visible;
   if(!visible){notebookPane.removeAttribute('data-shn');return;}
   notebookPane.setAttribute('data-shn','');
-  const iso=selected(), label=iso&&/^\d{4}-\d{2}-\d{2}$/.test(iso)?dateFormat.format(new Date(iso+'T00:00:00Z')):notebookDate.textContent;
+  const iso=selected(), label=iso&&/^\d{4}-\d{2}-\d{2}$/.test(iso)?(root.hasAttribute('data-shtab-atlas-native')?valleyDateFormat:dateFormat).format(new Date(iso+'T00:00:00Z')):notebookDate.textContent;
   if(dateLabel.textContent!==label)dateLabel.textContent=label;
   dateLabel.dateTime=iso||'';
   const ink=root.hasAttribute('data-shtab-eink')&&Boolean(iso&&/^\d{4}-\d{2}-\d{2}$/.test(iso));
@@ -318,7 +341,7 @@ if(notebookTimeline&&notebookDays&&notebookDate&&notebookPane){
  notebookObserver.observe(notebookTimeline,{childList:true});
  notebookObserver.observe(notebookDays,{childList:true});
  notebookObserver.observe(day,{attributes:true,attributeFilter:['hidden']});
- notebookObserver.observe(root,{attributes:true,attributeFilter:['data-shtab-personal-owner','data-shtab-valley','data-shtab-eink']});
+ notebookObserver.observe(root,{attributes:true,attributeFilter:['data-shtab-personal-owner','data-shtab-valley','data-shtab-eink','data-shtab-atlas-native']});
  refreshNotebook();
 }
 
@@ -393,6 +416,52 @@ valleyObserver.observe(day,{attributes:true,attributeFilter:['hidden']});
 valleyObserver.observe(nav,{attributes:true,attributeFilter:['class']});
 valleyObserver.observe(fab,{attributes:true,attributeFilter:['hidden','disabled']});
 syncValleyDock();
+// Atlas: independent presentation, with real application actions and no data copies.
+const atlasDock=document.createElement('nav');atlasDock.id='shtab-atlas-native-dock';
+atlasDock.setAttribute('aria-label','Быстрые разделы Атласа');atlasDock.hidden=true;
+const atlasStrip=document.createElement('div');atlasStrip.className='atlas-native-strip';atlasStrip.id='shtab-atlas-native-strip';atlasStrip.hidden=true;
+const atlasToggle=document.createElement('button');atlasToggle.type='button';atlasToggle.className='atlas-native-toggle';
+atlasToggle.setAttribute('aria-controls',atlasStrip.id);atlasToggle.setAttribute('aria-expanded','false');
+const atlasAdd=document.createElement('button');atlasAdd.type='button';atlasAdd.className='atlas-native-add';atlasAdd.setAttribute('aria-label','Добавить');
+atlasAdd.innerHTML=svg('<path d="M12 5v14M5 12h14"/>');
+const atlasGlyph='<path d="M9 5h12M9 12h12M9 19h12"/><circle cx="4" cy="5" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="19" r=".8"/>';
+const atlasEnabled=()=>root.hasAttribute('data-shtab-atlas-native')&&root.hasAttribute('data-shtab-personal-owner');
+const atlasOpen=()=>atlasDock.classList.contains('is-open');
+function atlasExpand(open){
+ atlasDock.classList.toggle('is-open',open);atlasStrip.hidden=!open;atlasStrip.inert=!open;
+ atlasToggle.setAttribute('aria-expanded',String(open));atlasToggle.setAttribute('aria-label',open?'Свернуть панель':'Развернуть панель');
+ atlasToggle.innerHTML=svg(open?'<path d="m6 9 6 6 6-6"/>':atlasGlyph);
+ if(!open&&atlasStrip.contains(document.activeElement))atlasToggle.focus({preventScroll:true});
+}
+for(const [id,title,path,action] of [
+ ['today','День',paths.today,()=>show('today')], ['calendar','Календарь',paths.calendar,()=>show('calendar')],
+ ['tasks','Задачи',qIcon.tasks,()=>by('openTodos')?.click()], ['notes','Записки',paths.notes,()=>show('notes')],
+ ['projects','Проекты','<path d="M3 6h7l2 3h9v10H3z"/>',()=>by('openProjectsCompact')?.click()],
+ ['more','Ещё',atlasGlyph,()=>drawer(true)]
+]){
+ const button=document.createElement('button');button.type='button';button.dataset.atlasTab=id;
+ button.setAttribute('aria-label',title);button.innerHTML=svg(path)+'<small>'+title+'</small>';
+ button.onclick=action;atlasStrip.append(button);
+}
+atlasToggle.onclick=()=>atlasExpand(!atlasOpen());
+atlasAdd.onclick=()=>{
+ if(root.dataset.shtabTab==='today'){
+  const add=by('shtab-valley-calendar-dock')?.querySelector('.valley-add');
+  if(add&&!add.disabled){add.click();return;}
+ }
+ if(!fab.hidden&&!fab.disabled)fab.click();
+};
+atlasDock.append(atlasStrip,atlasToggle,atlasAdd);body.append(atlasDock);atlasExpand(false);
+function syncAtlasDock(){
+ const enabled=atlasEnabled();atlasDock.hidden=!enabled||nav.classList.contains('is-open');
+ if(!enabled&&atlasOpen())atlasExpand(false);
+ atlasAdd.disabled=fab.hidden||fab.disabled;
+ for(const b of atlasStrip.children){if(b.dataset.atlasTab===root.dataset.shtabTab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
+}
+const atlasObserver=new MutationObserver(syncAtlasDock);
+atlasObserver.observe(root,{attributes:true,attributeFilter:['data-shtab-atlas-native','data-shtab-personal-owner','data-shtab-tab']});
+atlasObserver.observe(nav,{attributes:true,attributeFilter:['class']});
+atlasObserver.observe(fab,{attributes:true,attributeFilter:['hidden','disabled']});syncAtlasDock();
 fab.onclick=()=>{const current=actions[root.dataset.shtabTab];const btn=current&&by(current[0]);if(!btn)return;if(btn.tagName==='INPUT'){btn.focus();btn.scrollIntoView({block:'center'});}else btn.click();};
 const ob=new MutationObserver(refresh);
 for(const el of [stat,badge,...Object.values(actions).map(x=>by(x[0]))]){
@@ -417,13 +486,13 @@ function openWidget(kind,id,instance){
  const t=setInterval(()=>{
   if(run!==widgetNavigation||++attempts>22){clearInterval(t);return;}
   if(personal?.getAttribute('aria-pressed')==='false')return;
-  const selector=kind==='purchase'?'#purchases [data-purchase-id]':
+  const selector=kind==='purchase'?'#purchases [data-purchase-id],#purchases [data-checklist-open]':
     kind==='lesson'?'#timeline button[data-cal="move"]':
     kind==='reminder'?'#timeline button[data-event-id]':
     '#timeline button[data-action="editTask"],#queue button[data-action="editTask"]';
   const event=[...document.querySelectorAll(selector)].find(b=>{
    const d=b.dataset;
-   if(kind==='purchase')return d.purchaseId===id;
+   if(kind==='purchase')return d.purchaseId===id||d.checklistOpen===id;
    if(kind==='lesson')return d.ref===id+'|'+instance;
    if(kind==='reminder')return d.eventType==='reminder'&&d.eventId===id;
    if(d.id!==id)return false;
@@ -447,6 +516,7 @@ window.__shtabMobile={show,openWidget,back(){
  const dialog=document.querySelector('dialog[open]');
  if(dialog){if(typeof dialog.requestClose==='function')dialog.requestClose();else dialog.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true;}
  if(nav.classList.contains('is-open')){drawer(false,{restore:true});return true;}
+ if(atlasEnabled()&&atlasOpen()){atlasExpand(false);return true;}
  if(root.dataset.shtabTab!=='today'){show('today');return true;}
  return false;
 }};

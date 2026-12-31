@@ -1,4 +1,5 @@
-import {openNewContact} from './contacts.mjs';
+import {openNewContact,openContactById} from './contacts.mjs';
+import {makeAtlasPanels} from './atlas-panels.mjs';
 import {makeWebThemes} from './web-themes.mjs';
 import {makeTriad,planMore} from './triad.mjs';
 import {makeNotes} from './notes.mjs';
@@ -126,10 +127,11 @@ function makePersonalOneNote({own}) {
 
 const personalOneNote=makePersonalOneNote({own:()=>inboxRole==='andrey'&&!schedule.isShared()?scope:''});
 // A new desktop web load always starts with today + two calendar days.
-const defaultCalendarView=()=>desktopBoard()?'triad':'month';
+const defaultCalendarView=()=>desktopBoard()?(document.documentElement.dataset.shtabWebTheme==='atlas'?'day':'triad'):'month';
 let calendarView=defaultCalendarView(), monthAnchor=uiToday, triMonth=uiToday, renderedGrid='', purchaseView='open';
 boardScreen.addEventListener('change',()=>{if(!desktopBoard()&&calendarView==='triad')calendarView='month';render();});
 let date=uiToday,tasks=[],scope='',marker='',mode={},timer;
+let atlasPanels=null;
 let personalRun=0, personalPending=false, personalSaving=false, personalReady=false, localImport=[], localSkipped=0, taskSyncMessage='';
 let inbox=[], inboxRole=null, inboxError='', inboxPending=false, inboxEpoch=0, inboxStamp=0, formBusy=false;
 const marinaSteamPicks=new Map();
@@ -234,7 +236,7 @@ function loadProfile(profile,reset=''){
  if(!profile?.key||!/^[a-f0-9]{64}$/.test(profile.key))throw Error('Не удалось определить аккаунт.');
  const key='rabochiy-shtab.tasks.'+profile.key;
  if(scope!==key){resetReminders();resetNotices();resetTransfers();inbox=[];inboxPending=false;inboxError='';inboxStamp=0;++inboxEpoch;}
- inboxRole=profile.calendarRole??null;updateWorkshopHero();webThemes.setProfile(inboxRole,profile.key);refreshInbox();
+ inboxRole=profile.calendarRole??null;updateWorkshopHero();webThemes.setProfile(inboxRole,profile.key);if(scope!==key&&atlasWeb())calendarView='day';refreshInbox();
  if(scope===key&&marker===reset)return;
  scope=key;marker=reset;notes.setOwner(key);tasks=[];savedProjects=[];projectAliases=new Map();hiddenDefaultProjects=new Set();
  refreshNotices();refreshTransfers();reminderRequest();localImport=[];localSkipped=0;
@@ -307,7 +309,7 @@ async function togglePlanCheckbox(button,kind){
  button.setAttribute('aria-checked',String(done));button.disabled=true;button.setAttribute('aria-busy','true');
  const web=Boolean(button.closest('.nb-sheet'));
  button.closest(web?'.nb-row':'.row')?.classList.toggle(web?'nb-done':'done',done);
- if(web&&focus&&done&&dayFilterStates.get(owner))$('[data-nb-filter]')?.focus({preventScroll:true});
+ if(web&&focus&&done&&(atlasWeb()?atlasPlanPrefs().openOnly:dayFilterStates.get(owner)))$('[data-nb-filter]')?.focus({preventScroll:true});
  const active=()=>owner===scope&&reset===marker&&!schedule.isShared()&&schedule.canWrite();
  let problem='';
  try{
@@ -409,6 +411,16 @@ function refreshMarinaNotebook(){
 new MutationObserver(refreshMarinaNotebook).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
 const dayFilterStates=new Map();
+const atlasWeb=()=>document.documentElement.dataset.shtabWebTheme==='atlas';
+function atlasPlanPrefs(){
+ let prefs={};try{prefs=JSON.parse(localStorage.getItem(scope+'.atlasWebPlanView.v1')||'{}')||{};}catch{}
+ return {openOnly:prefs.openOnly===true,free:prefs.free!==false};
+}
+function atlasPlanSave(change){
+ if(!scope||!atlasWeb()||schedule.isShared())return;
+ try{localStorage.setItem(scope+'.atlasWebPlanView.v1',JSON.stringify({...atlasPlanPrefs(),...change}));}catch{}
+}
+
 const mobilePlanView=new Map();
 function readMobilePlanView(key){
  if(!key)return {};
@@ -507,6 +519,23 @@ new MutationObserver(()=>syncPlanPastTimes()).observe(document.documentElement,{
  attributes:true,attributeFilter:['class','data-steam','data-shtab-personal-owner']
 });
 
+function syncAtlasTime(nowDay=today(),nowClock=moscowTime(new Date())){
+ if(!atlasWeb())return;
+ const minute=minuteOf(nowClock), sheet=$('.nb-lines');
+ if(!sheet)return;
+ const marker=sheet.querySelector('.atlas-now');
+ for(const row of sheet.querySelectorAll(':scope > [data-atlas-start]')){
+  row.toggleAttribute('data-atlas-past',date<nowDay||(date===nowDay&&Number(row.dataset.atlasEnd)<=minute));
+  row.toggleAttribute('data-atlas-current',date===nowDay&&Number(row.dataset.atlasStart)<=minute&&Number(row.dataset.atlasEnd)>minute);
+ }
+ if(!marker)return;
+ marker.querySelector('time').textContent=nowClock;
+ marker.querySelector('time').dateTime=nowClock;
+ const before=[...sheet.querySelectorAll(':scope > [data-atlas-start]')].find(row=>Number(row.dataset.atlasStart)>minute);
+ if(before){if(marker.nextElementSibling!==before)sheet.insertBefore(marker,before);}
+ else if(sheet.lastElementChild!==marker)sheet.append(marker);
+}
+
 function render(){
  const other=schedule.isShared(), modern=desktopBoard();
  personalOneNote.sync();
@@ -569,6 +598,7 @@ function render(){
  renderPurchases();
  if($('#projectListDialog')?.open)renderProjects();
  schedule.render();
+ syncAtlasPanels();
 }
 // The installed mobile shell hides the calendar outside its Calendar tab.
 function mobileCalendarHidden(){
@@ -582,7 +612,10 @@ function renderCalendarOverview(other=schedule.isShared(),notebook=desktopBoard(
  google.request(availableDays[0],shift(availableDays.at(-1),1));
  const common={date,today:uiToday,tasks:visibleTasks(),other,lessonsOn:schedule.rows,markersOn:d=>[...planMarkers(d),...google.on(d)],ready:schedule.isReady(),editable:schedule.canWrite(),noteControl};
  const overview=calendarView==='triad'?makeTriad({...common,anchor:triMonth,tasksReady:personalReady,canMove:common.editable&&!other&&personalReady}):notebook?renderDaySheet({...common,anchor:triMonth,tasksReady:personalReady,dayIcon,
-  openOnly:!!scope&&!other&&dayFilterStates.get(scope)===true,
+  openOnly:!!scope&&!other&&(atlasWeb()?atlasPlanPrefs().openOnly:dayFilterStates.get(scope)===true),
+  atlas:atlasWeb(),freeVisible:!scope||other||atlasPlanPrefs().free,
+  unplannedPurchases:atlasWeb()&&!other&&date>=uiToday?schedule.purchases().filter(p=>!p.done&&!p.plan):[],
+  purchaseLink,
   markState:e=>{
    const kind=e.type==='reminder'?'reminder':['task','allDay','deadline'].includes(e.type)?'task':null;
    const pending=kind&&dayMarks.get(dayMarkKey(kind,e.id,date,e.instanceDay??date));
@@ -605,7 +638,7 @@ function renderCalendarOverview(other=schedule.isShared(),notebook=desktopBoard(
   const focused=box.contains(document.activeElement)?document.activeElement.dataset:null;
   if((calendarView!=='triad'&&!notebook)||box._lastMarkup!==overview.body){box.innerHTML=overview.body;box._lastMarkup=calendarView==='triad'||notebook?overview.body:null;}
   if((calendarView==='triad'||notebook)&&focused){
-   const element=[...box.querySelectorAll('[data-tri-day],[data-tri-month],[data-nb-step],[data-nb-today],[data-nb-filter]')].find(e=>(focused.triDay&&e.dataset.triDay===focused.triDay)||(focused.triMonth&&e.dataset.triMonth===focused.triMonth)||(focused.nbStep&&e.dataset.nbStep===focused.nbStep)||(focused.nbToday!==undefined&&e.dataset.nbToday!==undefined)||(focused.nbFilter!==undefined&&e.dataset.nbFilter!==undefined));
+   const element=[...box.querySelectorAll('[data-tri-day],[data-tri-month],[data-nb-step],[data-nb-today],[data-nb-filter],[data-atlas-free]')].find(e=>(focused.triDay&&e.dataset.triDay===focused.triDay)||(focused.triMonth&&e.dataset.triMonth===focused.triMonth)||(focused.nbStep&&e.dataset.nbStep===focused.nbStep)||(focused.nbToday!==undefined&&e.dataset.nbToday!==undefined)||(focused.nbFilter!==undefined&&e.dataset.nbFilter!==undefined)||(focused.atlasFree!==undefined&&e.dataset.atlasFree!==undefined));
    element?.focus({preventScroll:true});
   }
   renderedGrid='';
@@ -613,6 +646,7 @@ function renderCalendarOverview(other=schedule.isShared(),notebook=desktopBoard(
  $('#periodPrev').setAttribute('aria-label', {month:'Предыдущий месяц',week:'Предыдущая неделя',day:'Предыдущий день',triad:'Предыдущие три дня'}[calendarView]);
  $('#periodNext').setAttribute('aria-label', {month:'Следующий месяц',week:'Следующая неделя',day:'Следующий день',triad:'Следующие три дня'}[calendarView]);
  notes.targetButtons();
+ syncAtlasTime();
  $('#overview').querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===calendarView)));
 }
 if(/Android/i.test(navigator.userAgent)){
@@ -834,7 +868,7 @@ function showEntry(day,target=null){
  if(!schedule.canWrite())return;
  entryContext={day,target};const list=entryEvents(day);
  $('#calendarEntryTitle').textContent=target?.title??fullDay(day);
- if(!target)$('#calendarEntryBody').innerHTML=`<p class="formNote">Выбери, что добавить или изменить.</p><div class="entry-actions">${entryAction('＋ Добавить пару','newLesson')}${schedule.isShared()?'':entryAction('＋ Добавить задачу','newTask')}</div>`+
+ if(!target)$('#calendarEntryBody').innerHTML=`<p class="formNote">Выбери, что добавить или изменить.</p><div class="entry-actions">${entryAction('＋ Добавить пару','newLesson')}${schedule.isShared()?'':entryAction('＋ Добавить задачу','newTask')+(atlasWeb()?entryAction('＋ Добавить дело','atlasReminder')+entryAction('＋ Добавить покупку','atlasPurchase')+entryAction('＋ Новая записка','atlasNote')+entryAction('＋ Новый контакт','atlasContact'):'')}</div>`+
   (list.length?`<ul class="entry-events">${list.map((x,i)=>`<li><button type="button" class="secondary" data-entry-index="${i}"><strong>${esc(x.title)}</strong><small>${x.type==='deadline'?'Дедлайн':x.start==null?'Без времени':x.end==null?time(x.start):time(x.start)+'–'+time(x.end)}</small></button></li>`).join('')}</ul>`:'');
  else if(target.type==='lesson')$('#calendarEntryBody').innerHTML=`<p class="formNote">${esc(fullDay(day))} · ${time(target.start)}–${time(target.end)}${target.detail?' · '+esc(target.detail):''}</p><div class="entry-actions">${entryAction('Изменить эту пару','move')}${entryAction('Удалить эту пару','cancel')}${target.repeat!=='once'?entryAction('Изменить всю серию','edit'):''}</div>`;
  else if(target.type==='reminder')$('#calendarEntryBody').innerHTML=`<p class="formNote">${esc(fullDay(day))}</p><div class="entry-actions">${entryAction('Убрать из этого дня','removeReminderDay')}${entryAction('Изменить дело','editReminder')}</div>`;
@@ -850,6 +884,10 @@ $('#calendarEntryBody').onclick=async e=>{
  const kind=b.dataset.entryAction;if(!kind)return;entry.close();
  if(kind==='newLesson')schedule.newLesson(day);
  else if(kind==='newTask')open('new',day);
+ else if(kind==='atlasReminder'&&atlasWeb()&&!schedule.isShared()){openReminders();if($('#reminderDialog').open)$('#reminderForm input[name=reminderTitle]').focus();}
+ else if(kind==='atlasPurchase'&&atlasWeb()&&!schedule.isShared()){openPurchaseSection();$('#purchaseTitle').focus();$('#purchaseTitle').scrollIntoView({block:'center'});}
+ else if(kind==='atlasNote'&&atlasWeb()&&!schedule.isShared()){$('#topNotes').click();if(!$('#addNote').disabled)$('#addNote').click();}
+ else if(kind==='atlasContact'&&atlasWeb()&&!schedule.isShared())openNewContact(null);
  else if(target?.type==='lesson')schedule.editLesson(day,target.id,target.original,kind);
  else if(target&&kind==='removeReminderDay')await removeReminderDay(target.id,day,target.instanceDay);
  else if(target&&kind==='editReminder')editReminder(target.id);
@@ -1166,14 +1204,17 @@ $('#overview').addEventListener('click',e=>{
  const nbFilter=e.target.closest('button[data-nb-filter]');
  if(nbFilter){
   if(scope&&!schedule.isShared()){
-   const active=dayFilterStates.get(scope)!==true;
-   dayFilterStates.set(scope,active);nbFilter.setAttribute('aria-pressed',String(active));
+   const active=atlasWeb()?!atlasPlanPrefs().openOnly:dayFilterStates.get(scope)!==true;
+   if(atlasWeb())atlasPlanSave({openOnly:active});else dayFilterStates.set(scope,active);nbFilter.setAttribute('aria-pressed',String(active));
    $('#nbSchedule').toggleAttribute('data-open-only',active);
    // The next render must reconcile with the updated filter state.
    $('#overviewBody')._lastMarkup=null;
   }
   return;
  }
+ if(e.target.closest('[data-atlas-buy]')){openPurchaseSection();return;}
+ const atlasFree=e.target.closest('button[data-atlas-free]');
+ if(atlasFree){if(scope&&atlasWeb()&&!schedule.isShared()){atlasPlanSave({free:!atlasPlanPrefs().free});render();}return;}
  if(e.target.closest('button[data-nb-today]')){setDate(uiToday);return;}
  const mini=e.target.closest('button[data-tri-day]');if(mini){setDate(mini.dataset.triDay);return;}
  const paging=e.target.closest('button[data-tri-month]');if(paging){triMonth=navDate(triMonth,'month',Number(paging.dataset.triMonth));render();return;}
@@ -2035,11 +2076,14 @@ function renderProjects(expanded){
  const names=projectChoices(null,true).filter(n=>projectFold(n)!==projectFold(noProject)).sort((a,b)=>a.localeCompare(b,'ru'));
  const open=expanded?new Set([expanded]):new Set([...$('#projectListBody').querySelectorAll('details[open]')].map(e=>e.dataset.project));
  const body=$('#projectListBody');
- const signature=JSON.stringify([names,list.map(t=>[t.id,t.project,t.title,t.done])]);
+ const signature=JSON.stringify([atlasWeb(),names,list.map(t=>[t.id,t.project,t.title,t.done,t.due])]);
  if(!expanded&&body._projectSignature===signature)return;
  body.innerHTML=names.map(name=>{
   const members=list.filter(t=>projectFold(t.project)===projectFold(name));
-  return `<details class="tri-project" data-project="${esc(name)}" ${open.has(name)?'open':''}><summary><b>${esc(name)}</b> <span>${members.filter(t=>!t.done).length} открыто</span></summary><button type="button" class="secondary project-rename-button" data-rename-project="${esc(name)}">Переименовать</button><button type="button" class="secondary project-delete-button" data-delete-project="${esc(name)}" ${members.length?'disabled title="В проекте есть задачи, в том числе выполненные"':''}>Удалить проект</button>${members.length?`<ul>${members.map(t=>`<li><button type="button" class="secondary" data-tri-project-task="${esc(t.id)}">${esc(t.title)}${t.done?' · выполнено':''}</button></li>`).join('')}</ul>`:''}</details>`;
+  const finished=members.filter(t=>t.done===true).length;
+  const near=members.filter(t=>!t.done&&dateOK(t.due)).map(t=>t.due).sort()[0];
+  const atlasProgress=atlasWeb()?'<div class="atlas-project-progress"><span>'+finished+' из '+members.length+' завершено</span>'+(members.length?'<progress aria-label="Задачи завершены" value="'+finished+'" max="'+members.length+'"></progress>':'')+(near?'<small>'+esc(near<uiToday?'Просрочен срок: '+fullDay(near):'Ближайший срок: '+fullDay(near))+'</small>':'<small>Нет открытых сроков</small>')+'</div>':'';
+  return `<details class="tri-project" data-project="${esc(name)}" ${open.has(name)?'open':''}><summary><b>${esc(name)}</b> <span>${members.filter(t=>!t.done).length} открыто</span>${atlasProgress}</summary><button type="button" class="secondary project-rename-button" data-rename-project="${esc(name)}">Переименовать</button><button type="button" class="secondary project-delete-button" data-delete-project="${esc(name)}" ${members.length?'disabled title="В проекте есть задачи, в том числе выполненные"':''}>Удалить проект</button>${members.length?`<ul>${members.map(t=>`<li><button type="button" class="secondary" data-tri-project-task="${esc(t.id)}">${esc(t.title)}${t.done?' · выполнено':''}</button></li>`).join('')}</ul>`:''}</details>`;
  }).join('')||'<p class="empty">Здесь появятся проекты из твоих задач.</p>';
  body._projectSignature=signature;
 }
@@ -2332,11 +2376,79 @@ function updateHeaderClock(){
  }
  $('#mastClock').hidden=false;
  if(day!==uiToday){uiToday=day;render();}
- syncPlanPastTimes(day,clock);
+ syncPlanPastTimes(day,clock);syncAtlasTime(day,clock);
  clockTimer=setTimeout(updateHeaderClock,60_000-Date.now()%60_000+20);
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateHeaderClock();});
 window.addEventListener('pageshow',updateHeaderClock);
+// Atlas tools use the already authenticated model and existing editors. No autonomous writes.
+function atlasActive(){
+ const root=document.documentElement;
+ return !!scope&&inboxRole==='andrey'&&!schedule.isShared()&&
+  (root.dataset.shtabWebTheme==='atlas'||root.hasAttribute('data-shtab-atlas-native')||root.hasAttribute('data-shtab-atlas'));
+}
+function atlasSnapshot(){
+ const active=atlasActive();
+
+ return {scope:active?scope+':'+marker:'',date,today:uiToday,nowMinute:minuteOf(moscowTime(new Date())),
+  tasks:active?allTasks():[],reminders:active?reminderItems:[],purchases:active?schedule.purchases():[],lessons:[],ready:active&&schedule.isReady(),tasksReady:active&&personalReady,
+  lessonsOn:d=>active&&schedule.isReady()?schedule.rows(d):[],externalOn:d=>active?google.on(d):[],externalCoverage:(from,until)=>google.coverage(from,until),windowStart,windowEnd};
+}
+async function atlasSearchData({signal}={}){
+ const key=scope, reset=marker;
+ if(!atlasActive())throw Error('Выбери свой календарь.');
+ const read=async path=>{const response=await fetch(path,{cache:'no-store',signal});if(!response.ok)throw Error('Нет связи');const data=await response.json();return Array.isArray(data.items)?data.items:[];};
+ const [notesResult,contactsResult]=await Promise.allSettled([read('/api/notes'),read('/api/contacts')]);
+ if(signal?.aborted||!atlasActive()||key!==scope||reset!==marker)throw Error('Аккаунт изменился.');
+ const lessons=schedule.isReady()?Array.from({length:85},(_,i)=>shift(date,i-28)).flatMap(d=>schedule.rows(d).map(e=>({...e,date:d}))):[];
+ return {lessons,notes:notesResult.status==='fulfilled'?notesResult.value:[],contacts:contactsResult.status==='fulfilled'?contactsResult.value:[],
+ warnings:[notesResult.status==='rejected'?'Записки не загрузились.':'',contactsResult.status==='rejected'?'Контакты не загрузились.':''].filter(Boolean)};
+}
+function atlasDay(day){
+ if(!atlasActive()||!dateOK(day))return;
+ setDate(day);
+ if(window.__shtabMobile?.show)window.__shtabMobile.show('today');
+ else {calendarView='day';render();$('#dayPlan').scrollIntoView({block:'start'});}
+}
+function atlasOpenResult(result){
+ if(!atlasActive()||!result)return;
+ switch(result.kind){
+ case 'task': if(findTask(result.id))open('editTask',result.id);break;
+ case 'reminder':editReminder(result.id);break;
+ case 'purchase':openChecklist(result.id);break;
+ case 'note':void notes.openById(result.id);break;
+ case 'contact':void openContactById(result.id);break;
+ case 'lesson':if(dateOK(result.date)){atlasDay(result.date);const lesson=entryEvents(result.date).find(e=>e.type==='lesson'&&e.id===result.id);if(lesson)showEntry(result.date,lesson);}break;
+ }
+}
+function atlasOpenSuggestion(suggestion){
+ if(!atlasActive()||!personalReady||!schedule.canWrite()||!dateOK(suggestion.date)||suggestion.date<uiToday)return;
+ const t=findTask(suggestion.taskId);if(!t||t.done||!Number.isInteger(suggestion.start))return;
+ atlasDay(suggestion.date);
+ if(t.repeat&&suggestion.instanceDay&&suggestion.instanceDay!==date){change('Перенесённый повтор редактируется в плане дня.');return;}
+ const occ=taskOccurrence(t,date,suggestion.instanceDay??date);if(!occ||occ.done||occ.plan||occ.hiddenOnDay)return;
+ open('plan',t.id);const start=$('#fields input[name=start]');if(start)start.value=time(suggestion.start);
+}
+function atlasOpenWindow(windowInfo){
+ if(!atlasActive()||!personalReady||!schedule.canWrite()||!dateOK(windowInfo.date)||windowInfo.date<uiToday||!Number.isInteger(windowInfo.start))return;
+ atlasDay(windowInfo.date);
+ if(slotAt(windowInfo.start)){open('slot',windowInfo.start);return;}
+ open('new',windowInfo.date);const start=$('#fields input[name=planStart]');if(start)start.value=time(windowInfo.start);
+}
+const atlasIcons={week:'<path d="M4 20V10m5 10V4m6 16v-7m5 7V7M3 21h19"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'};
+function syncAtlasPanels(){
+ if(!atlasPanels)return;
+ atlasPanels.sync();
+ const active=atlasActive();
+ for(const [where,key,label,fn] of [[document.querySelector('.tri-nav'),'week','Неделя',()=>atlasPanels.openWeekly()],[document.querySelector('.tri-nav'),'search','Поиск',()=>atlasPanels.openSearch()],[$('#shtab-nav'),'week','Анализ недели',()=>atlasPanels.openWeekly()],[$('#shtab-nav'),'search','Поиск по Штабу',()=>atlasPanels.openSearch()]]){
+  if(!where)continue;
+  let button=where.querySelector('[data-atlas-tool='+key+']');
+  if(active&&!button){button=document.createElement('button');button.type='button';button.dataset.atlasTool=key;button.setAttribute('aria-label',label);button.title=label;button.innerHTML='<span class="shtab-icon" aria-hidden="true">'+dayIcon(atlasIcons[key])+'</span><span>'+label+'</span>';button.addEventListener('click',()=>{if(atlasActive())fn();});where.append(button);}
+  if(button)button.hidden=!active;
+ }
+}
+atlasPanels=makeAtlasPanels({enabled:atlasActive,snapshot:atlasSnapshot,loadSearch:atlasSearchData,openResult:atlasOpenResult,openSuggestion:atlasOpenSuggestion,openWindow:atlasOpenWindow,openDay:atlasDay,requestWeek:(from,end)=>{if(atlasActive()&&dateOK(from)&&dateOK(end))google.request(from,shift(end,1));},mountControls:false});
+new MutationObserver(syncAtlasPanels).observe(document.documentElement,{attributes:true,attributeFilter:['data-shtab-web-theme','data-shtab-atlas-native','data-shtab-atlas','data-shtab-tab']});
 updateHeaderClock();
 render();
 schedule.read();

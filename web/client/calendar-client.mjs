@@ -143,7 +143,7 @@ export function eventsOn(events,day){
  });
 }
 export function makeGoogleCalendar({render, authorized, mobile}){
- let enabled=false, checked=0, statusRun, connected=false, pulling=null;
+ let enabled=false, checked=0, statusRun, connected=false, pulling=null, statusKnown=false;
  const cached=new Map();
  let seq=0, scheduled=null, last=null, lastFailure=0;
  const panel=document.querySelector('#googleCalendarDialog'), status=panel.querySelector('[role=status]');
@@ -167,9 +167,9 @@ export function makeGoogleCalendar({render, authorized, mobile}){
     const r=await fetch(root+'status',{cache:'no-store'});
     if(!r.ok)throw Error();
     const d=await r.json();
-    enabled=d.configured===true;connected=d.connected===true;
+    enabled=d.configured===true;connected=d.connected===true;statusKnown=true;
     if(!connected)cached.clear();
-   }catch{status.textContent='Не удалось проверить подключение.';}
+   }catch{statusKnown=false;status.textContent='Не удалось проверить подключение.';}
    finally{layout();statusRun=null;}
   })();
   return statusRun;
@@ -195,7 +195,7 @@ export function makeGoogleCalendar({render, authorized, mobile}){
     if(!d.connected||!connected){connected=false;cached.clear();layout();render();return;}
     const events=Array.isArray(d.events)?d.events:[];
     lastFailure=0;
-    cached.set(key,{from,until,events,time:Date.now()});
+    cached.set(key,{from,until,events,time:Date.now(),partial:d.partial===true});
     if(cached.size>8)cached.delete(cached.keys().next().value);
     status.textContent=d.partial?'Обновился только один из двух календарей. Проверь ссылки.':'Календарь обновлён.';
     render();
@@ -267,7 +267,12 @@ export function makeGoogleCalendar({render, authorized, mobile}){
  const wake=()=>{if(last&&!document.hidden)request(last.from,last.until,true);};
  window.addEventListener('focus',wake);
  setInterval(wake,180000);
- return {request, layout, on(day){
+ return {request, layout, coverage(from,until){
+  if(!authorized())return 'unavailable';
+  if(!statusKnown||statusRun)return 'checking';
+  if(!connected)return 'not-connected';
+  return [...cached.values()].some(e=>e.from<=from&&e.until>=until&&!e.partial&&Date.now()-e.time<180000)?'loaded':'partial';
+ }, on(day){
   if(!authorized())return [];
   const entry=connected&&[...cached.values()].reverse().find(e=>e.from<=day&&e.until>day);
   const events=entry?eventsOn(entry.events,day):[];

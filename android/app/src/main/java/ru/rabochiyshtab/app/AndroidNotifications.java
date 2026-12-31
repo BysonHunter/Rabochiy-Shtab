@@ -20,7 +20,7 @@ import java.util.concurrent.Executors;
 
 final class AndroidNotifications {
     static final int REQUEST=192;
-    private static final String ORIGIN="https://rabochiy-shtab-private.pages.dev";
+    private static final String ORIGIN="https://shtab.example.invalid";
     private static final ExecutorService NETWORK=Executors.newSingleThreadExecutor();
     private final Activity activity;
     private final SharedPreferences prefs;

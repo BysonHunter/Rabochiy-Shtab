@@ -1,28 +1,30 @@
-import os, ssl, subprocess, sys
+import os, ssl, subprocess, sys, tempfile
 from pathlib import Path
 from copy import deepcopy
 from datetime import timedelta
-from urllib.request import build_opener, HTTPCookieProcessor, HTTPSHandler
+from urllib.request import build_opener, HTTPCookieProcessor, HTTPSHandler, ProxyHandler
 from uuid import uuid4
+from secrets import token_urlsafe
+FIXTURE_INPUTS = {role: token_urlsafe(24) for role in ("andrey", "marina")}
 HERE=Path(__file__).parent
-sys.path.insert(0,str(HERE.parent/"desktop"))
+sys.path.insert(0,str(HERE.parent))
 from client import Client, Error, NoRedirect
 import model as m
 
-def cli(url):
+def cli(url,cert):
     c=Client(url)
-    c.http=build_opener(NoRedirect(),HTTPCookieProcessor(c.jar),
-        HTTPSHandler(context=ssl.create_default_context(cafile=str(HERE/"cert.pem"))))
+    c.http=build_opener(ProxyHandler({}),NoRedirect(),HTTPCookieProcessor(c.jar),
+        HTTPSHandler(context=ssl.create_default_context(cafile=str(cert))))
     return c
 def error(code,fn):
     try: fn()
     except Error as e: assert e.status==code, (e.status,str(e))
     else: raise AssertionError(f"expected {code}")
-def main(port):
-    u=f"https://127.0.0.1:{port}"; a=cli(u); b=cli(u)
+def main(port,cert):
+    u=f"https://127.0.0.1:{port}"; a=cli(u,cert); b=cli(u,cert)
     error(401,a.snapshot)
-    error(401,lambda:a.sign_in("andrey","test-incorrect-123"))
-    a.sign_in("andrey","Desktop-fixture-only!andrey"); b.sign_in("marina","Desktop-fixture-only!marina")
+    error(401,lambda:a.sign_in("andrey",token_urlsafe(24)))
+    a.sign_in("andrey",FIXTURE_INPUTS["andrey"]); b.sign_in("marina",FIXTURE_INPUTS["marina"])
     snap=a.snapshot()
     aid=str(uuid4()); rid=str(uuid4()); pid=str(uuid4()); lid=str(uuid4())
     now=m.today(); key=now.isoformat()
@@ -77,6 +79,16 @@ def main(port):
     print("PASS HTTPS: real worker sign-in, read/write, revision conflict, recurring completion, transfers, role isolation, logout")
     return snap
 if __name__=="__main__":
-    with subprocess.Popen(["node", str(HERE/"server.mjs")],stdout=subprocess.PIPE,text=True) as p:
-        try: main(int(p.stdout.readline()))
-        finally: p.terminate()
+    with tempfile.TemporaryDirectory(prefix="shtab-qa-") as directory:
+        root=Path(directory); key=root/"key.pem"; cert=root/"cert.pem"
+        worker=HERE.parents[1]/"web"/"deployment"/"_worker.js"
+        # Copy into a temporary .mjs so Node loads the published Worker as ESM.
+        fixture=root/"candidate.mjs"
+        fixture.write_bytes(worker.read_bytes())
+        subprocess.run(["openssl","req","-x509","-newkey","rsa:2048","-nodes","-days","1",
+                        "-subj","/CN=127.0.0.1","-addext","subjectAltName=IP:127.0.0.1",
+                        "-keyout",str(key),"-out",str(cert)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        with subprocess.Popen(["node",str(HERE/"server.mjs"),str(fixture),str(key),str(cert)],
+                              stdout=subprocess.PIPE,text=True,env={**os.environ, **{"SHTAB_QA_"+k.upper():v for k,v in FIXTURE_INPUTS.items()}}) as p:
+            try: main(int(p.stdout.readline()),cert)
+            finally: p.terminate()

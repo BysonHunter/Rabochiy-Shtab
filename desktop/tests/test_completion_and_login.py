@@ -1,11 +1,14 @@
 """Native UI regressions: completion applies to the occurrence, and consent to save."""
 import os, sys
 from copy import deepcopy
+from secrets import token_urlsafe
+# Ephemeral input for an entirely in-memory fake client and fake vault.
+FIXTURE_INPUT = token_urlsafe(24)
 from datetime import timedelta
 from pathlib import Path
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"desktop"))
+sys.path.insert(0,str(ROOT))
 from main import setup,App,sample
 from visuals import EventButton
 from client import Error
@@ -43,7 +46,7 @@ class FakeClient:
         self.jar=CookieJar(); self.data=data; self.requests=[]; self.auth=0
     def sign_in(self,u,p):
         self.auth+=1
-        if (u,p)!=("andrey","тестовый·пароль-2026"): raise Error("Не принят",401)
+        if (u,p)!=("andrey",FIXTURE_INPUT): raise Error("Не принят",401)
     def sign_out(self): self.jar.clear()
     def snapshot(self): return deepcopy(self.data)
     def write(self,k,method,body,unused):
@@ -101,7 +104,7 @@ win.close()
 
 backend=Backend(); vault=Vault(backend)
 w=App(client=fc,vault=vault); w.sync.stop(); ready(w)
-def fields(password="тестовый·пароль-2026"):
+def fields(password=FIXTURE_INPUT):
     w.login.setText("andrey"); w.password.setText(password)
 assert not w.remember.isChecked()
 fields("wrong"); w.remember.setChecked(True); w.sign_in(); ready(w)
@@ -121,7 +124,7 @@ assert (w.login.text(),w.password.text())==vault.load()
 w.enter.click(); ready(w); assert fc.auth==auths+1
 w.sign_out(); ready(w)
 assert vault.load() is None and not w.remember.isChecked() and not w.password.text()
-vault.save("andrey","тестовый·пароль-2026")
+vault.save("andrey",FIXTURE_INPUT)
 w.close(); w=App(client=fc,vault=vault); w.sync.stop(); ready(w)
 w.remember.setChecked(False); ready(w)
 assert vault.load() is None and not w.password.text()

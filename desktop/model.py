@@ -35,6 +35,15 @@ def lesson_matches(s,term,key):
     return d.weekday()==dt(s["from"]).weekday() and s["repeat"] in ("weekly",("even" if w%2 else "odd"))
 
 def lesson_events(cal,key):
+    # Web calendar chooses the second semester only inside its inclusive bounds.
+    # Preserve the source semester on display copies so the older desktop editor
+    # cannot mistake them for first-semester rows.
+    second=cal.get("secondTerm") or {}
+    term2=second.get("term") or {}
+    if term2.get("start","")<=key<=term2.get("end",""):
+        for row in lesson_events(second,key):
+            yield {**row,"_semester":2}
+        return
     series={s["id"]:s for s in cal.get("series",[])}
     ex={(o["id"],o["original"]):o for o in cal.get("exceptions",[])}
     term=cal.get("term")
@@ -66,7 +75,7 @@ def reminder_events(t,key):
     for d in dict.fromkeys([key,*(d for d,to in moves.items() if to==key)]):
         if matches(t["repeat"],d) and d not in t.get("skipped",[]) and moves.get(d,d)==key: yield d
 
-def agenda(data,day,shared=False):
+def agenda(data,day,shared=False,include_unplanned=True):
     key=day.isoformat()
     arr=[]
     def add(kind,obj,start=None,end=None,done=False,instance=None):
@@ -81,8 +90,12 @@ def agenda(data,day,shared=False):
             for i in reminder_events(t,key):
                 add("Дело",t,minute(t["time"]) if t.get("time") else None,done=i in t.get("completed",[]),instance=i)
         for t in cal.get("purchases",[]):
-            if (t.get("plan") or {}).get("date")==key:
-                add("Покупка",t,t["plan"]["start"],done=t["done"])
+            plan=t.get("plan")
+            if (plan or {}).get("date")==key:
+                add("Покупка",t,plan["start"],done=t["done"])
+            elif include_unplanned and day>=today() and not plan and not t["done"]:
+                # Loose purchases are visible from today until completed.
+                add("Покупка",t,done=False)
     return sorted(arr,key=lambda e:(1440 if e["start"] is None else e["start"],e["kind"],e["item"]["title"].casefold()))
 
 def task_update(item,row,remove=False):

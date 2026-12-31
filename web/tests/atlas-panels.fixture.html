@@ -1,0 +1,8 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../client/style.css"><link rel="stylesheet" href="../client/atlas-panels.css"><title>Atlas fixture</title></head><body><nav class="tri-nav"></nav><script type="module">
+import {makeAtlasPanels} from '../client/atlas-panels.mjs';
+let scope='synthetic-profile-1';let allowed=true;const date='2026-12-31';
+const tasks=[{id:'t',title:'Проверить <b>лекцию</b>',project:'Семестр',duration:30,due:date,done:false},{id:'planned',title:'Конспект',project:'Учёба',duration:45,plan:{date,start:600},done:false}];
+const snapshots=()=>({scope,date,today:date,nowMinute:555,ready:true,tasksReady:true,tasks,reminders:[],purchases:[],lessonsOn:d=>d===date?[{id:'l',title:'Пара',date,start:480,end:570}]:[],externalOn:()=>[]});
+window.actions=[];window.loaded=0;window.resolve=null;window.setScope=(s)=>{scope=s;panels.sync()};window.setAllowed=a=>{allowed=a;panels.sync()};
+const panels=makeAtlasPanels({enabled:()=>allowed,snapshot:snapshots,loadSearch:({signal})=>{window.loaded++;return new Promise(resolve=>{window.resolve=()=>resolve({notes:[{id:'n',text:'Текст заметки'}],contacts:[{id:'c',name:'Иван Иванов',phone:'89991234567'}],lessons:[{id:'l',title:'Пара по матанализу',date,start:480,end:570}],warnings:['Синтетическое уведомление']});window.signal=signal;});},openDay:d=>actions.push(['day',d]),openWindow:w=>actions.push(['window',w]),openSuggestion:w=>actions.push(['suggestion',w]),openResult:r=>actions.push(['result',r])});window.panels=panels;
+</script></body></html>

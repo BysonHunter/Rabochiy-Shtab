@@ -5,17 +5,18 @@ from pathlib import Path
 from datetime import timedelta
 from copy import deepcopy
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"desktop"))
+sys.path.insert(0,str(ROOT))
 from main import setup,App,sample
 from visuals import Cat,EventButton,DayButton
 import model as m
+from local_fixture import isolated_app
 from PySide6 import QtCore as C, QtWidgets as W
 def wait(ms):
     loop=C.QEventLoop(); C.QTimer.singleShot(ms,loop.quit); loop.exec()
 def main():
     app=setup()
     data=sample()
-    w=App()
+    w=isolated_app(App,sample())
     w.account="andrey"
     w.on_snapshot(data)
     w.show(); w.set_theme(0); wait(120)
@@ -59,6 +60,7 @@ def main():
     w.select("План"); w.set_day(m.today()); w.set_mode(3)
     w.set_theme(1); assert w.colors[0]=="#111a2b"; w.set_theme(0)
     wait(120)
-    assert w.grab().save(str(ROOT/"Рабочий-штаб-Desktop-0.2.png"))
+    if "--shot" in sys.argv:
+        assert w.grab().save(str(ROOT/"Рабочий-штаб-Desktop-0.2.png"))
     print("PASS Qt: four views, date selection, task editing, drag rules, waving pet and app icon")
 if __name__=="__main__": main()

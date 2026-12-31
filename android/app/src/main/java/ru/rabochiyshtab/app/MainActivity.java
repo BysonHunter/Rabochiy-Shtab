@@ -44,7 +44,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 
 public final class MainActivity extends Activity {
-    private static final String HOST = "rabochiy-shtab-private.pages.dev";
+    private static final String HOST = "shtab.example.invalid";
     private static final String HOME = "https://" + HOST + "/";
     private static final int PICK_FILE=112, PICK_CONTACT=113;
     private String contactNonce;
@@ -52,10 +52,10 @@ public final class MainActivity extends Activity {
     private SharedPreferences prefs;
     private boolean dark, personalOwner, marinaSteampunk;
     private int marinaAppearanceSequence;
-    private static final String[] THEMES={"Вермеер · светлая","Стимпанк · светлая","iOS 27","Ubuntu 26.10","Next Valley · Windows","Электронные чернила","OneNote"};
-    private static final int[] THEME_IDS={0,2,4,5,6,7,8};
+    private static final String[] THEMES={"Вермеер · светлая","Стимпанк · светлая","iOS 27","Ubuntu 26.10","Next Valley · Windows","Электронные чернила","OneNote","Атлас · Atlas"};
+    private static final int[] THEME_IDS={0,2,4,5,6,7,8,9};
     static int migrateTheme(int value){
-        switch(value){case 0:case 1:return 0;case 2:case 3:return 2;case 4:case 5:case 6:case 7:case 8:return value;default:return 2;}
+        switch(value){case 0:case 1:return 0;case 2:case 3:return 2;case 4:case 5:case 6:case 7:case 8:case 9:return value;default:return 2;}
     }
     private int themeIndex(){
         for(int i=0;i<THEME_IDS.length;i++) if(THEME_IDS[i]==personalTheme)return i;
@@ -69,6 +69,7 @@ public final class MainActivity extends Activity {
     private int statusTint;
     private final Paint fill=new Paint();
     private TextView brand, menu, noticeBadge;
+    private AtlasFlipClock atlasClock;
     private FrameLayout notices;
     private ImageView noticeIcon;
     private int noticeSequence, pageBackground, reloadTicket, refreshOriginGeneration, finishingReload;
@@ -107,7 +108,7 @@ public final class MainActivity extends Activity {
             if(restored.matches("today|calendar|purchases|notes|settings")) tab=restored;
         }
         try {
-            css=asset("mobile.css")+"\n"+asset("steampunk.css")+"\n"+asset("notebook.css")+"\n"+asset("ios.css")+"\n"+asset("ubuntu.css")+"\n"+asset("redesigned-day.css")+"\n"+asset("reference-layout.css")+"\n"+asset("eink.css")+"\n"+asset("onenote-native.css");
+            css=asset("mobile.css")+"\n"+asset("steampunk.css")+"\n"+asset("notebook.css")+"\n"+asset("ios.css")+"\n"+asset("ubuntu.css")+"\n"+asset("redesigned-day.css")+"\n"+asset("reference-layout.css")+"\n"+asset("eink.css")+"\n"+asset("onenote-native.css")+"\n"+asset("atlas-native.css");
             shell=asset("mobile.js");
             root=new LinearLayout(this){
                 @Override protected void onDraw(Canvas canvas){
@@ -123,6 +124,10 @@ public final class MainActivity extends Activity {
             top.setPadding(dp(17),0,dp(6),0);
             mark=new WavingCatView(this,prefs);
             top.addView(mark,new LinearLayout.LayoutParams(dp(35),dp(35)));
+            atlasClock=new AtlasFlipClock(this);
+            atlasClock.setVisibility(View.GONE);
+            LinearLayout.LayoutParams clockParams=new LinearLayout.LayoutParams(dp(66),dp(36));
+            clockParams.setMargins(dp(4),0,0,0);top.addView(atlasClock,clockParams);
             divider=new View(this);
             LinearLayout.LayoutParams dividing=new LinearLayout.LayoutParams(dp(1),dp(26));
             dividing.setMargins(dp(12),0,dp(12),0);
@@ -659,6 +664,7 @@ public final class MainActivity extends Activity {
     private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private int color(String c){return Color.parseColor(c);}
     private void paint(){
+        boolean atlas=personalOwner&&personalTheme==9;
         boolean ink=personalOwner&&personalTheme==7;
         boolean oneNote=personalOwner&&personalTheme==8;
         boolean ios=personalOwner&&personalTheme==4;
@@ -666,9 +672,9 @@ public final class MainActivity extends Activity {
         boolean ubuntu=personalOwner&&personalTheme==5;
         boolean steampunk=personalOwner?personalTheme==2:marinaSteampunk;
         boolean activeDark=personalOwner?(ubuntu||valley):!marinaSteampunk&&dark;
-        int bg=color(oneNote?"#faf6fa":ink?"#f7f6f1":valley?"#050d2e":ubuntu?"#281626":ios?"#e8f2ff":steampunk?(activeDark?"#101e2b":"#f6efe3"):(activeDark?"#151c2a":"#f8f2e9"));
-        int bar=color(oneNote?"#f1e4f6":ink?"#f7f6f1":valley?"#091635":ubuntu?"#24141f":ios?"#edf6ff":steampunk?(activeDark?"#162836":"#f4e8d4"):(activeDark?"#101b2d":"#102545"));
-        int text=color(oneNote?"#352043":ink?"#171714":valley?"#f1f7ff":ubuntu?"#fff1f4":ios?"#14264b":steampunk&&!activeDark?"#19334a":"#fcf6eb");
+        int bg=color(atlas?"#f8f2e8":oneNote?"#faf6fa":ink?"#f7f6f1":valley?"#050d2e":ubuntu?"#281626":ios?"#e8f2ff":steampunk?(activeDark?"#101e2b":"#f6efe3"):(activeDark?"#151c2a":"#f8f2e9"));
+        int bar=color(atlas?"#102438":oneNote?"#f1e4f6":ink?"#f7f6f1":valley?"#091635":ubuntu?"#24141f":ios?"#edf6ff":steampunk?(activeDark?"#162836":"#f4e8d4"):(activeDark?"#101b2d":"#102545"));
+        int text=color(atlas?"#fff5e0":oneNote?"#352043":ink?"#171714":valley?"#f1f7ff":ubuntu?"#fff1f4":ios?"#14264b":steampunk&&!activeDark?"#19334a":"#fcf6eb");
         statusTint=bar;pageBackground=bg;
         root.setBackgroundColor(bg);top.setBackgroundColor(bar);web.setBackgroundColor(bg);
         divider.setBackgroundColor(color(oneNote?"#cdb7d7":ink?"#99988f":ubuntu?"#664155":ios?"#c6d9f4":steampunk?"#b89558":activeDark?"#7a8399":"#a2adbd"));
@@ -681,7 +687,13 @@ public final class MainActivity extends Activity {
             medallion.setStroke(dp(1),color("#bf9a58"));
             mark.setBackground(medallion);
         }else mark.setBackground(null);
-        brand.setText(ink?"Штаб":"Рабочий штаб");
+        atlasClock.setVisibility(atlas?View.VISIBLE:View.GONE);
+        divider.setVisibility(atlas?View.GONE:View.VISIBLE);
+        brand.setGravity(atlas?Gravity.CENTER:Gravity.CENTER_VERTICAL);
+        if(atlas)brand.setAutoSizeTextTypeUniformWithConfiguration(11,17,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        else{brand.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_NONE);brand.setTextSize(21);}
+        top.setPadding(dp(atlas?8:17),0,dp(6),0);
+        brand.setText(atlas?"План дня":ink?"Штаб":"Рабочий штаб");
         brand.setTextColor(text);menu.setTextColor(text);
         noticeIcon.setColorFilter(color(oneNote?"#5b3471":ink?"#171714":valley?"#a4d5ff":ubuntu?"#ffab86":ios?"#165ec8":steampunk&&!activeDark?"#694915":"#ecc78b"));
         android.util.TypedValue selectable=new android.util.TypedValue();

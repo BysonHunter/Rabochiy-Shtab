@@ -1,0 +1,41 @@
+# Harness CI import template. Replace organization/project and GitHub connector IDs
+# with IDs from the owner's authenticated Harness workspace. No deployment stage.
+pipeline:
+  name: Shtab Atlas Verify
+  identifier: ShtabAtlasVerify
+  projectIdentifier: REPLACE_PROJECT_ID
+  orgIdentifier: REPLACE_ORG_ID
+  properties:
+    ci:
+      codebase:
+        connectorRef: REPLACE_GITHUB_CONNECTOR_ID
+        repoName: Rabochiy-Shtab
+        build: <+input>
+  tags: {}
+  stages:
+    - stage:
+        name: Isolated validation
+        identifier: IsolatedValidation
+        type: CI
+        spec:
+          cloneCodebase: true
+          platform:
+            os: Linux
+            arch: Amd64
+          runtime:
+            type: Cloud
+            spec: {}
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Validate source and synthetic model
+                  identifier: ValidateSource
+                  spec:
+                    shell: Bash
+                    command: |-
+                      set -euo pipefail
+                      node --version
+                      python3 --version
+                      bash ci/verify.sh
+                  timeout: 10m

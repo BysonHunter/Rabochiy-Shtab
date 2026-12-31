@@ -16,7 +16,7 @@ import java.util.regex.*;
 import org.json.*;
 
 public final class TodayWidget extends AppWidgetProvider {
-    static final String ORIGIN="https://rabochiy-shtab-private.pages.dev";
+    static final String ORIGIN="https://shtab.example.invalid";
     static final String OPEN="ru.rabochiyshtab.app.OPEN_TODAY_WIDGET", REFRESH="ru.rabochiyshtab.app.REFRESH_TODAY_WIDGET";
     static final String PREFERENCES="today_widget";
     static final int PERIODIC=7142, IMMEDIATE=7143;
@@ -68,11 +68,18 @@ public final class TodayWidget extends AppWidgetProvider {
         AppWidgetManager manager=AppWidgetManager.getInstance(c);
         for(int id:ids(c))render(c,manager,id);
     }
+    static boolean compact(int width,int height,float fontScale){
+        return (width>0&&width<250)||(height>0&&height<160)||fontScale>=1.3f;
+    }
     static void render(Context c,AppWidgetManager manager,int id){
         SharedPreferences p=prefs(c);String auth=identity(cookie());
         boolean noSession=auth.isEmpty()||auth.equals(p.getString("denied",""));
         boolean cached=!noSession&&auth.equals(p.getString("auth",""))&&TodayAgenda.today().toString().equals(p.getString("day",""));
-        RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget_today);
+        android.os.Bundle options=manager.getAppWidgetOptions(id);
+        int width=options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,0);
+        int height=options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,0);
+        boolean compact=compact(width,height,c.getResources().getConfiguration().fontScale);
+        RemoteViews v=new RemoteViews(c.getPackageName(),compact?R.layout.widget_today_compact:R.layout.widget_today);
         WidgetAppearance.Palette palette=WidgetAppearance.palette(WidgetAppearance.theme(c,id));
         v.setImageViewResource(R.id.widget_background,palette.bg);
         v.setInt(R.id.widget_background,"setImageAlpha",WidgetAppearance.imageAlpha(WidgetAppearance.opacity(c,id)));
@@ -123,6 +130,10 @@ public final class TodayWidget extends AppWidgetProvider {
     @Override public void onUpdate(Context c,AppWidgetManager m,int[] ids){
         for(int id:ids)render(c,m,id);
         enqueue(c,true);
+    }
+    @Override public void onAppWidgetOptionsChanged(Context c,AppWidgetManager manager,int id,android.os.Bundle options){
+        super.onAppWidgetOptionsChanged(c,manager,id,options);
+        render(c,manager,id);
     }
     @Override public void onDeleted(Context c,int[] ids){
         for(int id:ids)WidgetAppearance.remove(c,id);

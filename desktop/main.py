@@ -446,10 +446,10 @@ class App(W.QMainWindow):
             self.set_day(M.date(y,m,1))
     def shared_mode(self):
         return self.page=="План" and self.scope.currentData()=="marina"
-    def active_agenda(self,d):
+    def active_agenda(self,d,include_unplanned=True):
         if self.shared_mode():
             return M.agenda({"calendar":self.shared},d,True) if self.shared else []
-        return M.agenda(self.data,d)
+        return M.agenda(self.data,d,include_unplanned=include_unplanned)
     def clean_board(self):
         while self.boards.count():
             w=self.boards.takeAt(0).widget()
@@ -498,7 +498,7 @@ class App(W.QMainWindow):
             day=first+timedelta(days=i)
             x=DayButton(str(day.day),self.drop_to_day,day); x.clicked.connect(lambda _,day=day:self.set_day(day)); x.setObjectName("miniDay")
             x.setProperty("range",day in shown); x.setProperty("current",day==self.day); x.setProperty("outside",day.month!=d.month and day not in shown)
-            x.setMinimumHeight(26); types={r["kind"] for r in self.active_agenda(day)}
+            x.setMinimumHeight(26); types={r["kind"] for r in self.active_agenda(day,include_unplanned=False)}
             if types:
                 x.setToolTip(M.caption(day)+" · "+", ".join(k for k in colors if k in types))
                 if day.month==d.month: x.set_event_colors(tuple(colors[k] for k in colors if k in types))
@@ -537,7 +537,7 @@ class App(W.QMainWindow):
             self.calendar.setDateTextFormat(C.QDate(),G.QTextCharFormat())
             for i in range(1,M.monthrange(self.day.year,self.day.month)[1]+1):
                 d=self.day.replace(day=i)
-                if self.active_agenda(d):
+                if self.active_agenda(d,include_unplanned=False):
                     fmt=G.QTextCharFormat(); fmt.setFontWeight(G.QFont.Weight.Bold); fmt.setForeground(G.QColor(self.colors[4])); self.calendar.setDateTextFormat(qdate(d),fmt)
             self.calendar.blockSignals(False)
         elif self.page=="План" and self.mode in (1,3):
@@ -635,10 +635,11 @@ class App(W.QMainWindow):
         if self.busy or self.shared_mode(): return
         if r["kind"]=="Окно": self.add_at(r["day"],r["start"]); return
         self.focus(r); menu=W.QMenu(self)
-        menu.addAction("Изменить",self.edit_item)
+        if self.edit.isEnabled(): menu.addAction("Изменить",self.edit_item)
         if self.complete.isEnabled(): menu.addAction("Отменить выполнение" if r["done"] else "Отметить выполненным",self.complete_item)
         if self.send.isEnabled(): menu.addAction("Отправить…",self.send_item)
-        menu.addAction("Убрать из этого дня",self.remove_item); menu.exec(G.QCursor.pos())
+        if self.remove.isEnabled(): menu.addAction("Убрать из этого дня",self.remove_item)
+        if menu.actions(): menu.exec(G.QCursor.pos())
     def drop_to_day(self,d):
         r=self.dragged; self.dragged=None
         if not r or self.busy or self.shared_mode() or r["done"]: return
@@ -704,7 +705,13 @@ class App(W.QMainWindow):
     def focus(self,r):
         for b in self.board.findChildren(W.QPushButton):
             b.setChecked(getattr(b,"event_row",None) is r)
-        self.current=r; self.status.setText(r["kind"]+" · "+r["item"]["title"]); self.buttons()
+        self.current=r
+        text=r["kind"]+" · "+r["item"]["title"]
+        if r["kind"]=="Пара" and r["item"].get("_semester")==2:
+            text+=" · Второй семестр: редактирование в веб-версии"
+        elif r["kind"]=="Покупка" and r["item"].get("items"):
+            text+=" · Пункты чек-листа можно отметить в веб-версии"
+        self.status.setText(text); self.buttons()
     def row(self):
         return self.table.selected() if self.content.currentWidget()==self.table and hasattr(self.table,"entries") else getattr(self,"current",None)
     def buttons(self):
@@ -712,12 +719,15 @@ class App(W.QMainWindow):
         enabled=bool(self.data) and not self.busy and not self.shared_mode()
         r=self.row() if enabled else None
         self.add.setEnabled(enabled and self.page not in ("Отправленные","Уведомления")); self.update_button.setEnabled(not self.busy)
-        self.edit.setEnabled(bool(r and self.page!="Отправленные"))
-        self.complete.setEnabled(bool(r and self.page!="Отправленные" and r["kind"] in ("Задача","Дело","Покупка") and
+        second=bool(r and r["kind"]=="Пара" and r["item"].get("_semester")==2)
+        checklist=bool(r and r["kind"]=="Покупка" and r["item"].get("items"))
+        loose=bool(r and self.page=="План" and r["kind"]=="Покупка" and not r["item"].get("plan"))
+        self.edit.setEnabled(bool(r and self.page!="Отправленные" and not second))
+        self.complete.setEnabled(bool(r and self.page!="Отправленные" and r["kind"] in ("Задача","Дело","Покупка") and not checklist and
              not (self.page!="План" and (r["item"].get("repeat") or (r["kind"]=="Дело" and r["item"].get("day"))))))
         for check in self.board.findChildren(W.QCheckBox,"dayDealCheck"):
             check.setEnabled(enabled)
-        self.remove.setEnabled(bool(r and self.page not in ("Отправленные","Уведомления")))
+        self.remove.setEnabled(bool(r and self.page not in ("Отправленные","Уведомления") and not second and not loose))
         self.send.setEnabled(bool(r and self.account in ("marina","andrey") and r["kind"] in ("Дело","Задача","Покупка","Контакт") and not (r["item"].get("receivedFrom") or r["item"].get("assigned") or r["item"].get("incomingContact"))))
     def write(self, route, method, fields):
         snapshot=self.data
@@ -839,6 +849,9 @@ class App(W.QMainWindow):
         elif r["kind"]=="Контакт": self.write("contacts","POST",{"id":t["id"],"revision":t["revision"]})
         else: self.write("transfers","POST",{"id":t["id"],"revision":t["revision"]})
     def lesson_exception(self,t,details):
+        if t.get("_semester")==2:
+            self.status.setText("Занятия второго семестра можно изменить в веб-версии.")
+            return
         def op(d):
             ident={"id":t["id"],"original":t["original"]}
             d["exceptions"]=[e for e in d["exceptions"] if not (e["id"]==ident["id"] and e["original"]==ident["original"])]

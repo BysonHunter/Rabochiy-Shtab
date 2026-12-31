@@ -550,7 +550,15 @@ export function makeNotes({peer,onRead}){
  }
  form.addEventListener('submit',e=>{e.preventDefault();if(!deleting)void write(selected?.revision?'PUT':'POST')});
  confirm.addEventListener('click',()=>void write('DELETE'));
- return {glyph,showTarget,targetButtons, openExchange(id){return exchange.show('in',id)}, setOwner(next){
+ async function openById(id){
+  if(!owner||hidden||saving||editor.open)return false;
+  const account=owner, version=serial;
+  try{const data=await request('GET');if(owner!==account||serial!==version||hidden||saving||editor.open)return false;
+   const found=data.items.find(n=>n.id===id);if(!found)return false;
+   items=data.items.sort(sort);ready=true;pane.open=true;showList();replaceLinked(items);return open(found,null);
+  }catch{return false;}
+ }
+ return {glyph,showTarget,targetButtons,openById, openExchange(id){return exchange.show('in',id)}, setOwner(next){
   if(owner===next)return;
   owner=next;++serial;++statusEpoch;linkPromise=null;items=[];ready=false;
   exchange.close();sendIds.clear();if(preview.open)preview.close();

@@ -4,15 +4,16 @@ from pathlib import Path
 from datetime import timedelta
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"desktop"))
+sys.path.insert(0,str(ROOT))
 from main import setup,App,sample
 from visuals import DayButton, EventButton
+from local_fixture import isolated_app
 from PySide6 import QtCore as C, QtWidgets as W
 import model as m
 
 def wait(ms):
     l=C.QEventLoop(); C.QTimer.singleShot(ms,l.quit); l.exec()
-app=setup(); w=App(); w.account="andrey"; w.on_snapshot(sample()); w.resize(1434,840)
+app=setup(); w=isolated_app(App,sample()); w.account="andrey"; w.on_snapshot(sample()); w.resize(1434,840)
 w.show(); w.set_mode(1); wait(120)
 for theme in range(4):
     w.set_theme(theme); wait(75)

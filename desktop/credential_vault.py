@@ -6,7 +6,7 @@ import subprocess
 import sys
 from ctypes import wintypes as w
 
-TARGET = "RabochiyShtabDesktop:rabochiy-shtab-private.pages.dev:v1"
+TARGET = "RabochiyShtabDesktop:shtab.example.invalid:v1"
 ATTRS = ("service", TARGET)
 GENERIC = 1
 LOCAL_MACHINE = 2

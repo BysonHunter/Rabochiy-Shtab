@@ -18,6 +18,11 @@ final class TodayAgenda {
         return false;
     }
     static LocalDate day(String d){try{return LocalDate.parse(d);}catch(RuntimeException e){return null;}}
+    static boolean inTerm(JSONObject term,LocalDate d){
+        if(term==null||d==null)return false;
+        LocalDate start=day(term.optString("start")),end=day(term.optString("end"));
+        return start!=null&&end!=null&&!d.isBefore(start)&&!d.isAfter(end);
+    }
     static boolean lesson(JSONObject term,JSONObject s,LocalDate d){
         if(term==null||d==null)return false;
         LocalDate begin=day(term.optString("start")),end=day(term.optString("end")),from=day(s.optString("from"));
@@ -104,8 +109,10 @@ final class TodayAgenda {
     }
     static JSONArray create(JSONObject calendar,JSONArray personal,JSONArray inbox,JSONArray reminders,LocalDate date) throws JSONException {
         List<JSONObject> out=new ArrayList<>();String d=date.toString();
-        JSONArray series=array(calendar,"series"),exceptions=array(calendar,"exceptions");
-        JSONObject term=calendar.optJSONObject("term");
+        JSONObject second=calendar.optJSONObject("secondTerm");
+        JSONObject semester=second!=null&&inTerm(second.optJSONObject("term"),date)?second:calendar;
+        JSONArray series=array(semester,"series"),exceptions=array(semester,"exceptions");
+        JSONObject term=semester.optJSONObject("term");
         Map<String,JSONObject> byId=new HashMap<>();
         Set<String> removed=new HashSet<>();
         for(int i=0;i<series.length();i++){JSONObject s=series.optJSONObject(i);if(s!=null)byId.put(s.optString("id"),s);}
@@ -136,6 +143,8 @@ final class TodayAgenda {
             JSONObject plan=p.optJSONObject("plan");
             if(plan!=null&&d.equals(plan.optString("date")))
                 add(out,p,p.optString("id"),d,"purchase",plan.optInt("start",-1),-1,"Покупка",sender(p,"receivedFrom"),false);
+            else if(plan==null&&!date.isBefore(today()))
+                add(out,p,p.optString("id"),d,"purchase",-1,-1,"Купить",sender(p,"receivedFrom"),false);
         }
         out.sort(Comparator.comparingInt(x->x.optInt("start")<0?1440:x.optInt("start")));
         JSONArray a=new JSONArray();for(JSONObject row:out)a.put(row);return a;

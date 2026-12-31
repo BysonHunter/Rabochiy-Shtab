@@ -243,8 +243,16 @@ function open(from,create=false){
  dlg.showModal();redrawCard();focusList();
  const ready=refresh(), opened=epoch;
  if(create)void ready.then(()=>{if(dlg.open&&initiator===from&&epoch===opened&&account&&!edit&&!picked)editor();});
+ return ready;
 }
 export function openNewContact(from){open(from,true);}
+export async function openContactById(id){
+ if(dlg.open||$('#openNotes')?.hidden)return false;
+ const ready=open(null), opened=epoch;
+ await ready;
+ if(!dlg.open||epoch!==opened||!account||$('#openNotes')?.hidden||!items.some(c=>c.id===id))return false;
+ picked=id;edit=null;paintList();redrawCard();return true;
+}
 for(const id of ['#topContacts','#compactContacts'])$(id).onclick=e=>open(e.currentTarget);
 dlg.addEventListener('cancel',e=>{if(busy){e.preventDefault();return}if(narrow()&&(picked||edit)){e.preventDefault();goBack();}});
 dlg.addEventListener('close',()=>{if(dlg.open)return;epoch++;loading=false;nonce='';account='';role='';items=[];incoming=[];linkedNotes=[];picked='';edit=null;form.reset();list.replaceChildren();card.replaceChildren();status.textContent='';if(initiator?.getClientRects().length)initiator.focus({preventScroll:true});else if(narrow())$('#shtab-edge')?.focus({preventScroll:true})});

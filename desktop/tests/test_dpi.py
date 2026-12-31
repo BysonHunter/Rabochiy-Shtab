@@ -4,9 +4,10 @@ os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
 from pathlib import Path
 from datetime import timedelta
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/("baseline" if "--baseline" in sys.argv else "desktop")))
+sys.path.insert(0,str(ROOT/"baseline" if "--baseline" in sys.argv else ROOT))
 from main import setup,App,sample,label
 from visuals import EventButton,Cat
+from local_fixture import isolated_app
 from PySide6 import QtCore as C, QtGui as G, QtWidgets as W
 import model as m
 
@@ -59,7 +60,7 @@ def assert_layout(w):
             sb=w.mini_scroll.verticalScrollBar(); sb.setValue(sb.maximum()); wait(30); sb.setValue(0)
     return rows
 
-app=setup(); win=App(); win.account="andrey"; win.on_snapshot(fixture())
+app=setup(); win=isolated_app(App,sample()); win.account="andrey"; win.on_snapshot(fixture())
 win.resize(1120,730); win.show(); wait(140)
 win.set_theme(2)
 if "--large-text" in sys.argv:
